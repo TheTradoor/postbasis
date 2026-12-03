@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/experience.css" />
   <link rel="stylesheet" href="/observatory.css" />
   <script type="module" src="/site.js"></script>
+<link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/refinement.css">
 </head>
 <body class="experience">
   <a class="skip" href="#main">Skip to content</a>
@@ -47,15 +48,15 @@
     </section>
 
     <section class="evidence-scene section-pad" id="evidence" aria-labelledby="evidence-title">
-      <div class="section-top micro"><span>THE WORK, IN THE OPEN</span><span>LOCAL VERIFICATION RECORD</span></div>
+      <div class="section-top micro"><span>THE WORK, IN THE OPEN</span><span>REPRODUCIBLE VERIFICATION RECORD</span></div>
       <h2 id="evidence-title" class="display reveal">A CLAIM IS EASY.<br><span class="dim">CHECK THE WORK.</span></h2>
       <div class="orbital-scene" aria-hidden="true"><canvas data-ascii="globe"></canvas><div class="orbital-cross"></div><span class="micro orbit-note">SIGNATURE / POLICY / STATE</span></div>
       <div class="evidence-copy reveal"><p>A working Solana vault prototype. Real Falcon-512 signatures. Tests you can reproduce and assumptions you can inspect.</p><a class="bracket-link" href="/docs/#verification"><span>[</span> VIEW THE EVIDENCE <span>]</span></a></div>
       <div class="metrics reveal">
         <a href="/evidence/svm.json"><strong data-count="43">43</strong><span>compiled-program checks passed</span></a>
-        <a href="/evidence/reference-model.json"><strong data-count="14">14</strong><span>reference-model scenarios passed</span></a>
+        <a href="/evidence/devnet.json"><strong>17</strong><span>confirmed devnet test transactions</span></a>
         <a href="/docs/#wire-format"><strong>666<span>B</span></strong><span>padded Falcon-512 signature</span></a>
-        <a href="/docs/#status"><strong>LOCAL</strong><span>execution environment, not mainnet</span></a>
+        <a href="/docs/#formal"><strong>6</strong><span>checked abstract-model theorems</span></a>
       </div>
     </section>
 
@@ -95,7 +96,7 @@
 
     <section class="manifesto section-pad" aria-labelledby="manifesto-title">
       <div class="section-top micro"><span>A SIGNATURE IS A START.</span><span>AUTHORITY IS THE SYSTEM.</span></div>
-      <div class="manifesto-noise" aria-hidden="true">00110101 00110001 00110111 00110100 00110000</div>
+      <div class="manifesto-art" aria-hidden="true"><canvas class="sculpture" data-sculpture="torus"></canvas></div><div class="manifesto-noise" aria-hidden="true">00110101 00110001 00110111 00110100 00110000</div>
       <h2 id="manifesto-title" class="manifesto-title reveal"><span>THE KEY</span><span>CAN CHANGE.</span><span class="outline">THE RULES</span><span>STILL HOLD.</span></h2>
       <div class="manifesto-bottom reveal"><span class="crosshair" aria-hidden="true">⊕</span><p>A valid signature is only one check. Postbasis also binds the action to its vault, recipient, amount, nonce, expiry, and configuration.</p><a class="bracket-link" href="/security/"><span>[</span> READ THE SECURITY MODEL <span>]</span></a></div>
     </section>
@@ -122,9 +123,9 @@
       <div class="section-top micro"><span>RUN YOUR OWN CHECKS</span><span>NO WALLET OR FUNDS REQUIRED</span></div>
       <div class="workflow-heading reveal"><h2 id="workflow-title" class="display">PUT IT<br>TO THE TEST.</h2><p>The authorization lab runs in your browser. Signatures are real. Balances and time are simulated.</p></div>
       <div class="workflow-grid">
-        <article class="reveal"><div class="step-graphic graphic-key" aria-hidden="true"><i></i><i></i><i></i></div><h3>CREATE.</h3><p>Generate temporary operator and recovery keys in an isolated browser worker.</p></article>
-        <article class="reveal"><div class="step-graphic graphic-scope" aria-hidden="true"><i></i><i></i><i></i></div><h3>AUTHORIZE.</h3><p>Sign an exact action. Inspect the signature, nonce, policy, and resulting state.</p></article>
-        <article class="reveal"><div class="step-graphic graphic-break" aria-hidden="true"><i></i><i></i><i></i></div><h3>CHALLENGE.</h3><p>Change a recipient, replay an approval, or attempt early recovery. Inspect the rejection.</p></article>
+        <article class="reveal"><div class="step-graphic graphic-key" aria-hidden="true"><i></i><i></i><i></i></div><h3>Create the keys.</h3><p>Generate temporary operator and recovery keys in an isolated browser worker.</p></article>
+        <article class="reveal"><div class="step-graphic graphic-scope" aria-hidden="true"><i></i><i></i><i></i></div><h3>Define the action.</h3><p>Sign an exact action. Inspect the signature, nonce, policy, and resulting state.</p></article>
+        <article class="reveal"><div class="step-graphic graphic-break" aria-hidden="true"><i></i><i></i><i></i></div><h3>Test the limits.</h3><p>Change a recipient, replay an approval, or attempt early recovery. Inspect the rejection.</p></article>
       </div>
       <div class="workflow-bottom"><a class="bracket-link" href="/lab/"><span>[</span> OPEN AUTHORIZATION LAB <span>]</span></a><span class="micro">TEMPORARY KEYS / LOCAL STATE / ZERO NETWORK TRANSACTIONS</span></div>
     </section>
@@ -141,7 +142,7 @@
     </section>
   </main>
   <footer class="site-footer section-pad">
-    <div class="footer-grid"><a href="/" class="footer-brand">[ POSTBASIS ]</a><p>Keys change.<br>Authority endures.</p><nav aria-label="Footer"><a href="/vault/">DEVNET VAULT</a><a href="/lab/">AUTHORIZATION LAB</a><a href="/docs/">DOCUMENTATION</a><a href="/security/">SECURITY MODEL</a><a href="https://github.com/TheTradoor/postbasis" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="/downloads/postbasis-v0.2.0-source.zip">DOWNLOAD SOURCE</a></nav></div>
+    <div class="footer-grid"><a href="/" class="footer-brand">postbasis</a><p>Keys change.<br>Authority endures.</p><nav aria-label="Footer"><a href="/vault/">DEVNET VAULT</a><a href="/lab/">AUTHORIZATION LAB</a><a href="/docs/">DOCUMENTATION</a><a href="/security/">SECURITY MODEL</a><a href="https://github.com/TheTradoor/postbasis" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="/downloads/postbasis-v0.2.0-source.zip">DOWNLOAD SOURCE</a></nav></div>
     <div class="footer-bottom micro"><span>© 2026 POSTBASIS</span><span>v0.2.0 / RESEARCH PREVIEW</span><a href="#main">BACK TO TOP</a></div>
   </footer>
 </body>
