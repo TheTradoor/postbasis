@@ -46,7 +46,7 @@ test('ambiguous broadcast retains the prepared signature and sends exactly once'
   assert.equal(sends,1);
 });
 async function harness(){
-  const payer=await generateKeyPairSigner(),generated=[];
+  const payer=await generateKeyPairSigner(true),generated=[];
   let state,failRead=false,failProbe=false,mode='confirmed',submissions=0;
   const config={status:'passed',program:{program,binarySha256:'expected'},vault:null};
   const client={
@@ -66,7 +66,7 @@ async function harness(){
   };
   const controller=createVaultController({client,generatePayer:async()=>payer,generateKey:()=>{const key=keygen();generated.push(key);return key;}});
   await controller.handle('boot',{config});
-  return {controller,client,generated,payer,set failRead(v){failRead=v;},set failProbe(v){failProbe=v;},set mode(v){mode=v;},get submissions(){return submissions;}};
+  return {controller,client,generated,payer,backup:()=>controller.handle('backup',{password:'test-only-password-for-backups'}),set failRead(v){failRead=v;},set failProbe(v){failProbe=v;},set mode(v){mode=v;},get submissions(){return submissions;}};
 }
 test('a session survives its first failed RPC snapshot and cannot be overwritten',async()=>{
   const h=await harness();h.failProbe=true;
@@ -77,26 +77,26 @@ test('a session survives its first failed RPC snapshot and cannot be overwritten
   assert.equal(JSON.stringify(saved).includes('secretKey'),false);
 });
 test('confirmed initialization remains owned when its account refresh fails',async()=>{
-  const h=await harness();await h.controller.handle('session',{});h.failRead=true;
-  await assert.rejects(()=>h.controller.handle('initialize',{}));
+  const h=await harness();await h.controller.handle('session',{});await h.backup();h.failRead=true;
+  await assert.rejects(()=>h.controller.handle('initialize',{savedBackup:true}));
   const saved=h.controller.publicSession();assert.ok(saved.ownedVault);assert.equal(saved.lastAction.status,'confirmed');assert.equal(saved.receipts.length,1);assert.equal(saved.unknown,null);
   h.failRead=false;const refreshed=await h.controller.handle('refresh',{});assert.equal(refreshed.vault.canOperate,true);assert.equal(h.submissions,1);
 });
 test('an unknown rotation retains its replacement key and blocks every new signing action',async()=>{
-  const h=await harness();await h.controller.handle('session',{});const init=await h.controller.handle('initialize',{});h.mode='unknown';
-  await assert.rejects(()=>h.controller.handle('rotate',{vault:init.ownedVault}));
+  const h=await harness();await h.controller.handle('session',{});await h.backup();const init=await h.controller.handle('initialize',{savedBackup:true});await h.controller.handle('rotate',{vault:init.ownedVault});await h.backup();h.mode='unknown';
+  await assert.rejects(()=>h.controller.handle('commitPrepared',{vault:init.ownedVault,savedBackup:true}));
   const saved=h.controller.publicSession();assert.equal(saved.keyCount,3);assert.equal(saved.unknown.signature,'signature-2');
   for(const type of ['rotate','beginRecovery','initialize','deposit','session'])await assert.rejects(()=>h.controller.handle(type,{vault:init.ownedVault}),/pending transaction/);
   assert.equal(h.generated.length,3);assert.equal(h.submissions,2);
   const refreshed=await h.controller.handle('refresh',{vault:init.ownedVault});assert.equal(refreshed.unknown.signature,'signature-2');
 });
 test('failed pre-action reads do not consume replacement keys',async()=>{
-  const h=await harness();await h.controller.handle('session',{});const init=await h.controller.handle('initialize',{});h.failRead=true;
+  const h=await harness();await h.controller.handle('session',{});await h.backup();const init=await h.controller.handle('initialize',{savedBackup:true});h.failRead=true;
   await assert.rejects(()=>h.controller.handle('rotate',{vault:init.ownedVault}));assert.equal(h.generated.length,2);assert.equal(h.submissions,1);
 });
 test('finalized expiry of an unobserved initialization releases the address without deleting keys',async()=>{
-  const h=await harness();await h.controller.handle('session',{});h.mode='unknown';
-  await assert.rejects(()=>h.controller.handle('initialize',{}));assert.ok(h.controller.publicSession().ownedVault);
+  const h=await harness();await h.controller.handle('session',{});await h.backup();h.mode='unknown';
+  await assert.rejects(()=>h.controller.handle('initialize',{savedBackup:true}));assert.ok(h.controller.publicSession().ownedVault);
   let commitment;h.client.getAccount=async(_,slot,c)=>{assert.equal(slot,1100n);commitment=c;return {value:null};};
   const resolved=await h.controller.handle('resolve',{});assert.equal(commitment,'finalized');assert.equal(resolved.ownedVault,null);assert.equal(resolved.unknown,null);assert.equal(resolved.keyCount,2);
 });
@@ -117,7 +117,7 @@ test('recovery watch records observed transitions, ignores stale slots and keeps
 });
 
 test('invalid inspection addresses produce an actionable error without losing the session',async()=>{
-  const h=await harness();await h.controller.handle('session',{});
+  const h=await harness();await h.controller.handle('session',{});await h.backup();
   await assert.rejects(()=>h.controller.handle('refresh',{vault:'invalid-vault'}),/Enter a valid Solana vault address/);
   assert.equal(h.controller.publicSession().payer,h.payer.address);assert.equal(h.controller.publicSession().keyCount,2);
 });
