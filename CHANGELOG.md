@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.0 · 3 December 2026
+
+- Deploy the unchanged v0.1.1 executable to Solana devnet and publish 17 confirmed lifecycle transactions, including six expected rejections.
+- Add a devnet vault application with live account inspection, disposable test sessions, key rotation, delayed recovery, and public receipt export.
+- Add the V1 transaction client, strict account decoder, simulation-based resource budgets, and confirmation reconciliation after ambiguous submissions.
+- Execute exact JavaScript-generated and signed V1 envelopes against the compiled Rust program in an interoperability test.
+- Add six checked Lean theorems for an abstract authority model. This does not establish equivalence with the Rust implementation.
+- Include deployment tooling, locked dependencies, reproducible checks, and the complete source archive.
+
+The deployment remains upgradeable and unaudited. This release is for disposable devnet funds only.
+
+## Live observatory · 3 December 2026
+
+- Add three motion instruments for local authorization results, measured execution time, and key lifecycle state.
+- Run eight repeating scenarios with real Falcon-512 signatures in a dedicated worker, including rejection, rotation, and delayed recovery.
+- Export public session measurements without keys; distinguish local measurements from network activity.
+
+## Website revision · 3 December 2026
+
+- Rebuilt the landing page with monochrome typography, full-screen compositions, and original procedural character sculptures.
+- Added animated identity, orbital, and vault scenes; accessible capability tabs; keyboard navigation; and responsive layouts.
+- Kept protocol behavior and the v0.1.1 verification record unchanged.
+
+
 ## 0.1.1
 
 - Adopt the Postbasis name across the website, documentation, packages, and downloads.

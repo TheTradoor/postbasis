@@ -1,6 +1,6 @@
 # Security model
 
-Postbasis v0.1.1 is experimental software. Do not use this release for real funds. There has been no independent security audit or formal verification.
+Postbasis v0.2.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
 
 ## Protected boundary
 
@@ -53,3 +53,11 @@ The SBF ELF is executed in LiteSVM, with genuine Ed25519 transaction signatures 
 ## Reporting
 
 There is no public security-reporting endpoint for this private research preview. Report findings to the project owner through the channel used to obtain this release. Do not include real secrets or active exploits involving third-party assets.
+
+## Devnet client boundary
+
+The `/vault/` application is separate from the local lab. It reads Solana devnet RPC state and submits faucet-funded transactions only after user actions. It checks the exact devnet genesis, account owner, state layout, immutable PDA commitment, and deployed program hash. Program upgrades can race a client observation; the hash check does not remove upgrade-authority trust.
+
+The browser generates a disposable Ed25519 fee payer and independent Falcon keys in a worker. It does not export or persist secret keys. Reloading loses access to the session, including pending replacement keys. This is not a production custody or backup design. Public addresses and signed transactions are sent to the RPC provider; private keys are not.
+
+After a submitted transaction, confirmation and account refresh use a monotonic minimum context slot. Transport failures preserve the transaction signature, blockhash lifetime, and keys. The client does not automatically issue another authorization. Expired unobserved submissions require finalized-height, transaction-history, and account-state reconciliation. These checks rely on the configured RPC being truthful and available; they are not light-client proofs.

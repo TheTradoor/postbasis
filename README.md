@@ -8,9 +8,13 @@ Postbasis contains an independent vault program, a JavaScript reference model, p
 
 The project is branded as Postbasis. See [CHANGELOG.md](CHANGELOG.md) for release changes.
 
+## Live observatory
+
+The homepage runs eight repeating authorization scenarios in a dedicated browser worker. Its signal map, pixel timing chart, and key orbits use real local results and public state. It measures reference-model execution, not Solana network activity. Signing and key generation are excluded from timings; policy-only rejections can complete before signature verification. The session export contains the latest 64 public measurements and cumulative counts, without secret keys.
+
 ## Status
 
-Version 0.1.1 is a research preview. The Rust program compiles to SBPF v3 and runs in LiteSVM. The browser generates real Falcon signatures and simulates balances and time locally. No public deployment, independent audit, formal verification, or production readiness is claimed.
+Version 0.2.0 adds a devnet client, account inspection, disposable browser sessions, and an executable network-validation runner. The unchanged v1 vault program compiles to SBPF v3. See `public/evidence/devnet.json` for the actual deployment and validation status. The local lab continues to simulate balances and time. No mainnet deployment, independent audit, or production readiness is claimed.
 
 The first release has one operational key and one independent recovery key. Multisig, SPL tokens, arbitrary CPI, program-upgrade administration, native recovery-key registration, and production wallet signing are not implemented.
 
@@ -34,17 +38,19 @@ npm ci
 npm test
 node scripts/evidence.mjs
 node scripts/fixtures.mjs
+node scripts/transport-fixtures.mjs
 cargo install cargo-build-sbf --version 4.6.0 --locked
 cargo build-sbf --install-only --tools-version v1.58
 cargo build-sbf --arch v3 --tools-version v1.58 --manifest-path protocol/Cargo.toml
 cargo test --locked -p postbasis-vault --lib
 cargo test --locked -p postbasis-vault --test svm -- --nocapture
+cargo test --locked -p postbasis-vault --test transport
 node scripts/pages.mjs
 python3 scripts/package-source.py
 npm run build
 ```
 
-Serve `dist/` using a local static HTTP server. The lab uses a module worker and requires a secure browser context or localhost. It makes no RPC calls and never asks for a wallet seed phrase.
+Serve `dist/` using a local static HTTP server. The lab uses a module worker and requires a secure browser context or localhost. The local lab makes no RPC calls. The devnet application uses a genesis-checked RPC client and temporary test keys. Neither asks for a wallet seed phrase.
 
 ## Source map
 
@@ -69,3 +75,16 @@ Falcon signing uses [Noble post-quantum 0.7.1](https://github.com/paulmillr/nobl
 ## License
 
 Apache-2.0 for original code. Dependencies and fonts retain their own licenses. See `THIRD_PARTY_NOTICES.md`.
+
+## Devnet application
+
+Open `/vault/` to inspect on-chain state, follow recovery, and create a disposable test session. The client checks the deployment hash before signing. Unknown submissions preserve their signature and transaction lifetime; a fresh authorization is blocked until the result or finalized expiry is reconciled. Secret keys remain in the browser worker and are lost on reload. Use only free devnet SOL.
+
+See [the devnet guide](docs/devnet.md) for the CLI lifecycle, receipts, deployment boundary, and SDK examples. The JavaScript transport is in `src/devnet.mjs`; the compatibility test consumes its exact serialized envelopes in LiteSVM.
+
+
+## Checked authority model
+
+Six theorems in [formal/Authority.lean](formal/Authority.lean) cover nonce consumption, approval invalidation, and the recovery gate. Install the pinned Lean 4.36.0 compiler and run `node scripts/check-formal.mjs` (or set `LEAN` to its absolute path). The command rejects unfinished proofs and compiler warnings, then writes a public record with the source hash.
+
+This is an abstract specification, not a proof of the Rust implementation. [Scope and assumptions](formal/README.md) identify the remaining correspondence work. CI checks the JavaScript suite, compiled program, exact V1 transport, and Lean model without using a funded key or submitting network transactions.

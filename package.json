@@ -1,6 +1,6 @@
 {
   "name": "postbasis",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Post-quantum authorization research for Solana",
@@ -12,10 +12,13 @@
   "dependencies": {
     "@noble/post-quantum": "0.7.1",
     "@noble/curves": "2.4.0",
-    "@noble/hashes": "2.4.0"
+    "@noble/hashes": "2.4.0",
+    "@solana/kit": "8.0.0"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
   },
-  "engines": { "node": ">=24" }
+  "engines": {
+    "node": ">=24"
+  }
 }
