@@ -1,0 +1,21 @@
+{
+  "name": "postbasis",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "Post-quantum authorization research for Solana",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "evidence": "node scripts/evidence.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": { "node": ">=24" }
+}
