@@ -1,8 +1,10 @@
+import json
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parents[1]
-output = root / 'public/downloads/postbasis-v0.2.0-source.zip'
+version = json.loads((root / 'package.json').read_text())['version']
+output = root / f'public/downloads/postbasis-v{version}-source.zip'
 output.parent.mkdir(parents=True, exist_ok=True)
 roots = ['src', 'protocol', 'tests', 'scripts', 'docs', 'licenses', 'public', '.github', 'formal']
 files = ['README.md', 'CHANGELOG.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json', '.gitignore']
