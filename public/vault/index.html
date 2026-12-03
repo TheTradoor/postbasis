@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0c"><title>Devnet Vault | Postbasis</title><meta name="description" content="Inspect Postbasis vaults on Solana devnet. Verify authority, follow recovery, and run a disposable test session."><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/vault.css"><script type="module" src="/vault.js"></script></head>
-<body>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a0c"><title>Devnet Vault | Postbasis</title><meta name="description" content="Inspect Postbasis vaults on Solana devnet. Verify authority, follow recovery, and run a disposable test session."><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/vault.css"><script type="module" src="/vault.js"></script><link rel="preload" href="/assets/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/refinement.css">
+<script type="module" src="/site.js"></script></head>
+<body class="vault-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="brand" href="/"><img src="/assets/mark.svg" width="26" height="26" alt="">postbasis</a><nav aria-label="Main navigation"><a href="/lab/">Local lab</a><a href="/docs/#devnet">Documentation</a></nav><span class="network-label">SOLANA DEVNET</span></header>
 <main id="main">
-  <section class="intro"><div><p class="eyebrow">THE POSTBASIS VAULT</p><h1>CONTROL,<br><span>VERIFIED.</span></h1></div><div class="intro-copy"><p>Inspect authority on-chain. Follow key changes. Test recovery from request to completion.</p><p class="muted">An experimental vault for disposable devnet funds. No mainnet transactions.</p></div></section>
+  <section class="intro"><div class="vault-intro-art" aria-hidden="true"><canvas class="sculpture" data-sculpture="torus"></canvas></div><div><p class="eyebrow">THE POSTBASIS VAULT</p><h1>CONTROL,<br><span>VERIFIED.</span></h1></div><div class="intro-copy"><p>Inspect authority on-chain. Follow key changes. Test recovery from request to completion.</p><p class="muted">An experimental vault for disposable devnet funds. No mainnet transactions.</p></div></section>
   <div class="network-strip"><span id="connection" role="status">Connecting to devnet…</span><span>CONFIRMED SLOT <strong id="network-slot">—</strong></span><span id="updated">No live observation yet</span><button id="refresh" type="button">Refresh</button></div>
   <div id="notice" class="notice" role="status" hidden></div>
   <div id="error" class="error" role="alert" hidden></div>
