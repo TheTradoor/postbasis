@@ -8,6 +8,14 @@ Independent SOL-vault program; standard Falcon-512; fixed binary actions; replay
 
 Completed: 17 public-devnet transactions cover initialization, funding, withdrawal, rotation, recovery, cancellation, and expected rejections. The evidence identifies the deployed program hash, upgrade authority, runtime, and transaction signatures. The application reads real accounts and supports disposable test sessions. A transport test executes exact JavaScript-generated V1 envelopes in LiteSVM.
 
+## v0.3: resilient sessions and recovery observations
+
+Completed: bounded RPC retries, explicit progress and elapsed time, preserved session metadata after read failures, transaction-outcome reconciliation, and a public foreground recovery watch with inspection links and observation export. The on-chain executable is unchanged.
+
+## Signing and operational recovery
+
+Next: reviewed encrypted session backup and restore, restoration of pending replacement keys, device-loss exercises, and persistent external recovery alerts. These require separate custody and key-handling review. The current tab-only session and foreground watch are not production safeguards.
+
 ## Policy expansion
 
 Add threshold authorization with distinct member keys and per-action approvals. Bind all collected approvals to a full configuration hash and epoch. Evaluate staged key registration and transaction size. Add SPL tokens only after reviewing issuer and delegate authorities.

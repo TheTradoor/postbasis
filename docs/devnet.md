@@ -1,6 +1,6 @@
 # Postbasis devnet guide
 
-Version 0.2.0 connects the v1 vault protocol to Solana devnet. The executable program is unchanged from the locally tested v0.1.1 build. The deployed program, binary hash, upgrade authority, validation status, and receipts are recorded in `public/evidence/devnet.json`.
+Version 0.3.0 extends the devnet application with bounded reads, recoverable connection failures, and public recovery observations. The executable program is unchanged from the locally tested v0.1.1 build. The deployed program, binary hash, upgrade authority, validation status, and receipts are recorded in `public/evidence/devnet.json`.
 
 ## Try the application
 
@@ -17,6 +17,22 @@ To use your own disposable test session:
 7. Return spendable test funds to the payer before leaving. Reloading loses the payer and all Falcon keys. The payer is also disposable; do not put anything valuable into this session.
 
 The browser does not connect a production wallet. It does not persist or export secret keys. Public addresses and signed transactions go to the RPC provider. The evidence export contains public state and receipts only.
+
+## Connection failures and transaction outcomes
+
+Each RPC request has an eight-second timeout. Transient reads receive at most two retries. Browser read operations share a 45-second deadline; transaction operations share a 120-second deadline. These are RPC budgets, not guarantees about a suspended browser or stalled signing computation. Progress text and elapsed time identify the current stage.
+
+The application calls `sendTransaction` once per approved action. Solana RPC may rebroadcast that same signed envelope under its `maxRetries` setting; the application does not automatically re-sign or create another authorization. Before broadcast, the worker records the original signature and last valid block height. An ambiguous result blocks new signing actions until explicit reconciliation. A confirmed receipt is preserved if its subsequent account read fails.
+
+A connection error also preserves the payer, vault address, and all generated Falcon keys in the existing worker. Refresh restores the display without creating another session. Closing or reloading the tab still loses these keys. There is no key export or backup in this release.
+
+## Recovery watch
+
+The watch observes the selected public account while the page is visible. Successful reads schedule the next refresh after 10 seconds for pending recovery or 30 seconds otherwise. Failed reads back off from 10 to 60 seconds. Signing is disabled after a failed observation or once the last verified observation is more than 60 seconds old. Recovery readiness is calculated from the observed RPC slot, never from a local countdown.
+
+The latest 40 observations identify recovery requests, elapsed delays, cleared requests, completed recovery, and fingerprint changes. Older account-context slots are ignored. Switching vaults starts a new observation log. Copy inspection link shares only the public vault address; the JSON export includes public observations and transaction receipts, never keys.
+
+This watch is not a background alert service or an indexed account history. Changes between observations can be missed, and a closed or suspended tab cannot monitor the account. A ready recovery still requires a completion transaction.
 
 ## Verify a deployment
 
