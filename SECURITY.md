@@ -1,6 +1,6 @@
 # Security model
 
-Postbasis v0.3.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
+Postbasis v0.4.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
 
 ## Protected boundary
 
@@ -58,6 +58,16 @@ There is no public security-reporting endpoint for this private research preview
 
 The `/vault/` application is separate from the local lab. It reads Solana devnet RPC state and submits faucet-funded transactions only after user actions. It checks the exact devnet genesis, account owner, state layout, immutable PDA commitment, and deployed program hash. Program upgrades can race a client observation; the hash check does not remove upgrade-authority trust.
 
-The browser generates a disposable Ed25519 fee payer and independent Falcon keys in a worker. It does not export or persist secret keys. Reloading loses access to the session, including pending replacement keys. This is not a production custody or backup design. Public addresses and signed transactions are sent to the RPC provider; private keys are not.
+The browser generates a disposable Ed25519 fee payer and independent Falcon keys in a worker. v0.4 explicitly exports these keys only inside a password-encrypted backup file. The payer is extractable within the worker for this operation. Reloading loses the working session; restore requires the file and its password. This is not a production custody design. Public addresses and signed transactions are sent to the RPC provider; private keys are not.
 
 After a submitted transaction, confirmation and account refresh use a monotonic minimum context slot. Transport failures preserve the transaction signature, blockhash lifetime, and keys. The client does not automatically issue another authorization. Expired unobserved submissions require finalized-height, transaction-history, and account-state reconciliation. These checks rely on the configured RPC being truthful and available; they are not light-client proofs.
+
+## Encrypted session backups
+
+Backups use browser Web Crypto AES-256-GCM with a fresh 96-bit IV, 128-bit tag, and a PBKDF2-HMAC-SHA-256 key derived with 600,000 iterations and a fresh 128-bit salt. The versioned format has fixed parameters and authenticated domain separation. File size, field sets, key counts, encodings, payer derivation, Falcon public/secret correspondence, network, program, and initial vault commitment are validated before a session is installed. A restored session cannot replace an active session. RPC verification can fail after keys are installed; those keys are retained while signing remains disabled.
+
+Password strength governs resistance to offline guessing. PBKDF2 is used for built-in browser interoperability; it is not memory-hard. A minimum length is not an entropy guarantee. There is no password reset or server copy. The encrypted file contains both operator and recovery secrets plus retained and prepared replacement keys, so disclosure of the file and password defeats their operational separation. Replacing a backup does not revoke older copies. Use a long, unique password and store it separately.
+
+Prepared key changes require an updated backup before submission. After an ambiguous send, export again to include its signature. A file created before broadcast cannot preserve a later transaction signature. Restore never repeats a stored intent. Current RPC observations determine available authority; RPC honesty and availability remain assumptions. Run only one restored session for a vault at a time to avoid conflicting actions; the program nonce rejects stale approvals but does not coordinate tabs.
+
+Buffer clearing is best effort. JavaScript strings, structured clones, garbage collection, browser extensions, and compromised delivered code prevent guarantees of memory erasure or hardware isolation. Backup and restore remain unaudited and devnet-only. See `docs/session-backup.md` for the format and verification scope.

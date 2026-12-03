@@ -14,13 +14,21 @@ The homepage runs eight repeating authorization scenarios in a dedicated browser
 
 ## Status
 
-Version 0.3.0 adds bounded RPC reads, session recovery after connection errors, explicit transaction progress, and a foreground recovery watch. The devnet client supports account inspection, disposable browser sessions, and an executable network-validation runner. The unchanged v1 vault program compiles to SBPF v3. See `public/evidence/devnet.json` for the actual deployment and validation status. The local lab continues to simulate balances and time. No mainnet deployment, independent audit, or production readiness is claimed.
+Version 0.4.0 adds password-encrypted session backups, local restore, on-chain key coverage checks, and backup-before-submit preparation for key changes. Bounded RPC reads, transaction reconciliation, and the foreground recovery watch remain available. The devnet client supports account inspection, disposable browser sessions, and an executable network-validation runner. The unchanged v1 vault program compiles to SBPF v3. See `public/evidence/devnet.json` for the actual deployment and validation status. The local lab continues to simulate balances and time. No mainnet deployment, independent audit, or production readiness is claimed.
 
 The first release has one operational key and one independent recovery key. Multisig, SPL tokens, arbitrary CPI, program-upgrade administration, native recovery-key registration, and production wallet signing are not implemented.
 
+## Backup and restore
+
+Create an encrypted backup before initializing a vault. For operator rotation, recovery-key rotation, or a recovery request, prepare the replacement, download an updated backup, acknowledge saving it, then confirm the action. Restore decrypts locally, validates all key pairs and the original vault commitment, and checks current devnet state before signing is enabled. It does not replay prepared actions or submit transactions.
+
+An old backup may lack a rotated operator or pending replacement. The application displays exactly which authority keys remain available. An unresolved submission can be backed up with its original signature and reconciled after restore. Backups made before submission cannot contain that later signature. The file contains both authority roles; this is a disposable devnet recovery exercise, not independent production key custody.
+
+See [the backup format and threat model](docs/session-backup.md). The new restore lifecycle tests verify real Falcon signatures against the JavaScript reference model with injected RPC responses. They are not additional public-devnet transactions. The existing 17-transaction devnet record belongs to the unchanged program deployment.
+
 ## Connection handling and recovery watch
 
-The application retries transient reads at most twice. It does not automatically submit another transaction or create another approval. Unknown submissions retain their original signature and replacement keys until reconciliation. A confirmed transaction remains marked confirmed if its next account read fails. Keys remain in the worker while the tab is open; reloads still discard them.
+The application retries transient reads at most twice. It does not automatically submit another transaction or create another approval. Unknown submissions retain their original signature and replacement keys until reconciliation. A confirmed transaction remains marked confirmed if its next account read fails. Keys remain in the worker while the tab is open; reloads still discard the working session; restore requires an encrypted backup and its password.
 
 Recovery watch records up to 40 public observations for the selected vault, including requests, observed readiness, and authority changes. It refreshes every 10 seconds with pending recovery or 30 seconds otherwise, while the page is visible. Connection failures back off to 60 seconds. Stale or failed observations disable signing until a successful refresh. This is not a background alert service or a complete chain history.
 
@@ -84,7 +92,7 @@ Apache-2.0 for original code. Dependencies and fonts retain their own licenses. 
 
 ## Devnet application
 
-Open `/vault/` to inspect on-chain state, follow recovery, and create a disposable test session. The client checks the deployment hash before signing. Unknown submissions preserve their signature and transaction lifetime; a fresh authorization is blocked until the result or finalized expiry is reconciled. Secret keys remain in the browser worker and are lost on reload. Use only free devnet SOL.
+Open `/vault/` to inspect on-chain state, follow recovery, and create a disposable test session. The client checks the deployment hash before signing. Unknown submissions preserve their signature and transaction lifetime; a fresh authorization is blocked until the result or finalized expiry is reconciled. Secret keys remain in the browser worker and are lost on reload unless restored from an encrypted backup. Plaintext keys are never included in public evidence exports. Use only free devnet SOL.
 
 See [the devnet guide](docs/devnet.md) for the CLI lifecycle, receipts, deployment boundary, and SDK examples. The JavaScript transport is in `src/devnet.mjs`; the compatibility test consumes its exact serialized envelopes in LiteSVM.
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 · 4 December 2026
+
+- Add explicit local session backups using PBKDF2-SHA256 and AES-256-GCM, with bounded versioned parsing and no server upload.
+- Restore the payer and Falcon keys only after cryptographic and vault-commitment validation. Check current devnet state before enabling signing, and expose missing authority in older backups.
+- Prepare replacement keys before rotation or recovery, require an updated saved backup, and reject confirmation if the vault changed in between.
+- Retain unresolved signatures in updated backups and reconcile them after restore. Never restore a prepared action as an automatic transaction.
+- Add 12 backup and recovery regression tests. The 46-test JavaScript suite includes genuine Falcon signatures with injected RPC state; the deployed executable and its existing 17-transaction record are unchanged.
+- Add backup and restore forms, key coverage, password and file validation, and English documentation within the existing black interface.
+
 ## 0.3.0 · 3 December 2026
 
 - Bound transient RPC reads with request timeouts, limited retries, and operation deadlines. Expose progress and elapsed time in the vault.
