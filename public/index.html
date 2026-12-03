@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Postbasis | Authority beyond today's keys</title>
+  <meta name="description" content="Post-quantum authorization, key rotation, and delayed recovery for Solana. Explore the Postbasis research prototype and working signature lab." />
+  <meta name="theme-color" content="#090909" />
+  <meta property="og:title" content="Postbasis | Authority beyond today's keys" />
+  <meta property="og:description" content="An independent post-quantum authorization project for Solana. Real signatures. Inspectable evidence." />
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/experience.css" />
+  <link rel="stylesheet" href="/observatory.css" />
+  <script type="module" src="/site.js"></script>
+</head>
+<body class="experience">
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="code-field" aria-hidden="true"></canvas>
+  <div class="page-progress" aria-hidden="true"><i></i></div>
+  <header class="masthead">
+    <button class="menu-button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation"><span class="menu-glyph" aria-hidden="true">＋</span><span>MENU</span></button>
+    <a class="wordmark" href="/" aria-label="Postbasis home"><span aria-hidden="true">[</span> POSTBASIS <span aria-hidden="true">]</span></a>
+    <a class="masthead-action" href="/vault/">OPEN VAULT <span class="square" aria-hidden="true"></span></a>
+  </header>
+  <nav id="mobile-nav" class="navigation" aria-label="Main navigation" hidden>
+    <div class="navigation-inner">
+      <p class="micro">POSTBASIS / EXPLORE</p>
+      <a href="/vault/">DEVNET VAULT</a><a href="#protocol">THE PROTOCOL</a><a href="#observatory">LIVE OBSERVATORY</a><a href="/lab/">AUTHORIZATION LAB</a><a href="/docs/">DOCUMENTATION</a><a href="/security/">SECURITY MODEL</a>
+      <div class="navigation-foot"><span>INDEPENDENT RESEARCH</span><span>SOLANA / v0.2.0</span></div>
+    </div>
+  </nav>
+  <main id="main">
+    <section class="opening" aria-labelledby="hero-title">
+      <div class="opening-meta micro"><span>POST-QUANTUM AUTHORITY</span><span>SOLANA / RESEARCH PREVIEW</span></div>
+      <div class="identity-scene" aria-hidden="true">
+        <canvas data-ascii="identity"></canvas>
+        <div class="scan-line"></div>
+        <div class="identity-frame"><span class="micro">AUTHORITY / CONTINUITY</span><i></i><i></i><i></i><i></i><span class="micro frame-bottom">KEYS CHANGE. CONTROL REMAINS.</span></div>
+        <span class="scene-caption micro">GENERATIVE IDENTITY STUDY</span>
+      </div>
+      <div class="opening-copy">
+        <h1 id="hero-title" aria-label="Secure the next era of control."><span data-decode>SECURE</span><span data-decode>THE NEXT</span><span data-decode>ERA OF</span><span data-decode>CONTROL.</span></h1>
+        <p>Keys will change. Authority should endure.<br>Post-quantum authorization, key rotation, and recovery for Solana vaults.</p>
+        <a class="bracket-link" href="/vault/"><span>[</span> OPEN THE VAULT <span>]</span></a>
+      </div>
+      <div class="opening-bottom micro"><span>EXPERIMENTAL SOFTWARE / NOT AUDITED</span><a href="#evidence">SCROLL TO INSPECT <i class="scroll-line" aria-hidden="true"></i></a></div>
+    </section>
+
+    <section class="evidence-scene section-pad" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-top micro"><span>THE WORK, IN THE OPEN</span><span>LOCAL VERIFICATION RECORD</span></div>
+      <h2 id="evidence-title" class="display reveal">A CLAIM IS EASY.<br><span class="dim">CHECK THE WORK.</span></h2>
+      <div class="orbital-scene" aria-hidden="true"><canvas data-ascii="globe"></canvas><div class="orbital-cross"></div><span class="micro orbit-note">SIGNATURE / POLICY / STATE</span></div>
+      <div class="evidence-copy reveal"><p>A working Solana vault prototype. Real Falcon-512 signatures. Tests you can reproduce and assumptions you can inspect.</p><a class="bracket-link" href="/docs/#verification"><span>[</span> VIEW THE EVIDENCE <span>]</span></a></div>
+      <div class="metrics reveal">
+        <a href="/evidence/svm.json"><strong data-count="43">43</strong><span>compiled-program checks passed</span></a>
+        <a href="/evidence/reference-model.json"><strong data-count="14">14</strong><span>reference-model scenarios passed</span></a>
+        <a href="/docs/#wire-format"><strong>666<span>B</span></strong><span>padded Falcon-512 signature</span></a>
+        <a href="/docs/#status"><strong>LOCAL</strong><span>execution environment, not mainnet</span></a>
+      </div>
+    </section>
+
+
+    <section class="observatory section-pad" id="observatory" aria-labelledby="observatory-title">
+      <div class="section-top micro"><span>THE POSTBASIS OBSERVATORY</span><span>LIVE BROWSER SESSION</span></div>
+      <div class="observatory-heading"><h2 class="display" id="observatory-title">AUTHORITY.<br><span class="dim">IN MOTION.</span></h2><p>Watch signed actions meet the rules. Every result and timing below comes from a check running in your browser.</p></div>
+      <div class="observatory-context"><span class="context-signal" aria-hidden="true"></span><span id="signal-status" role="status">Preparing a local session…</span><span>SIMULATED STATE · REAL SIGNATURES · NO NETWORK TRANSACTIONS</span></div>
+      <div class="instrument-grid">
+        <article class="instrument instrument-flow" aria-labelledby="flow-title">
+          <div class="instrument-top"><h3 id="flow-title">+ ACTION SIGNALS</h3><span class="instrument-index" aria-hidden="true">[ A ]</span></div>
+          <div class="instrument-stage"><canvas id="signal-flow" aria-hidden="true"></canvas><span class="stage-note">SCHEMATIC AUTHORIZATION FLOW</span></div>
+          <div class="instrument-readout"><strong id="signal-verdict">STANDBY</strong><span id="signal-gate">AWAITING FIRST CHECK</span></div>
+          <p class="instrument-description" id="signal-action">Fresh operator and recovery keys are generated for this session.</p>
+          <div class="instrument-data"><span>ACCEPTED <b id="signal-accepted">0</b></span><span>REJECTED <b id="signal-rejected">0</b></span></div>
+        </article>
+        <article class="instrument instrument-timing" aria-labelledby="timing-title">
+          <div class="instrument-top"><h3 id="timing-title">+ CHECK DURATION</h3><span class="instrument-index" aria-hidden="true">[ T ]</span></div>
+          <div class="instrument-stage"><canvas id="signal-timing" aria-hidden="true"></canvas><span class="stage-note"><span id="signal-scale">NO MEASUREMENTS YET</span><span>LAST 24 CHECKS</span></span></div>
+          <div class="instrument-readout"><strong><span id="signal-duration">—</span><small>ms</small></strong><span>MEASURED IN THIS BROWSER</span></div>
+          <p class="instrument-description">One pixel column per measured check. Signing and key generation are excluded; different checks take different paths.</p>
+          <div class="instrument-data"><span><i class="legend-blue"></i> ACCEPTED</span><span><i class="legend-red"></i> REJECTED</span></div>
+        </article>
+        <article class="instrument instrument-orbit" aria-labelledby="orbit-title">
+          <div class="instrument-top"><h3 id="orbit-title">+ AUTHORITY ORBITS</h3><span class="instrument-index" aria-hidden="true">[ K ]</span></div>
+          <div class="instrument-stage"><canvas id="signal-orbits" aria-hidden="true"></canvas><span class="stage-note" id="signal-orbit-note">TEMPORARY SESSION KEYS</span></div>
+          <div class="instrument-readout"><strong id="signal-config">v—</strong><span id="signal-recovery-state">NO RECOVERY PENDING</span></div>
+          <p class="instrument-description">Operator rotation and delayed recovery change the actual local state. The orbits illustrate those roles.</p>
+          <div class="key-fingerprints"><span><i class="legend-blue"></i> OPERATOR <code id="signal-operator">GENERATING…</code></span><span><i class="legend-red"></i> RECOVERY <code id="signal-recovery">GENERATING…</code></span></div>
+        </article>
+      </div>
+      <div class="signal-receipt"><span class="receipt-label">LATEST RESULT</span><p id="signal-reason">Eight scenarios repeat automatically: valid transfer, tampering, replay, rotation, retired key, and delayed recovery.</p><time id="signal-time">—</time></div>
+      <div class="observatory-actions"><a class="bracket-link" href="/lab/"><span>[</span> TAKE CONTROL IN THE LAB <span>]</span></a><div><button id="signal-next" disabled>RUN NEXT CHECK</button><button id="signal-export" disabled>EXPORT SESSION</button><button id="signal-restart">NEW SESSION</button></div></div>
+      <p class="observatory-footnote">Local reference-model execution, not Solana activity or a security score. Recovery uses a simulated 100-slot delay. Timings depend on your device; rejection can occur before signature verification. No keys, results, or telemetry are uploaded. <a href="/docs/#observatory">How these measurements work.</a></p>
+      <noscript><p class="signal-noscript">Enable JavaScript to run the live local checks. <a href="/docs/#verification">The saved verification record</a> remains available.</p></noscript>
+    </section>
+
+    <section class="manifesto section-pad" aria-labelledby="manifesto-title">
+      <div class="section-top micro"><span>A SIGNATURE IS A START.</span><span>AUTHORITY IS THE SYSTEM.</span></div>
+      <div class="manifesto-noise" aria-hidden="true">00110101 00110001 00110111 00110100 00110000</div>
+      <h2 id="manifesto-title" class="manifesto-title reveal"><span>THE KEY</span><span>CAN CHANGE.</span><span class="outline">THE RULES</span><span>STILL HOLD.</span></h2>
+      <div class="manifesto-bottom reveal"><span class="crosshair" aria-hidden="true">⊕</span><p>A valid signature is only one check. Postbasis also binds the action to its vault, recipient, amount, nonce, expiry, and configuration.</p><a class="bracket-link" href="/security/"><span>[</span> READ THE SECURITY MODEL <span>]</span></a></div>
+    </section>
+
+    <section class="capabilities section-pad" id="protocol" aria-labelledby="protocol-title">
+      <div class="section-top micro"><span id="protocol-title">THE AUTHORIZATION LIFECYCLE</span><span>ONE VAULT. EXPLICIT PERMISSIONS.</span></div>
+      <div class="capability-layout">
+        <div class="capability-art" aria-hidden="true"><canvas data-ascii="vault"></canvas><span class="micro">PROGRAM-OWNED VAULT</span></div>
+        <div class="capability-content">
+          <div class="cap-tabs" role="tablist" aria-label="Protocol capabilities">
+            <button role="tab" id="cap-sign" aria-controls="cap-panel-sign" aria-selected="true" data-cap="sign">AUTHORIZE</button>
+            <button role="tab" id="cap-rotate" aria-controls="cap-panel-rotate" aria-selected="false" tabindex="-1" data-cap="rotate">ROTATE</button>
+            <button role="tab" id="cap-recover" aria-controls="cap-panel-recover" aria-selected="false" tabindex="-1" data-cap="recover">RECOVER</button>
+          </div>
+          <div class="cap-panel" id="cap-panel-sign" role="tabpanel" aria-labelledby="cap-sign"><h2>ONE ACTION.<br>EXACT<br>PERMISSION.</h2><p>The operator signs the complete intent. Change the recipient or amount, reuse a nonce, or submit after expiry, and the authorization is rejected.</p><a class="bracket-link" href="/docs/#wire-format"><span>[</span> INSPECT THE FORMAT <span>]</span></a></div>
+          <div class="cap-panel" id="cap-panel-rotate" role="tabpanel" aria-labelledby="cap-rotate" hidden><h2>NEW KEY.<br>SAME<br>AUTHORITY.</h2><p>Rotation requires approval from the current key and proof of possession of its replacement. The configuration advances, invalidating earlier approvals.</p><a class="bracket-link" href="/lab/"><span>[</span> TEST KEY ROTATION <span>]</span></a></div>
+          <div class="cap-panel" id="cap-panel-recover" role="tabpanel" aria-labelledby="cap-recover" hidden><h2>RECOVERY.<br>WITH TIME<br>TO RESPOND.</h2><p>An independent recovery key can nominate a replacement after device loss. A mandatory delay gives the current operator time to cancel. This does not guarantee recovery from a compromised operator.</p><a class="bracket-link" href="/security/"><span>[</span> INSPECT THE LIMITS <span>]</span></a></div>
+          <div class="capability-foot micro"><span>FALCON-512 / SHAKE256</span><span>INSPECTABLE BY DESIGN</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow section-pad" aria-labelledby="workflow-title">
+      <div class="section-top micro"><span>RUN YOUR OWN CHECKS</span><span>NO WALLET OR FUNDS REQUIRED</span></div>
+      <div class="workflow-heading reveal"><h2 id="workflow-title" class="display">PUT IT<br>TO THE TEST.</h2><p>The authorization lab runs in your browser. Signatures are real. Balances and time are simulated.</p></div>
+      <div class="workflow-grid">
+        <article class="reveal"><div class="step-graphic graphic-key" aria-hidden="true"><i></i><i></i><i></i></div><h3>CREATE.</h3><p>Generate temporary operator and recovery keys in an isolated browser worker.</p></article>
+        <article class="reveal"><div class="step-graphic graphic-scope" aria-hidden="true"><i></i><i></i><i></i></div><h3>AUTHORIZE.</h3><p>Sign an exact action. Inspect the signature, nonce, policy, and resulting state.</p></article>
+        <article class="reveal"><div class="step-graphic graphic-break" aria-hidden="true"><i></i><i></i><i></i></div><h3>CHALLENGE.</h3><p>Change a recipient, replay an approval, or attempt early recovery. Inspect the rejection.</p></article>
+      </div>
+      <div class="workflow-bottom"><a class="bracket-link" href="/lab/"><span>[</span> OPEN AUTHORIZATION LAB <span>]</span></a><span class="micro">TEMPORARY KEYS / LOCAL STATE / ZERO NETWORK TRANSACTIONS</span></div>
+    </section>
+
+    <section class="research section-pad">
+      <div class="research-title reveal"><p class="micro">INDEPENDENT RESEARCH FOR SOLANA</p><h2>BUILD FOR<br>WHAT<br>COMES NEXT.</h2></div>
+      <div class="research-body reveal"><p>Postbasis focuses on how a vault grants, changes, and recovers authority as cryptography evolves.</p><p>The vault application connects to Solana devnet. Native recovery-key integration remains planned, subject to the final Solana protocol interface.</p><a class="bracket-link" href="/docs/#roadmap"><span>[</span> EXPLORE THE ROADMAP <span>]</span></a><p class="research-note">Faucet-funded devnet research. No mainnet deployment or independent audit. Independent project; no affiliation with or endorsement by Solana Foundation.</p></div>
+    </section>
+    <section class="last-call section-pad">
+      <p class="micro reveal">START WITH SOMETHING YOU CAN VERIFY.</p>
+      <h2 class="reveal">THE NEXT ERA.<br><span class="dim">YOUR AUTHORITY.</span></h2>
+      <a class="bracket-link reveal" href="/vault/"><span>[</span> OPEN DEVNET VAULT <span>]</span></a>
+      <div class="last-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+  </main>
+  <footer class="site-footer section-pad">
+    <div class="footer-grid"><a href="/" class="footer-brand">[ POSTBASIS ]</a><p>Keys change.<br>Authority endures.</p><nav aria-label="Footer"><a href="/vault/">DEVNET VAULT</a><a href="/lab/">AUTHORIZATION LAB</a><a href="/docs/">DOCUMENTATION</a><a href="/security/">SECURITY MODEL</a><a href="https://github.com/TheTradoor/postbasis" target="_blank" rel="noopener noreferrer">GITHUB</a><a href="/downloads/postbasis-v0.2.0-source.zip">DOWNLOAD SOURCE</a></nav></div>
+    <div class="footer-bottom micro"><span>© 2026 POSTBASIS</span><span>v0.2.0 / RESEARCH PREVIEW</span><a href="#main">BACK TO TOP</a></div>
+  </footer>
+</body>
+</html>
