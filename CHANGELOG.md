@@ -1,5 +1,11 @@
 # Changelog
 
+## Black surfaces and authority motion · 3 December 2026
+
+- Replace blue-tinted application panels with pure black surfaces and neutral borders.
+- Replace the legacy two-orbit authority illustration with an original particle surface that continuously transforms between waves and a twisted loop.
+- Keep live account values independent from the decorative animation. Support mobile layouts, reduced motion, and suspension when offscreen.
+
 ## Visual refinement · 3 December 2026
 
 - Introduce self-hosted Manrope typography and a shared black interface across the homepage, documentation, security model, lab, and devnet vault.
