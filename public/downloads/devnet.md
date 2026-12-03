@@ -1,6 +1,6 @@
 # Postbasis devnet guide
 
-Version 0.3.0 extends the devnet application with bounded reads, recoverable connection failures, and public recovery observations. The executable program is unchanged from the locally tested v0.1.1 build. The deployed program, binary hash, upgrade authority, validation status, and receipts are recorded in `public/evidence/devnet.json`.
+Version 0.4.0 adds encrypted session backups and checked local restore to the devnet application. The executable program is unchanged from the locally tested v0.1.1 build. The deployed program, binary hash, upgrade authority, validation status, and receipts are recorded in `public/evidence/devnet.json`.
 
 ## Try the application
 
@@ -9,14 +9,14 @@ Open `/vault/`. The published validation vault is available for inspection. Its 
 To use your own disposable test session:
 
 1. Select **Start test session**. The worker generates a fee payer and independent operator and recovery keys.
-2. Copy the test payer address and request free devnet SOL at https://faucet.solana.com/. Keep this tab open. Never send mainnet SOL.
+2. Download an encrypted backup with a password of at least 16 characters. Save the file and password separately and acknowledge saving it. Copy the test payer address and request free devnet SOL at https://faucet.solana.com/. Keep this tab open. Never send mainnet SOL.
 3. Refresh the balance. At least 0.03 devnet SOL is required by the UI before initialization.
 4. Create the test vault. Both initial Falcon keys prove possession before the PDA is initialized.
 5. Deposit 0.01 test SOL. Sign a withdrawal, rotate an operator, or request recovery.
 6. Complete recovery after the recorded slot, or cancel it with the current operator. The 100-slot test delay is not a recommended production policy.
-7. Return spendable test funds to the payer before leaving. Reloading loses the payer and all Falcon keys. The payer is also disposable; do not put anything valuable into this session.
+7. Return spendable test funds to the payer before leaving. Reloading clears the working session; a saved backup and its password can restore the keys it contains. The payer is also disposable; do not put anything valuable into this session.
 
-The browser does not connect a production wallet. It does not persist or export secret keys. Public addresses and signed transactions go to the RPC provider. The evidence export contains public state and receipts only.
+The browser does not connect a production wallet. It exports secret keys only inside the explicit encrypted session backup. Public addresses and signed transactions go to the RPC provider. The evidence export contains public state and receipts only.
 
 ## Connection failures and transaction outcomes
 
@@ -24,7 +24,7 @@ Each RPC request has an eight-second timeout. Transient reads receive at most tw
 
 The application calls `sendTransaction` once per approved action. Solana RPC may rebroadcast that same signed envelope under its `maxRetries` setting; the application does not automatically re-sign or create another authorization. Before broadcast, the worker records the original signature and last valid block height. An ambiguous result blocks new signing actions until explicit reconciliation. A confirmed receipt is preserved if its subsequent account read fails.
 
-A connection error also preserves the payer, vault address, and all generated Falcon keys in the existing worker. Refresh restores the display without creating another session. Closing or reloading the tab still loses these keys. There is no key export or backup in this release.
+A connection error also preserves the payer, vault address, and all generated Falcon keys in the existing worker. Refresh restores the display without creating another session. Closing or reloading the tab still loses these keys. Encrypted backup and restore are available in v0.4. A backup created before a key change may lack the replacement, and a backup created before a submission cannot contain its later signature.
 
 ## Recovery watch
 
@@ -33,6 +33,16 @@ The watch observes the selected public account while the page is visible. Succes
 The latest 40 observations identify recovery requests, elapsed delays, cleared requests, completed recovery, and fingerprint changes. Older account-context slots are ignored. Switching vaults starts a new observation log. Copy inspection link shares only the public vault address; the JSON export includes public observations and transaction receipts, never keys.
 
 This watch is not a background alert service or an indexed account history. Changes between observations can be missed, and a closed or suspended tab cannot monitor the account. A ready recovery still requires a completion transaction.
+
+## Restore a session
+
+Open a fresh vault tab with no active session. Select the encrypted JSON backup and enter its password. The worker checks the file, reconstructs the keys and original vault address, and verifies the current program and account. No transaction is submitted. If RPC verification fails, keep the tab open and refresh; signing remains disabled until verification succeeds.
+
+Inspect the key coverage shown after restore. A matching recovery key can still be available when an old backup lacks the current operator. Missing keys are not recreated. An unresolved signature in the backup must be reconciled with Check pending transaction before signing again. Prepared actions are discarded on restore, while their replacement keys remain available.
+
+For key changes, select Prepare operator rotation, Prepare recovery-key rotation, or Prepare recovery request. Save the updated backup, acknowledge that it is saved, then confirm. A changed nonce or configuration invalidates the preparation and requires another explicit action. Do not run concurrent restored sessions for the same vault.
+
+See `session-backup.md` for the encrypted format, password limitations, and test scope.
 
 ## Verify a deployment
 
