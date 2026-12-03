@@ -1,0 +1,198 @@
+{
+  "binaryBytes": 184960,
+  "binarySha256": "117c79377917cc96b532442b93e1f955b024376e4e12deaf2489cd6e9111137c",
+  "notCovered": [
+    "Public devnet or mainnet deployment",
+    "Independent security audit",
+    "Formal verification",
+    "Production wallet and hardware integration"
+  ],
+  "passed": 43,
+  "release": "0.1.1",
+  "scope": "Compiled SBPF v3 ELF executed in LiteSVM 0.18.2; V1 transaction envelopes serialized and checked at <=4096 bytes",
+  "tests": [
+    {
+      "computeUnits": 795972,
+      "name": "Initialize with two key possession proofs",
+      "passed": true,
+      "transactionBytes": 3460
+    },
+    {
+      "computeUnits": 391409,
+      "name": "Authorized SOL withdrawal",
+      "passed": true,
+      "transactionBytes": 1116
+    },
+    {
+      "name": "Replayed approval rejected by the program",
+      "passed": true
+    },
+    {
+      "name": "Changed domain",
+      "passed": true
+    },
+    {
+      "name": "Changed cluster",
+      "passed": true
+    },
+    {
+      "name": "Changed program",
+      "passed": true
+    },
+    {
+      "name": "Changed vault",
+      "passed": true
+    },
+    {
+      "name": "Changed configuration",
+      "passed": true
+    },
+    {
+      "name": "Changed nonce",
+      "passed": true
+    },
+    {
+      "name": "Changed expiry",
+      "passed": true
+    },
+    {
+      "name": "Changed recipient",
+      "passed": true
+    },
+    {
+      "name": "Changed amount",
+      "passed": true
+    },
+    {
+      "name": "Changed signature",
+      "passed": true
+    },
+    {
+      "name": "Zero amount",
+      "passed": true
+    },
+    {
+      "name": "Insufficient funds / rent reserve",
+      "passed": true
+    },
+    {
+      "name": "Self transfer",
+      "passed": true
+    },
+    {
+      "name": "Unexpected committed field",
+      "passed": true
+    },
+    {
+      "name": "Classical-only authorization",
+      "passed": true
+    },
+    {
+      "name": "Reinitialization rejected",
+      "passed": true
+    },
+    {
+      "name": "Prefunded PDA initialization succeeds",
+      "passed": true
+    },
+    {
+      "name": "Substituted initial PQ owners cannot claim intended prefunded PDA",
+      "passed": true
+    },
+    {
+      "name": "Full-sized counterfeit Falcon signature",
+      "passed": true
+    },
+    {
+      "name": "Invalid replacement possession proof",
+      "passed": true
+    },
+    {
+      "name": "Wrong replacement-key commitment",
+      "passed": true
+    },
+    {
+      "name": "Rent reserve cannot be spent",
+      "passed": true
+    },
+    {
+      "name": "Exact available balance preserves rent reserve",
+      "passed": true
+    },
+    {
+      "name": "Untampered signed action expires after Clock advances",
+      "passed": true
+    },
+    {
+      "name": "Read-only vault",
+      "passed": true
+    },
+    {
+      "name": "Read-only destination",
+      "passed": true
+    },
+    {
+      "name": "Wrong vault owner",
+      "passed": true
+    },
+    {
+      "name": "Corrupted PDA commitment",
+      "passed": true
+    },
+    {
+      "computeUnits": 790314,
+      "name": "Operator rotation with possession proof",
+      "passed": true,
+      "transactionBytes": 2679
+    },
+    {
+      "name": "Retired operator rejected",
+      "passed": true
+    },
+    {
+      "name": "Replacement operator can withdraw",
+      "passed": true
+    },
+    {
+      "name": "Recovery key rotation",
+      "passed": true
+    },
+    {
+      "name": "Retired recovery key rejected",
+      "passed": true
+    },
+    {
+      "name": "Replacement recovery key accepted",
+      "passed": true
+    },
+    {
+      "computeUnits": 790871,
+      "name": "Recovery initiation",
+      "passed": true,
+      "transactionBytes": 2679
+    },
+    {
+      "name": "Valid operator withdrawal frozen during pending recovery",
+      "passed": true
+    },
+    {
+      "name": "Early recovery blocked",
+      "passed": true
+    },
+    {
+      "computeUnits": 2547,
+      "name": "Delayed permissionless finalization",
+      "passed": true,
+      "transactionBytes": 253
+    },
+    {
+      "name": "Recovered operator can withdraw",
+      "passed": true
+    },
+    {
+      "name": "Operator cancels pending recovery",
+      "passed": true
+    }
+  ],
+  "total": 43
+}

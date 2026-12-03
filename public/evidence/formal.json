@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "checkedAt": "2026-12-03T11:57:55.425Z",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "compiler": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source": "formal/Authority.lean",
+  "sourceSha256": "70bbb9ed8d1c7413d47a189abd156bda1c18cb72bb49f06159518466fc62b57b",
+  "theorems": [
+    "consume_nonce",
+    "consumed_approval_is_stale",
+    "rotation_invalidates_epoch",
+    "recovery_cannot_finish_early",
+    "completed_recovery_has_elapsed",
+    "recovery_installs_candidate"
+  ],
+  "passed": 6,
+  "scope": "Abstract authority model only. No proof of equivalence with Rust, cryptography, consensus, RPC, or browser custody."
+}
