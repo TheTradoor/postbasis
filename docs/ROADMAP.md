@@ -12,9 +12,13 @@ Completed: 17 public-devnet transactions cover initialization, funding, withdraw
 
 Completed: bounded RPC retries, explicit progress and elapsed time, preserved session metadata after read failures, transaction-outcome reconciliation, and a public foreground recovery watch with inspection links and observation export. The on-chain executable is unchanged.
 
+## v0.4: encrypted session recovery
+
+Completed: password-encrypted local backups, strict restore validation, authority coverage against current devnet state, backup-before-submit key preparation, and regression tests for session loss, old backups, pending replacements, and unresolved signatures. Restore never sends a transaction. These features remain unaudited.
+
 ## Signing and operational recovery
 
-Next: reviewed encrypted session backup and restore, restoration of pending replacement keys, device-loss exercises, and persistent external recovery alerts. These require separate custody and key-handling review. The current tab-only session and foreground watch are not production safeguards.
+Next: independent review of backup and key handling, separate custody for operator and recovery roles, and persistent external recovery alerts. The combined session backup and foreground watch are not production safeguards.
 
 ## Policy expansion
 
