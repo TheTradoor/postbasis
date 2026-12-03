@@ -11,6 +11,7 @@ import {
 } from '@solana/kit';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { ed25519 } from '@noble/curves/ed25519.js';
+import { createRpcPolicy } from './rpc-policy.mjs';
 import { hex, keyHash, unhex, initializeData, deriveVault, executeData, completeRecoveryData } from './sdk.mjs';
 
 export const DEVNET_RPC = 'https://api.devnet.solana.com';
@@ -105,11 +106,12 @@ export async function signedV1(instruction, payer, lifetime, limits = {}) {
   return { transaction, wire, bytes, signature: getSignatureFromTransaction(transaction), lifetime };
 }
 
-export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, pollMs = 1500, timeoutMs = 100_000 } = {}) {
+export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, pollMs = 1500, timeoutMs = 100_000, ...policyOptions } = {}) {
   const url = new URL(endpoint);
   if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Use an HTTPS devnet RPC endpoint');
   const rpc = injectedRpc ?? createSolanaRpc(endpoint);
-  const call = pending => pending.send({ abortSignal: AbortSignal.timeout(20_000) });
+  const policy = createRpcPolicy(policyOptions);
+  const call = policy.call;
   async function assertDevnet() {
     const genesis = await call(rpc.getGenesisHash());
     if (genesis !== DEVNET_GENESIS) throw new Error('This client only permits Solana devnet. No transaction was sent.');
@@ -142,7 +144,7 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
   }
   async function confirm(signature, lastValidBlockHeight) {
     try {
-    const deadline = Date.now() + timeoutMs;
+    const deadline = Date.now() + Math.min(timeoutMs, policy.remaining());
     while (Date.now() < deadline) {
       const { value } = await call(rpc.getSignatureStatuses([signature], { searchTransactionHistory: true }));
       const status = value[0];
@@ -157,7 +159,7 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
         const error = new Error('Blockhash expired without a confirmed receipt. Check the signature and vault before retrying.');
         error.signature = signature; error.outcome = 'unknown'; throw error;
       }
-      await delay(pollMs);
+      await delay(Math.max(0, Math.min(pollMs, deadline - Date.now())));
     }
     const error = new Error('Confirmation timed out. The transaction outcome is unknown; check its signature before retrying.');
     error.signature = signature; error.outcome = 'unknown'; throw error;
@@ -178,7 +180,7 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
     if(transaction) return {status:'confirmed',receipt:await confirm(signature,BigInt(lastValidBlockHeight))};
     return {status:'expired-unobserved',signature,finalizedBlockHeight:height,contextSlot:await call(rpc.getSlot({commitment:'finalized'})),checkedAt:new Date().toISOString()};
   }
-  async function submit(instruction, payer, { expectedErrorCode } = {}) {
+  async function submit(instruction, payer, { expectedErrorCode, onPrepared = () => {} } = {}) {
     await assertDevnet();
     let lifetime = (await call(rpc.getLatestBlockhash({ commitment: 'confirmed' }))).value;
     let signed = await signedV1(instruction, payer, lifetime);
@@ -194,8 +196,9 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
       loadedBytes: Math.min(64 * 1024 * 1024, Math.max(1_048_576, Math.ceil((Number(simulation.loadedAccountsDataSize ?? 0) + STATE_SIZE + 65536) / 32768) * 32768)) };
     lifetime = (await call(rpc.getLatestBlockhash({ commitment: 'confirmed' }))).value;
     signed = await signedV1(instruction, payer, lifetime, expectedFailure ? {} : limits);
+    onPrepared({signature:signed.signature,lastValidBlockHeight:lifetime.lastValidBlockHeight});
     try {
-      const returned = await call(rpc.sendTransaction(signed.wire, { encoding: 'base64', skipPreflight: expectedFailure, preflightCommitment: 'confirmed', maxRetries: 3n }));
+      const returned = await call(rpc.sendTransaction(signed.wire, { encoding: 'base64', skipPreflight: expectedFailure, preflightCommitment: 'confirmed', maxRetries: 3n }), {write:true});
       if (returned !== signed.signature) throw new Error('RPC returned a different transaction signature');
     } catch (cause) {
       if(isSolanaError(cause,SOLANA_ERROR__JSON_RPC__SERVER_ERROR_SEND_TRANSACTION_PREFLIGHT_FAILURE)) {
@@ -208,6 +211,6 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
     return { ...receipt, transactionBytes: signed.bytes, simulationUnits: simulation.unitsConsumed ?? null,
       expectedErrorCode: expectedErrorCode ?? null, matched: expectedFailure ? Number(receipt.error?.InstructionError?.[1]?.Custom) === expectedErrorCode : receipt.ok };
   }
-  return { endpoint, probe, assertDevnet, slot, getAccount, readVault, inspectProgram, submit, confirm, reconcile,
+  return { endpoint, probe, assertDevnet, slot, getAccount, readVault, inspectProgram, submit, confirm, reconcile, withDeadline:policy.withDeadline,
     balance: async payer => (await call(rpc.getBalance(address(payer), { commitment: 'confirmed' }))).value };
 }
