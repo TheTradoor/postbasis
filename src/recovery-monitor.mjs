@@ -8,7 +8,7 @@ export function createRecoveryMonitor() {
   }
   function observe(snapshot) {
     const v=snapshot.vault;
-    if(!v)return;
+    if(!v){previous=null;failed=false;events.length=0;return;}
     if(previous?.vault.address===v.address && BigInt(v.contextSlot)<BigInt(previous.vault.contextSlot)) return;
     if(previous?.vault.address!==v.address){previous=null;events.length=0;}
     if(failed)add('connection','Connection restored. Account state verified again.',snapshot);

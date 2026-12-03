@@ -1,9 +1,11 @@
+import { MAX_BACKUP_BYTES } from './session-backup.mjs';
 import { createRecoveryMonitor } from './recovery-monitor.mjs';
 import { explorer, jsonPublic } from './devnet.mjs';
 const $=id=>document.getElementById(id);
 const worker=new Worker('/vault-worker.js',{type:'module'});
 const monitor=createRecoveryMonitor();
 let connectionFresh=false, failures=0, requestStartedAt=0, workerFailed=false;
+let previousKeyCount=0;
 let sequence=0, busy=false, current=null, configuration=null, inspected='', activeRequest=null, nextRefreshAt=0;
 const nf=new Intl.NumberFormat('en-US');
 const text=(id,value)=>{$(id).textContent=value;};
@@ -15,16 +17,21 @@ function enableControls(){
   document.querySelectorAll('button').forEach(b=>b.disabled=busy);
   $('copy-vault-link').disabled=!current?.vault;
   $('session-start').disabled=busy||!!current?.payer;
-  $('create-vault').disabled=busy||!current?.payer||!!current?.ownedVault||configuration?.status!=='passed'||!connectionFresh||!!current?.unknown;
+  $('create-vault').disabled=busy||!current?.payer||!!current?.ownedVault||configuration?.status!=='passed'||!connectionFresh||!!current?.unknown||!current?.backup?.current||!$('backup-saved').checked||current?.backup?.verified===false;
   $('export').disabled=busy||!(current?.receipts?.length||configuration?.transactions?.length);
   const v=current?.vault,own=v?.isOwned,unknown=current?.unknown;
-  const blocked=busy||!connectionFresh;
+  const blocked=busy||!connectionFresh||current?.backup?.verified===false||!!current?.preparation;
   $('deposit').disabled=blocked||!own||!!unknown;
   for(const id of ['withdraw','rotate','rotate-recovery'])$(id).disabled=blocked||!v?.canOperate||!!v?.pending||!!unknown;
   $('begin-recovery').disabled=blocked||!v?.canRecover||!!v?.pending||!!unknown;
   $('cancel-recovery').disabled=blocked||!v?.canOperate||!v?.pending||!!unknown;
   $('complete-recovery').disabled=blocked||!own||!v?.pending||v?.pending?.remaining!=='0'||!!unknown;
   $('resolve').disabled=busy||!unknown;
+  $('backup-download').disabled=busy||!current?.payer;
+  $('restore-submit').disabled=busy||!!current?.payer||!configuration;
+  $('backup-saved').disabled=busy||!current?.backup?.current;
+  $('commit-prepared').disabled=busy||!connectionFresh||!current?.preparation||!current?.backup?.current||!$('backup-saved').checked||!!unknown||current?.backup?.verified===false;
+  $('cancel-prepared').disabled=busy||!current?.preparation||!!unknown;
 }
 function request(type,payload={}){
   if(workerFailed)return Promise.reject(new Error('The signing worker is unavailable. Inspect recorded signatures before leaving this tab.'));
@@ -40,10 +47,12 @@ worker.onmessage=({data})=>{
   if(data.progress){text('request-stage',data.stage);if(data.unknown){current??={};current.unknown=data.unknown;renderUnknown();}return;}
   const pending=activeRequest;activeRequest=null;busy=false;$('request-progress').hidden=true;
   if(data.ok){
+    if(['backup','local'].includes(data.value.kind)){current={...current,...data.value.session};renderSession();renderUnknown();enableControls();pending.resolve(data.value);return;}
     current=data.value;connectionFresh=true;failures=0;
     nextRefreshAt=Date.now()+(current.vault?.pending?10000:30000);
     monitor.observe(current);render();pending.resolve(data.value);
   }else{
+    if(['backup','cancelPrepared'].includes(pending.type)||(pending.type==='restore'&&!data.session?.payer)){current={...current,...data.session};renderSession();error(data.error);enableControls();pending.reject(new Error(data.error));return;}
     current={...current,...data.session};connectionFresh=false;failures++;
     if(current.vault)current.vault.isOwned=current.vault.address===current.ownedVault;
     renderSession();renderUnknown();renderReceipts();monitor.unavailable();renderMonitor();
@@ -59,10 +68,29 @@ worker.onerror=()=>{workerFailed=true;busy=false;connectionFresh=false;$('reques
 function renderUnknown(){const pending=current?.unknown;$('pending-transaction').hidden=!pending;if(pending)$('pending-link').href=explorer(pending.signature);}
 function link(id,value,type='address'){const el=$(id);el.textContent=value;el.href=explorer(value,type);el.hidden=false;}
 function renderSession(){
+  renderBackup();
   if(!current)return;
   $('session-details').hidden=!current.payer;
   $('my-vault').hidden=!current.ownedVault;
-  if(current.payer){text('payer',current.payer);text('payer-balance',current.payerBalance==null?'Balance unavailable':`${sol(current.payerBalance)} devnet SOL`);$('faucet').href=`https://faucet.solana.com/?walletAddress=${encodeURIComponent(current.payer)}&cluster=devnet`;if(!$('recipient').value)$('recipient').value=current.payer;text('session-status',current.ownedVault?'Session vault created. Its keys remain in this tab.':'Fund the test payer, refresh, then create your vault.');}
+  if(current.payer){text('payer',current.payer);text('payer-balance',current.payerBalance==null?'Balance unavailable':`${sol(current.payerBalance)} devnet SOL`);$('faucet').href=`https://faucet.solana.com/?walletAddress=${encodeURIComponent(current.payer)}&cluster=devnet`;if(!$('recipient').value)$('recipient').value=current.payer;text('session-status',current.ownedVault?'Session vault created. Its keys remain in this tab.':'Save an encrypted backup, fund the test payer, refresh, then create your vault.');}
+}
+function renderBackup(){
+  const hasSession=!!current?.payer,backup=current?.backup,prepared=current?.preparation;
+  $('backup-form').hidden=!hasSession;$('restore-form').hidden=hasSession;$('prepared-action').hidden=!prepared;
+  if((current?.keyCount??0)!==previousKeyCount){$('backup-saved').checked=false;previousKeyCount=current?.keyCount??0;}
+  let message='Start a session or restore a backup saved on your device.';
+  if(hasSession){
+    message=backup?.current?'The current key set is covered by an encrypted backup. Save the file and password before continuing.':'This session has keys that are not in a current backup. Download one before continuing.';
+    if(current?.unknown&&!backup?.current)message='A transaction outcome is unresolved. Download an updated backup to retain its original signature and all replacement keys.';
+    if(backup?.restored){
+      message=backup.verified?'Restored session verified against devnet. No transaction was sent.':'Keys restored locally. Refresh to verify the vault before signing.';
+      const c=backup.coverage;
+      if(c&&(!c.operator||!c.recovery||c.pending===false))message=`Backup coverage: operator ${c.operator?'available':'missing'}, recovery ${c.recovery?'available':'missing'}${c.pending===null?'':`, pending replacement ${c.pending?'available':'missing'}`}. Only available authorities can sign. A newer backup may contain the missing keys.`;
+      if(!backup.current)message+=' Save an updated backup for newly prepared keys.';
+    }
+  }
+  text('backup-status',message);$('backup-status').dataset.warning=String(hasSession&&(!backup?.current||backup?.verified===false||backup?.coverage&&(!backup.coverage.operator||!backup.coverage.recovery||backup.coverage.pending===false)));
+  if(prepared){text('prepared-description',({rotate:'Replace the operator key.',rotateRecovery:'Replace the recovery key.',beginRecovery:'Nominate a replacement operator and begin the recovery delay.'})[prepared.type]);text('prepared-fingerprint',prepared.fingerprint);}
 }
 function render(){
   text('connection','Connected · confirmed data');text('network-slot',nf.format(BigInt(current.network.slot)));text('updated',`OBSERVED ${new Date(current.checkedAt).toLocaleTimeString()}`);text('runtime',current.network.version['solana-core']);
@@ -79,6 +107,7 @@ function render(){
     text('recovery-detail',v.pending?'A replacement operator is nominated. Completion requires an on-chain transaction after the recorded slot.':'The independent recovery key can nominate a replacement operator. The current operator may cancel a request.');
     $('recovery-progress').style.width=v.pending?`${Math.min(100,Math.max(0,100-Number(BigInt(v.pending.remaining)*100n/BigInt(v.recoveryDelay))))}%`:'0%';
   }
+  else{for(const id of ['balance','reserve','version','nonce','operator','recovery','recovery-delay','recovery-ready','recovery-remaining'])text(id,'—');$('vault-explorer').hidden=true;$('vault-empty').hidden=false;text('authority-state','NO VAULT SELECTED');text('recovery-state','NO VAULT SELECTED');text('recovery-detail','Select a vault to inspect its recovery policy.');$('recovery-progress').style.width='0%';}
   renderUnknown();renderReceipts();renderMonitor();enableControls();
 }
 function renderReceipts(){
@@ -104,10 +133,33 @@ $('copy-vault-link').onclick=async()=>{
   try{await navigator.clipboard.writeText(url.href);text('copy-vault-link','Inspection link copied');}catch{notice(url.href);}
 };
 async function perform(type,payload={}){try{notice(type==='refresh'?null:'Checking devnet state. Keep this tab open until the result is confirmed.');await request(type,{vault:inspected,...payload});notice(null);}catch(e){error(e.message);notice(null);}}
+$('backup-saved').onchange=enableControls;
+$('backup-form').onsubmit=async event=>{
+  event.preventDefault();
+  let password=$('backup-password').value,confirmation=$('backup-confirm').value;
+  $('backup-password').value='';$('backup-confirm').value='';
+  try{
+    if(password!==confirmation)throw new Error('The passwords do not match. Enter them again.');
+    const result=await request('backup',{password});
+    const blob=new Blob([result.file],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=`postbasis-session-${Date.now()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    $('backup-saved').checked=false;enableControls();notice('Encrypted backup prepared. Save it and keep the password separately.');
+  }catch(e){error(e.message);}finally{password='';confirmation='';}
+};
+$('restore-form').onsubmit=async event=>{
+  event.preventDefault();const file=$('restore-file').files[0];let password=$('restore-password').value;
+  $('restore-password').value='';
+  try{
+    if(!file||file.size>MAX_BACKUP_BYTES)throw new Error('Select a Postbasis backup file no larger than 512 KB.');
+    await request('restore',{file:await file.text(),password});$('restore-file').value='';notice('Session restored and checked against devnet. No transaction was sent.');
+  }catch(e){error(e.message);}finally{password='';}
+};
+$('commit-prepared').onclick=()=>perform('commitPrepared',{savedBackup:$('backup-saved').checked});
+$('cancel-prepared').onclick=()=>perform('cancelPrepared');
 $('refresh').onclick=()=>perform('refresh');
 $('inspect-form').onsubmit=e=>{e.preventDefault();perform('refresh',{vault:$('vault-address').value.trim()});};
 $('session-start').onclick=()=>perform('session');
-$('create-vault').onclick=()=>perform('initialize');
+$('create-vault').onclick=()=>perform('initialize',{savedBackup:$('backup-saved').checked});
 $('my-vault').onclick=()=>perform('refresh',{vault:current.ownedVault});
 for(const[id,type]of[['deposit','deposit'],['rotate','rotate'],['rotate-recovery','rotateRecovery'],['begin-recovery','beginRecovery'],['cancel-recovery','cancelRecovery'],['complete-recovery','completeRecovery'],['resolve','resolve']])$(id).onclick=()=>perform(type);
 $('withdraw-form').onsubmit=e=>{e.preventDefault();try{perform('transfer',{recipient:$('recipient').value.trim(),amount:lamports($('amount').value.trim())});}catch(err){error(err.message);}};
