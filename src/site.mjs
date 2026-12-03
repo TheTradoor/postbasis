@@ -1,4 +1,5 @@
 import { startSculptures } from './sculpture.mjs';
+import { startAuthorityFields } from './authority-field.mjs';
 import { startAsciiScenes } from './ascii.mjs';
 import { startObservatory } from './signal.mjs';
 const menu=document.querySelector('.menu-button');
@@ -65,3 +66,4 @@ if(document.body.classList.contains('experience')){
 }
 
 startSculptures();
+startAuthorityFields();
