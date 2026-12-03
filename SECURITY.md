@@ -1,6 +1,6 @@
 # Security model
 
-Postbasis v0.2.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
+Postbasis v0.3.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
 
 ## Protected boundary
 

@@ -14,9 +14,15 @@ The homepage runs eight repeating authorization scenarios in a dedicated browser
 
 ## Status
 
-Version 0.2.0 adds a devnet client, account inspection, disposable browser sessions, and an executable network-validation runner. The unchanged v1 vault program compiles to SBPF v3. See `public/evidence/devnet.json` for the actual deployment and validation status. The local lab continues to simulate balances and time. No mainnet deployment, independent audit, or production readiness is claimed.
+Version 0.3.0 adds bounded RPC reads, session recovery after connection errors, explicit transaction progress, and a foreground recovery watch. The devnet client supports account inspection, disposable browser sessions, and an executable network-validation runner. The unchanged v1 vault program compiles to SBPF v3. See `public/evidence/devnet.json` for the actual deployment and validation status. The local lab continues to simulate balances and time. No mainnet deployment, independent audit, or production readiness is claimed.
 
 The first release has one operational key and one independent recovery key. Multisig, SPL tokens, arbitrary CPI, program-upgrade administration, native recovery-key registration, and production wallet signing are not implemented.
+
+## Connection handling and recovery watch
+
+The application retries transient reads at most twice. It does not automatically submit another transaction or create another approval. Unknown submissions retain their original signature and replacement keys until reconciliation. A confirmed transaction remains marked confirmed if its next account read fails. Keys remain in the worker while the tab is open; reloads still discard them.
+
+Recovery watch records up to 40 public observations for the selected vault, including requests, observed readiness, and authority changes. It refreshes every 10 seconds with pending recovery or 30 seconds otherwise, while the page is visible. Connection failures back off to 60 seconds. Stale or failed observations disable signing until a successful refresh. This is not a background alert service or a complete chain history.
 
 ## Implemented operations
 

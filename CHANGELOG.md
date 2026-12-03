@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 · 3 December 2026
+
+- Bound transient RPC reads with request timeouts, limited retries, and operation deadlines. Expose progress and elapsed time in the vault.
+- Preserve session metadata and keys after read failures. Keep confirmed receipts distinct from failed account refreshes.
+- Record the original signature before broadcast and block new signing while an outcome remains unresolved.
+- Add a foreground recovery watch, observation freshness, public inspection links, and public observation export.
+- Add 12 regression tests for retry limits, hung transports, ambiguous submissions, session preservation, replacement keys, expiry reconciliation, and observed recovery transitions. All 34 JavaScript tests pass.
+- Retain pure-black surfaces and the animated authority field. The deployed program and its 17-transaction validation record are unchanged.
+
 ## Black surfaces and authority motion · 3 December 2026
 
 - Replace blue-tinted application panels with pure black surfaces and neutral borders.
