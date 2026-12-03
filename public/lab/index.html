@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Authorization Lab | Postbasis</title>
+    <meta
+      name="description"
+      content="Run real post-quantum signature checks in an isolated local vault simulation."
+    />
+    <meta name="theme-color" content="#080909" />
+    <link rel="icon" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/site.js"></script>
+    <script type="module" src="/lab.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap">
+      <a class="brand" href="/" aria-label="Postbasis home"
+        ><img src="/assets/mark.svg" width="32" height="32" alt="" /><span
+          >postbasis</span
+        ></a
+      >
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="/#protocol">Protocol</a><a href="/security/">Security</a
+        ><a href="/docs/">Developers</a>
+      </nav>
+      <a class="button header-cta" href="/docs/">Documentation</a
+      ><button
+        class="menu-button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open navigation"
+      >
+        <span></span><span></span>
+      </button>
+    </header>
+    <nav
+      id="mobile-nav"
+      class="mobile-nav"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <a href="/">Home</a><a href="/security/">Security</a
+      ><a href="/docs/">Developers</a>
+    </nav>
+    <main id="main" class="lab-shell">
+      <div class="lab-heading">
+        <div>
+          <p class="eyebrow">POSTBASIS RESEARCH PREVIEW</p>
+          <h1>Authorization lab</h1>
+          <p>Sign an action. Test its boundary. Inspect the result.</p>
+        </div>
+        <span class="lab-status">LOCAL SIMULATION</span>
+      </div>
+      <div class="lab-notice">
+        Real Falcon-512 signatures run in your browser. Balances and time are
+        simulated. No wallet is connected, and no transaction is sent to Solana.
+      </div>
+      <div id="loading" class="loading-card" role="status">
+        <span class="spinner"></span
+        ><span id="loading-text"
+          >Generating temporary operator and recovery keys…</span
+        >
+      </div>
+      <div class="lab-grid">
+        <aside class="lab-sidebar">
+          <div class="lab-vault">
+            <p class="eyebrow">SIMULATED AVAILABLE BALANCE</p>
+            <h2>
+              <span id="balance">—</span>
+              <span style="font-size: 16px; color: #95a387">SOL</span>
+            </h2>
+            <div class="vault-detail" id="vault-id">Local vault</div>
+          </div>
+          <div class="lab-tabs" role="tablist" aria-label="Vault tools">
+            <button
+              class="lab-tab"
+              role="tab"
+              id="tab-transfer"
+              aria-selected="true"
+              aria-controls="panel-transfer"
+              data-panel="transfer"
+            >
+              <span class="tab-icon">⊞</span>Transfer</button
+            ><button
+              class="lab-tab"
+              role="tab"
+              id="tab-keys"
+              aria-selected="false"
+              aria-controls="panel-keys"
+              data-panel="keys"
+              tabindex="-1"
+            >
+              <span class="tab-icon">⌁</span>Keys</button
+            ><button
+              class="lab-tab"
+              role="tab"
+              id="tab-recovery"
+              aria-selected="false"
+              aria-controls="panel-recovery"
+              data-panel="recovery"
+              tabindex="-1"
+            >
+              <span class="tab-icon">◷</span>Recovery</button
+            ><button
+              class="lab-tab"
+              role="tab"
+              id="tab-evidence"
+              aria-selected="false"
+              aria-controls="panel-evidence"
+              data-panel="evidence"
+              tabindex="-1"
+            >
+              <span class="tab-icon">⌗</span>Evidence
+            </button>
+          </div>
+          <div class="sidebar-meta">
+            <div><span>Config</span><strong id="version">—</strong></div>
+            <div><span>Nonce</span><strong id="nonce">—</strong></div>
+            <div><span>Local slot</span><strong id="slot">—</strong></div>
+          </div>
+        </aside>
+        <div class="lab-content">
+          <section
+            class="lab-panel"
+            id="panel-transfer"
+            role="tabpanel"
+            aria-labelledby="tab-transfer"
+          >
+            <div class="panel-box">
+              <div class="panel-header">
+                <div>
+                  <h2>Authorize a transfer</h2>
+                  <p>One action, bound to one vault and one configuration.</p>
+                </div>
+                <span class="lab-status">FALCON-512</span>
+              </div>
+              <div class="panel-body">
+                <div class="field-grid">
+                  <div>
+                    <label for="recipient">Recipient fixture</label
+                    ><select id="recipient">
+                      <option value="research-treasury">
+                        Research treasury
+                      </option>
+                      <option value="operations">Operations account</option>
+                      <option value="grants">Grants account</option>
+                    </select>
+                    <p class="field-hint">
+                      Named fixtures represent local test recipients.
+                    </p>
+                  </div>
+                  <div>
+                    <label for="amount">Amount in simulated SOL</label
+                    ><input
+                      id="amount"
+                      type="text"
+                      inputmode="decimal"
+                      value="0.25"
+                      autocomplete="off"
+                    />
+                    <p class="field-hint">
+                      Up to 9 decimal places. No real funds.
+                    </p>
+                  </div>
+                </div>
+                <div class="action-summary">
+                  <span>Authorization<strong>Operator key</strong></span
+                  ><span>Validity window<strong>150 local slots</strong></span
+                  ><span>Signature size<strong>666 bytes</strong></span>
+                </div>
+                <div class="panel-actions">
+                  <button
+                    class="button primary"
+                    id="sign-transfer"
+                    data-needs-ready
+                  >
+                    Sign & execute</button
+                  ><button class="button" id="tamper-transfer" data-needs-ready>
+                    Test changed recipient</button
+                  ><button class="button" id="replay-transfer" data-needs-ready>
+                    Replay last approval
+                  </button>
+                </div>
+                <div
+                  id="transfer-result"
+                  class="result-box"
+                  role="status"
+                  hidden
+                ></div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="lab-panel"
+            id="panel-keys"
+            role="tabpanel"
+            aria-labelledby="tab-keys"
+            hidden
+          >
+            <div class="panel-box">
+              <div class="panel-header">
+                <div>
+                  <h2>Key lifecycle</h2>
+                  <p>Independent operator and recovery identities.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="key-row">
+                  <div class="key-role">
+                    Operator key<span>AUTHORIZE · ROTATE · CANCEL</span>
+                  </div>
+                  <div id="operator-key" class="key-fingerprint">
+                    Generating…
+                  </div>
+                </div>
+                <div class="key-row">
+                  <div class="key-role">
+                    Recovery key<span>NOMINATE REPLACEMENT</span>
+                  </div>
+                  <div id="recovery-key" class="key-fingerprint">
+                    Generating…
+                  </div>
+                </div>
+                <p class="key-explanation">
+                  A rotation signs the replacement key's commitment and requires
+                  a separate proof that the new secret key is held. The
+                  configuration version and nonce advance, invalidating prior
+                  approvals.
+                </p>
+                <div class="panel-actions">
+                  <button
+                    class="button primary"
+                    id="rotate-key"
+                    data-needs-ready
+                  >
+                    Rotate operator key</button
+                  ><button class="button" id="rotate-recovery" data-needs-ready>
+                    Rotate recovery key
+                  </button>
+                </div>
+                <div
+                  id="keys-result"
+                  class="result-box"
+                  role="status"
+                  hidden
+                ></div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="lab-panel"
+            id="panel-recovery"
+            role="tabpanel"
+            aria-labelledby="tab-recovery"
+            hidden
+          >
+            <div class="panel-box">
+              <div class="panel-header">
+                <div>
+                  <h2>Delayed recovery</h2>
+                  <p>Designed for a lost operator device.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="recovery-info">
+                  <span class="feature-symbol">◷</span>
+                  <div>
+                    <strong id="recovery-status">No recovery pending</strong>
+                    <p id="recovery-detail">
+                      The local policy requires a 100-slot delay.
+                    </p>
+                  </div>
+                </div>
+                <p class="key-explanation">
+                  The recovery key nominates a new operator. Transfers pause
+                  during the waiting period. The current operator may cancel;
+                  once the delay expires, anyone may finalize the stored
+                  replacement.
+                </p>
+                <div class="panel-actions">
+                  <button
+                    class="button primary"
+                    id="begin-recovery"
+                    data-needs-ready
+                  >
+                    Request recovery</button
+                  ><button
+                    class="button"
+                    id="complete-recovery"
+                    data-needs-ready
+                  >
+                    Complete recovery</button
+                  ><button class="button" id="cancel-recovery" data-needs-ready>
+                    Cancel request
+                  </button>
+                </div>
+                <div class="clock-controls">
+                  <p>
+                    Simulation clock. Advancing local time does not change a
+                    real Solana slot.
+                  </p>
+                  <button class="button" id="advance-clock" data-needs-ready>
+                    Advance 100 local slots
+                  </button>
+                </div>
+                <div
+                  id="recovery-result"
+                  class="result-box"
+                  role="status"
+                  hidden
+                ></div>
+              </div>
+            </div>
+          </section>
+          <section
+            class="lab-panel"
+            id="panel-evidence"
+            role="tabpanel"
+            aria-labelledby="tab-evidence"
+            hidden
+          >
+            <div class="panel-box">
+              <div class="panel-header">
+                <div>
+                  <h2>Adversarial checks</h2>
+                  <p>Fresh keys and real signatures for each run.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <p class="key-explanation" style="margin-top: 0">
+                  Run the reference model against valid transfers, altered
+                  actions, replay, classical-only signatures, retired keys, and
+                  recovery timing. These checks use an isolated fixture and do
+                  not change your lab vault.
+                </p>
+                <div class="evidence-controls">
+                  <button
+                    class="button primary"
+                    id="run-checks"
+                    data-needs-ready
+                  >
+                    Run 14 scenarios</button
+                  ><button class="button" id="export-evidence" disabled>
+                    Export public evidence
+                  </button>
+                </div>
+                <div
+                  id="evidence-result"
+                  class="result-box"
+                  role="status"
+                  hidden
+                ></div>
+                <div id="test-results" class="test-grid"></div>
+                <p class="lab-disclaimer">
+                  These are executable reference-model checks. They are not an
+                  independent audit, a quantum-computer test, or a proof of
+                  deployed network security. See the
+                  <a href="/docs/#verification">verification record</a> for
+                  separate Solana execution evidence.
+                </p>
+              </div>
+            </div>
+          </section>
+          <section class="lab-log" aria-label="Local activity">
+            <h3>Session activity</h3>
+            <div id="activity" class="log-list" aria-live="polite">
+              <p class="log-empty">
+                Your local verification results will appear here.
+              </p>
+            </div>
+          </section>
+          <p class="lab-disclaimer">
+            Temporary keys stay in a dedicated browser worker and are not
+            persisted or exported. Reloading ends this session. This lab is not
+            a wallet or a key backup.
+            <a href="/security/">Read the security model.</a>
+          </p>
+          <button id="reset-session" class="lab-reset" data-needs-ready>
+            Start a new local session
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="/"
+          ><img src="/assets/mark.svg" width="28" height="28" alt="" /><span
+            >postbasis</span
+          ></a
+        >
+        <div>
+          <a href="/docs/">Documentation</a><a href="/security/">Security</a><a href="https://github.com/TheTradoor/postbasis" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Independent research · v0.1.1</span
+        ><span>Experimental software · Not audited</span>
+      </div>
+    </footer>
+  </body>
+</html>
