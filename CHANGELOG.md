@@ -1,5 +1,12 @@
 # Changelog
 
+## Visual refinement · 3 December 2026
+
+- Introduce self-hosted Manrope typography and a shared black interface across the homepage, documentation, security model, lab, and devnet vault.
+- Add original animated geometric surfaces with reduced-motion support and offscreen rendering suspension.
+- Give reading pages a section index, clear evidence summaries, and scrollable technical tables.
+- Refine responsive controls and display the current 17-transaction devnet record on the homepage. Protocol behavior remains v0.2.0.
+
 ## 0.2.0 · 3 December 2026
 
 - Deploy the unchanged v0.1.1 executable to Solana devnet and publish 17 confirmed lifecycle transactions, including six expected rejections.

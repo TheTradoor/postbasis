@@ -10,6 +10,7 @@ Postbasis's original code is licensed under Apache-2.0. Its dependencies retain 
 - Lean 4: Lean FRO and contributors, Apache-2.0. Used to check the abstract specification; the compiler is not bundled in the release.
 - esbuild: Evan Wallace and contributors, MIT.
 - Inter: Rasmus Andersson and contributors, SIL Open Font License 1.1. See licenses/Inter-OFL.txt.
+- Manrope: Mikhail Sharanda, Mirko Velimirovic and contributors, SIL Open Font License 1.1. See licenses/Manrope-OFL.txt.
 - Space Grotesk: Florian Karsten and contributors, SIL Open Font License 1.1. See licenses/SpaceGrotesk-OFL.txt.
 
 The logo, layout, and animated lattice are original project assets. No Behance artwork is included. Mentioning an upstream project is attribution, not a claim of affiliation or endorsement.
