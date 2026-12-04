@@ -24,6 +24,10 @@ Process-isolated devnet runner, original-signature reconciliation, old-backup au
 
 One Falcon role per worker and encrypted backup, public enrollment and action-bound replacement proofs, separate operator/recovery fee payers, and a standalone integration client. The original V1 program and 150-slot validity rule are preserved. See `docs/independent-devices.md` and the separately scoped network evidence.
 
+## v0.6: executable Lean policy
+
+Bounded policy functions, proofs about their behavior, native differential fixtures and a diagnostic sBPF v3 build executed in LiteSVM. The existing Rust vault remains deployed. The diagnostic accepts asserted facts and cannot authorize custody. Next: strict Falcon decoding and SHAKE256 in Lean, followed by polynomial verification and a reviewed account adapter. See `docs/lean-policy.md` and `docs/falcon-lean-feasibility.md`.
+
 ## Signing and operational recovery
 
 Next: independent review of device signing, backups and exchange authentication; usability testing across physical devices; persistent external recovery alerts. The separate-role workflow establishes an application boundary, not hardware isolation or production custody.
@@ -34,7 +38,7 @@ Add threshold authorization with distinct member keys and per-action approvals. 
 
 ## Formal specification
 
-Six theorems in the v0.2 abstract Lean model establish nonce consumption, consumed-approval invalidation, epoch invalidation, the recovery time gate, and installation of the nominated operator. Signature validity and accepted-action authorization remain explicit assumptions. Next: extend to a complete transition relation and connect the specification to implementation. No implementation-level verification claim is made.
+Six theorems in the v0.2 abstract Lean model establish nonce consumption, consumed-approval invalidation, epoch invalidation, the recovery time gate, and installation of the nominated operator. Signature validity and accepted-action authorization remain explicit assumptions. The v0.6 Lean kernel adds executable policy functions and proofs about those functions. Correspondence with the deployed Rust vault and a complete cryptographic adapter remain open. No implementation-level verification claim is made.
 
 ## Production review
 
