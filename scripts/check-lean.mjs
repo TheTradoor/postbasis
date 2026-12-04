@@ -41,7 +41,7 @@ const runtime = JSON.parse(await readFile('public/evidence/lean-svm.json', 'utf8
 const elf = await readFile('public/downloads/postbasis_lean_probe.so');
 const theorems = [...(await readFile('lean/Postbasis/Proofs.lean', 'utf8')).matchAll(/^theorem\s+(\w+)/gm)].map(x => x[1]);
 const record = {
-  schema: 1, release: '0.6.0', status: 'passed', checkedAt: new Date().toISOString(),
+  schema: 1, release: JSON.parse(await readFile('package.json', 'utf8')).version, status: 'passed', checkedAt: new Date().toISOString(),
   toolchain: version, compilerCommit: '02e09746138ef5d6840ce387085aa7ad2eb96b80',
   sourceHashes, theorems, proofCount: theorems.length,
   nativeCases: cases.length, referenceCases: cases.filter(c => !c.origin.startsWith('explicit')).length,
