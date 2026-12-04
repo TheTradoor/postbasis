@@ -1,0 +1,15 @@
+name = "postbasis-policy"
+version = "0.6.0"
+defaultTargets = ["Postbasis", "policy-vectors"]
+
+[[require]]
+name = "lean-svm"
+git = "https://github.com/aeyakovenko/lean-svm.git"
+rev = "02e09746138ef5d6840ce387085aa7ad2eb96b80"
+
+[[lean_lib]]
+name = "Postbasis"
+
+[[lean_exe]]
+name = "policy-vectors"
+root = "Vectors"
