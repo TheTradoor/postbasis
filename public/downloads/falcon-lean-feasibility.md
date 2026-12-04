@@ -1,0 +1,39 @@
+# Falcon verification in Lean: feasibility assessment
+
+Reviewed for Postbasis v0.6.0 against Lean 4.36.0, lean-svm commit `02e09746138ef5d6840ce387085aa7ad2eb96b80`, and the existing `solana-falcon512` 0.2.1 source pinned by Cargo.lock.
+
+## Finding
+
+The policy now compiles from Lean into a working sBPF v3 diagnostic. Falcon verification is a separate, unfinished implementation task. Its feasibility is not established by the policy's small compute cost or compiler certificates.
+
+The pinned compiler supports scalar fixed-width arithmetic, bounded loops and pointer-based runtime memory access. Its value-layout pass rejects heap values such as `Array` and `String` at register boundaries, and caps a flattened value at 16 virtual registers. A 512-coefficient polynomial cannot be passed as an ordinary large Lean structure through that path. A verifier needs an explicit, bounds-checked memory layout, or additional compiler support with its own validation.
+
+## Required components
+
+| Component | Concrete acceptance gate |
+| --- | --- |
+| Public-key decoder | Exactly 897 input bytes, correct header, coefficients below q = 12,289, and canonical trailing bits. Compare decoded coefficients against independent vectors. |
+| Padded-signature decoder | Exactly 666 bytes in the Postbasis wire format. Reject invalid headers, truncated coefficients, negative zero and nonzero padding. Bound every input read. |
+| SHAKE256 and hash-to-point | Implement the standard SHAKE256 path used by this vault. Check known-answer tests, rate boundaries, nonce/message order and rejection sampling. Do not substitute TurboSHAKE or a Keccak syscall with different semantics. |
+| Polynomial operations | 512 coefficients, correct forward/inverse transforms and multiplication modulo q. Prove intermediate bounds and compare each stage to independent implementations. |
+| Norm verification | Signed coefficient centering, non-wrapping accumulated squared norm and the exact Falcon-512 bound. Reject boundary violations. |
+| Runtime integration | Bind the full canonical action, correct current role, candidate commitment and possession proof to real accounts. Use the runtime clock and preserve rent and recipient-credit bounds. |
+
+The existing Blueshift verifier uses explicit polynomial buffers, SHAKE-based hash-to-point and optimized NTT operations. That source is useful for interoperability review, but translating an optimized implementation line-for-line would also import its assumptions. A clear reference implementation and independent vectors should precede optimization.
+
+## Work order
+
+1. Build a native Lean reference decoder and SHAKE256 implementation with published known-answer tests. Keep parsing and arithmetic errors distinct.
+2. Define polynomial arithmetic and norm checks with executable bounds. Test valid signatures and independently generated malformed inputs, including worst-case decoding and hash-to-point paths.
+3. Lower a separately reviewed buffer-based implementation through the pinned compiler. Prove or test its correspondence to the native reference at each stage.
+4. Benchmark the complete verifier in the same local Solana runtime, including malformed inputs. Measure stack, scratch memory, instruction size and compute consumption before integrating custody.
+5. Integrate the actual account adapter and review upgrade governance and signing-device security. Run an external cryptographic and program review before any mainnet proposal.
+
+No Lean Falcon verifier, verifier benchmark, cryptographic security proof or production-custody claim is included in v0.6.0. Browser code remains JavaScript, the live devnet vault remains Rust, and the local VM harness is Rust. The executable policy and its theorems are Lean.
+
+## Inspected sources
+
+- [lean-svm value lowering](https://github.com/aeyakovenko/lean-svm/blob/02e09746138ef5d6840ce387085aa7ad2eb96b80/LeanSVM/Compiler/Lower.lean)
+- [lean-svm certified driver](https://github.com/aeyakovenko/lean-svm/blob/02e09746138ef5d6840ce387085aa7ad2eb96b80/LeanSVM/Compiler/Certify.lean)
+- [solana-falcon512 0.2.1 source](https://docs.rs/crate/solana-falcon512/0.2.1/source/src/)
+- [Noble post-quantum 0.7.1](https://github.com/paulmillr/noble-post-quantum/tree/0.7.1)
