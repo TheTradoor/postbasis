@@ -20,9 +20,13 @@ Completed: password-encrypted local backups, strict restore validation, authorit
 
 Process-isolated devnet runner, original-signature reconciliation, old-backup authority checks, stricter backup parsing, and a recorded walkthrough linked to network receipts. See `public/evidence/recovery-devnet.json` for the run status and `docs/security-review-v0.4.1.md` for the internal review. Independent review remains outstanding.
 
+## v0.5: independent device roles
+
+One Falcon role per worker and encrypted backup, public enrollment and action-bound replacement proofs, separate operator/recovery fee payers, and a standalone integration client. The original V1 program and 150-slot validity rule are preserved. See `docs/independent-devices.md` and the separately scoped network evidence.
+
 ## Signing and operational recovery
 
-Next: independent review of backup and key handling, separate custody for operator and recovery roles, and persistent external recovery alerts. The combined session backup and foreground watch are not production safeguards.
+Next: independent review of device signing, backups and exchange authentication; usability testing across physical devices; persistent external recovery alerts. The separate-role workflow establishes an application boundary, not hardware isolation or production custody.
 
 ## Policy expansion
 
