@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 4 December 2026
+
+- Add a bounded executable Lean authority policy, proofs for actual transition functions, and deterministic differential fixtures with real Falcon verification.
+- Compile the same policy through a pinned lean-svm revision into a diagnostic sBPF v3 ELF and execute it in LiteSVM.
+- Add a scoped Lean evidence explorer, source and binary hashes, reproducible checks, and a Falcon implementation assessment.
+- Preserve the deployed V1 vault and independent-device workflows. Cryptography, account integration and mainnet custody are not covered by the Lean milestone.
+
 ## 0.5.0 — 4 December 2026
 
 - Added independent operator and recovery sessions with one Falcon role per worker and encrypted backup.

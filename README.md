@@ -14,6 +14,8 @@ The homepage runs eight repeating authorization scenarios in a dedicated browser
 
 ## Status
 
+v0.6.0 adds an executable Lean policy kernel and a local sBPF v3 diagnostic. The same transition function is checked natively and executed in LiteSVM. Its proofs cover bounded counters, rejection preservation, replay and recovery properties. Falcon verification and the deployed V1 vault remain outside this Lean kernel. See [the Lean guide](docs/lean-policy.md), [verification records](public/evidence/lean-policy.json), and [Falcon feasibility assessment](docs/falcon-lean-feasibility.md). Reproduce with `node scripts/check-lean.mjs` after installing the pinned Lean and Rust toolchains.
+
 v0.5.0 adds independent operator and recovery devices at `/devices/`. Each worker and encrypted backup holds one Falcon role. Public enrollment signatures and replacement possession proofs let the devices initialize, rotate and recover the unchanged V1 vault without sharing their private keys. The legacy combined session remains at `/vault/`. See [the device guide](docs/independent-devices.md), [standalone integration client](examples/README.md), and [internal review](docs/security-review-v0.5.0.md).
 
 

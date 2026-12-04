@@ -79,3 +79,7 @@ The `/devices/` application holds one Falcon role per worker and per `postbasis-
 The combined backup descriptions above apply to the legacy `/vault/` workflow. Legacy and role backup envelopes have different authenticated domains and are not interchangeable. Separate tabs on the same host do not establish independent device security. A self-signed identity proves possession, not the human owner's identity; compare fingerprints through a trusted channel.
 
 See [the device guide](docs/independent-devices.md) and [internal review](docs/security-review-v0.5.0.md). Production key handling, external monitoring and independent cryptographic/application review remain outstanding.
+
+## Lean diagnostic boundary (v0.6.0)
+
+The executable Lean kernel accepts explicit verification premises and operates on a projected policy state. Its sBPF diagnostic accepts caller-supplied facts and time, writes a separate result account, and cannot authorize a vault. An accepting diagnostic result is not proof of a valid signature. Proofs cover the stated Lean functions; finite differential and runtime tests do not establish equivalence to the deployed Rust vault. See [the complete boundary](docs/lean-policy.md).
