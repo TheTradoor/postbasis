@@ -5,6 +5,7 @@ This is a motion graphic of the recorded run, not a screen recording or live fee
 import json
 import math
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
@@ -14,7 +15,11 @@ assert run['status'] == 'passed' and run['transactionCount'] == 10
 assert len(run['phases']) == 12 and all(p['status'] == 'passed' for p in run['phases'])
 assert run['finalState']['spendableLamports'] == '0'
 font_path = str(root / 'public/assets/manrope.ttf')
-font = lambda size: ImageFont.truetype(font_path, size)
+@lru_cache(maxsize=64)
+def font(size):
+    face = ImageFont.truetype(font_path, size)
+    face.set_variation_by_axes([500])
+    return face
 colors = {'white': '#eeeeee', 'gray': '#a7a7a7', 'muted': '#818181', 'line': '#303030', 'accent': '#bed0c4'}
 scenes = [
     ('Create & protect', 'A vault. A recoverable session.', '0.01', 'DEVNET SOL DEPOSITED',
