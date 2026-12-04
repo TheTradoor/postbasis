@@ -29,7 +29,7 @@ export async function encryptSessionBackup(payload,password){
   try{const key=await wrappingKey(password,salt);const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:128},key,plaintext);return JSON.stringify({format:FORMAT,version:1,kdf:'PBKDF2-SHA256',iterations:BACKUP_ITERATIONS,cipher:'AES-256-GCM',salt:hex(salt),iv:hex(iv),ciphertext:base64(new Uint8Array(encrypted))});}finally{plaintext.fill(0);}
 }
 export async function decryptSessionBackup(file,password){
-  if(typeof file!=='string'||file.length>MAX_BACKUP_BYTES)throw invalid();
+  if(typeof file!=='string'||file.length>MAX_BACKUP_BYTES||encoder.encode(file).length>MAX_BACKUP_BYTES)throw invalid();
   let envelope;try{envelope=JSON.parse(file);}catch{throw invalid();}
   object(envelope,['format','version','kdf','iterations','cipher','salt','iv','ciphertext']);
   if(envelope.format!==FORMAT||envelope.version!==1||envelope.kdf!=='PBKDF2-SHA256'||envelope.iterations!==BACKUP_ITERATIONS||envelope.cipher!=='AES-256-GCM')throw invalid();
@@ -65,7 +65,7 @@ export async function validateRestoredSession(payload,expectedProgram){
   const derived=deriveVault({program:addressBytes(payload.program),creator:addressBytes(payer.address),cluster:addressBytes(DEVNET_GENESIS),salt,delay:100n,operator:operator.publicKey,recovery:recovery.publicKey});
   if(publicAddress(derived.address)!==payload.vault)throw new Error('The backup vault does not match its original key commitment.');
   let unknown=null;
-  if(payload.unknown){
+  if(payload.unknown!==null){
     const u=payload.unknown;object(u,['signature','label','lastValidBlockHeight','initialization','recordedAt']);
     if(typeof u.signature!=='string'||!/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(u.signature)||!['Create test vault','deposit','transfer','rotate','beginRecovery','cancelRecovery','rotateRecovery','completeRecovery'].includes(u.label)||typeof u.initialization!=='boolean'||u.initialization!==(u.label==='Create test vault')||typeof u.recordedAt!=='string'||!Number.isFinite(Date.parse(u.recordedAt)))throw invalid();
     if(u.lastValidBlockHeight!==null)uint(u.lastValidBlockHeight);unknown={...u};
