@@ -8,3 +8,4 @@ target/
 .env*
 !.env.example
 lean/.lake/
+lean/fixtures/crypto/

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 4 December 2026
+
+- Add native Lean SHAKE256 and canonical Falcon-512 public-key and padded-signature decoders.
+- Check 2,698 cases against published NIST samples, OpenSSL, Noble and the exact existing Rust codec dependency. Include truncated lengths, invalid headers, negative zero, magnitude bounds and padding.
+- Reuse the policy, compiler and runtime infrastructure. Add a scoped cryptography record to the existing Lean research page and CI.
+- Keep the deployed vault and signing flows unchanged. Full Lean Falcon verification, cryptographic proofs and sBPF cryptography remain unfinished.
+
 ## 0.6.0 — 4 December 2026
 
 - Add a bounded executable Lean authority policy, proofs for actual transition functions, and deterministic differential fixtures with real Falcon verification.

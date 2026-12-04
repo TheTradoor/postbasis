@@ -3,7 +3,8 @@
 Postbasis's original code is licensed under Apache-2.0. Its dependencies retain their own licenses and are identified in package-lock.json and Cargo.lock.
 
 - Noble post-quantum, curves, and hashes: Paul Miller and contributors, MIT. The npm packages include their license files.
-- solana-falcon512: Blueshift contributors, MIT. The crate includes its license.
+- solana-falcon512: Blueshift contributors, MIT. The crate includes its license. The native cryptography test adapter includes the exact locked codec source at build time; it is not vendored or changed.
+- solana-shake: Blueshift contributors, MIT. Existing transitive dependency, also used by the test-only codec adapter.
 - LiteSVM: LiteSVM contributors, Apache-2.0.
 - Solana / Agave SDK libraries: their respective contributors; see individual crate licenses.
 - Solana Kit 8.0.0: Anza and contributors, MIT. See the package license.

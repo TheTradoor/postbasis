@@ -1741,6 +1741,7 @@ dependencies = [
  "solana-pubkey 4.3.0",
  "solana-rent",
  "solana-sha256-hasher",
+ "solana-shake",
  "solana-signer",
  "solana-system-interface",
  "solana-sysvar",
