@@ -12,6 +12,8 @@ await build({
     vault: "src/vault.mjs",
     "vault-worker": "src/vault-worker.mjs",
     "recovery-replay": "src/recovery-replay.mjs",
+    devices: "src/devices.mjs",
+    "role-worker": "src/role-worker.mjs",
   },
   bundle: true,
   format: "esm",

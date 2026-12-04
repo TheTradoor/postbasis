@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 version = json.loads((root / 'package.json').read_text())['version']
 output = root / f'public/downloads/postbasis-v{version}-source.zip'
 output.parent.mkdir(parents=True, exist_ok=True)
-roots = ['src', 'protocol', 'tests', 'scripts', 'docs', 'licenses', 'public', '.github', 'formal']
+roots = ['src', 'protocol', 'tests', 'scripts', 'docs', 'licenses', 'public', '.github', 'formal', 'examples']
 files = ['README.md', 'CHANGELOG.md', 'SECURITY.md', 'THIRD_PARTY_NOTICES.md', 'LICENSE', 'Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json', '.gitignore']
 with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
     for name in files:
