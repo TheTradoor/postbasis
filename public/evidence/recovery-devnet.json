@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "release": "0.4.1",
+  "status": "passed",
+  "network": "devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "preparedAt": "2026-12-04T02:40:11.221Z",
+  "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+  "vault": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+  "program": {
+    "program": "BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh",
+    "programData": "AvmTecq1tZysDe4fKjyUjWswv1hVf9wHGLKaAXMUD5iZ",
+    "deploymentSlot": "529014152",
+    "upgradeAuthority": "G3k1PRehCGLJppAx7eistGRxYLoppvBikCrdgvJrR4HX",
+    "binaryBytes": 184960,
+    "binarySha256": "117c79377917cc96b532442b93e1f955b024376e4e12deaf2489cd6e9111137c",
+    "checkedAt": "2026-12-04T02:40:11.086Z"
+  },
+  "scope": "Real Solana devnet transactions across fresh Node processes using the application controller. RPC outage and lost-response cases use explicitly injected client faults. Not a browser recording, independent audit, or mainnet assurance.",
+  "phases": [
+    {
+      "name": "initialize",
+      "processId": 14,
+      "startedAt": "2026-12-04T02:40:38.002Z",
+      "completedAt": "2026-12-04T02:42:45.840Z",
+      "submissions": 2,
+      "status": "passed"
+    },
+    {
+      "name": "restore-withdraw",
+      "processId": 26,
+      "startedAt": "2026-12-04T02:42:46.006Z",
+      "completedAt": "2026-12-04T02:43:52.189Z",
+      "submissions": 1,
+      "status": "passed"
+    },
+    {
+      "name": "rotate",
+      "processId": 38,
+      "startedAt": "2026-12-04T02:43:52.339Z",
+      "completedAt": "2026-12-04T02:45:43.564Z",
+      "submissions": 1,
+      "status": "passed"
+    },
+    {
+      "name": "old-backup",
+      "processId": 50,
+      "startedAt": "2026-12-04T02:45:43.715Z",
+      "completedAt": "2026-12-04T02:46:22.270Z",
+      "submissions": 0,
+      "status": "passed"
+    },
+    {
+      "name": "request-recovery",
+      "processId": 62,
+      "startedAt": "2026-12-04T02:46:22.436Z",
+      "completedAt": "2026-12-04T02:48:08.411Z",
+      "submissions": 1,
+      "status": "passed"
+    },
+    {
+      "name": "complete-recovery",
+      "processId": 74,
+      "startedAt": "2026-12-04T02:48:08.563Z",
+      "completedAt": "2026-12-04T02:49:49.973Z",
+      "submissions": 2,
+      "status": "passed"
+    },
+    {
+      "name": "rotate-recovery",
+      "processId": 86,
+      "startedAt": "2026-12-04T02:49:50.213Z",
+      "completedAt": "2026-12-04T02:51:36.061Z",
+      "submissions": 1,
+      "status": "passed"
+    },
+    {
+      "name": "old-recovery-backup",
+      "processId": 98,
+      "startedAt": "2026-12-04T02:51:36.219Z",
+      "completedAt": "2026-12-04T02:52:19.097Z",
+      "submissions": 0,
+      "status": "passed"
+    },
+    {
+      "name": "lost-response",
+      "processId": 110,
+      "startedAt": "2026-12-04T02:52:19.270Z",
+      "completedAt": "2026-12-04T02:53:07.310Z",
+      "submissions": 1,
+      "status": "passed"
+    },
+    {
+      "name": "reconcile",
+      "processId": 122,
+      "startedAt": "2026-12-04T02:53:07.471Z",
+      "completedAt": "2026-12-04T02:54:07.874Z",
+      "submissions": 0,
+      "status": "passed"
+    },
+    {
+      "name": "rpc-outage",
+      "processId": 134,
+      "startedAt": "2026-12-04T02:54:08.036Z",
+      "completedAt": "2026-12-04T02:54:49.328Z",
+      "submissions": 0,
+      "status": "passed"
+    },
+    {
+      "name": "withdraw-rest",
+      "processId": 146,
+      "startedAt": "2026-12-04T02:54:49.478Z",
+      "completedAt": "2026-12-04T02:56:08.088Z",
+      "submissions": 1,
+      "status": "passed"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:41:09.138Z",
+      "phase": "initialize",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": null,
+        "coverage": null,
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:41:09.092Z"
+      }
+    },
+    {
+      "name": "Initialized and deposited 0.01 devnet SOL",
+      "status": "passed",
+      "at": "2026-12-04T02:42:45.840Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 1,
+          "nonce": "0",
+          "totalLamports": "17603975",
+          "spendableLamports": "10000000",
+          "rentReserve": "7603975",
+          "operator": "909b43afa554f09fd2dc181fd15777c92bc17d43d2e80f70bf6c5c3aa3ee3e49",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529237416",
+          "contextSlot": "529237416",
+          "stateHash": "1116dd2e5261e018515fffc7d86ea2360dc500ab6b302bd315b3bea067491cc3",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:42:41.062Z"
+      }
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:43:20.090Z",
+      "phase": "restore-withdraw",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 1,
+          "nonce": "0",
+          "totalLamports": "17603975",
+          "spendableLamports": "10000000",
+          "rentReserve": "7603975",
+          "operator": "909b43afa554f09fd2dc181fd15777c92bc17d43d2e80f70bf6c5c3aa3ee3e49",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529237559",
+          "contextSlot": "529237559",
+          "stateHash": "1116dd2e5261e018515fffc7d86ea2360dc500ab6b302bd315b3bea067491cc3",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:43:15.514Z"
+      }
+    },
+    {
+      "name": "Withdrawal signed after process termination and encrypted restore",
+      "status": "passed",
+      "at": "2026-12-04T02:43:52.189Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 1,
+          "nonce": "1",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "909b43afa554f09fd2dc181fd15777c92bc17d43d2e80f70bf6c5c3aa3ee3e49",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529237695",
+          "contextSlot": "529237695",
+          "stateHash": "c4a0697c537b1a6aa14b82cf4e16d3eeb6edb017f3560b10ec51458426564c4b",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:43:47.357Z"
+      }
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:44:25.939Z",
+      "phase": "rotate",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 1,
+          "nonce": "1",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "909b43afa554f09fd2dc181fd15777c92bc17d43d2e80f70bf6c5c3aa3ee3e49",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529237837",
+          "contextSlot": "529237837",
+          "stateHash": "c4a0697c537b1a6aa14b82cf4e16d3eeb6edb017f3560b10ec51458426564c4b",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:44:21.652Z"
+      }
+    },
+    {
+      "name": "Replacement backed up before on-chain key change",
+      "status": "passed",
+      "at": "2026-12-04T02:45:43.564Z",
+      "operation": "rotate",
+      "fingerprint": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 2,
+          "nonce": "2",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529238145",
+          "contextSlot": "529238145",
+          "stateHash": "3239436a102fff2890da7068e613601898049c9c83279938640c20e7ddca3fd7",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:45:35.528Z"
+      }
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:46:16.953Z",
+      "phase": "old-backup",
+      "file": "initial.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 2,
+          "nonce": "2",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529238300",
+          "contextSlot": "529238300",
+          "stateHash": "3239436a102fff2890da7068e613601898049c9c83279938640c20e7ddca3fd7",
+          "isOwned": true,
+          "canOperate": false,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": false,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:46:12.308Z"
+      }
+    },
+    {
+      "name": "Old backup detects retired operator and retains recovery authority",
+      "status": "passed",
+      "at": "2026-12-04T02:46:22.270Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 2,
+          "nonce": "2",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529238300",
+          "contextSlot": "529238300",
+          "stateHash": "3239436a102fff2890da7068e613601898049c9c83279938640c20e7ddca3fd7",
+          "isOwned": true,
+          "canOperate": false,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": false,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:46:12.308Z"
+      },
+      "submissions": 0
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:46:56.614Z",
+      "phase": "request-recovery",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 2,
+          "nonce": "2",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529238464",
+          "contextSlot": "529238464",
+          "stateHash": "3239436a102fff2890da7068e613601898049c9c83279938640c20e7ddca3fd7",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:46:51.718Z"
+      }
+    },
+    {
+      "name": "Replacement backed up before on-chain key change",
+      "status": "passed",
+      "at": "2026-12-04T02:48:08.411Z",
+      "operation": "beginRecovery",
+      "fingerprint": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 2,
+          "nonce": "3",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": {
+            "readyAt": "529238812",
+            "fingerprint": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+            "remaining": "51"
+          },
+          "slot": "529238761",
+          "contextSlot": "529238761",
+          "stateHash": "84c6eef97a8e313ddbef113e3fbf88fdac51cda744e28601371df023dffcc9c7",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": true
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:48:03.474Z"
+      }
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:48:43.097Z",
+      "phase": "complete-recovery",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 2,
+          "nonce": "3",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": {
+            "readyAt": "529238812",
+            "fingerprint": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+            "remaining": "0"
+          },
+          "slot": "529238904",
+          "contextSlot": "529238904",
+          "stateHash": "84c6eef97a8e313ddbef113e3fbf88fdac51cda744e28601371df023dffcc9c7",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": true
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:48:38.299Z"
+      }
+    },
+    {
+      "name": "Pending replacement survives process termination",
+      "status": "passed",
+      "at": "2026-12-04T02:48:43.097Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 2,
+          "nonce": "3",
+          "totalLamports": "16603975",
+          "spendableLamports": "9000000",
+          "rentReserve": "7603975",
+          "operator": "4a4124de5f35b2e167b522fc4c3a27924a849a9cbc9f39e88a736e2402c85f31",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": {
+            "readyAt": "529238812",
+            "fingerprint": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+            "remaining": "0"
+          },
+          "slot": "529238904",
+          "contextSlot": "529238904",
+          "stateHash": "84c6eef97a8e313ddbef113e3fbf88fdac51cda744e28601371df023dffcc9c7",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": true
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:48:38.299Z"
+      }
+    },
+    {
+      "name": "Restored pending replacement completes recovery and signs withdrawal",
+      "status": "passed",
+      "at": "2026-12-04T02:49:49.973Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 3,
+          "nonce": "5",
+          "totalLamports": "15603975",
+          "spendableLamports": "8000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529239180",
+          "contextSlot": "529239180",
+          "stateHash": "f4bbb5e9c26cb3d7a8b6a33c6e9ecc361025937d1ea8dd4601754b14231f766c",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:49:44.727Z"
+      }
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:50:25.420Z",
+      "phase": "rotate-recovery",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 3,
+          "nonce": "5",
+          "totalLamports": "15603975",
+          "spendableLamports": "8000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "952d4eaacee8ae26e1ae8a5ec4e107e147f018966e4f5ad699a80577dee51d6c",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529239331",
+          "contextSlot": "529239331",
+          "stateHash": "f4bbb5e9c26cb3d7a8b6a33c6e9ecc361025937d1ea8dd4601754b14231f766c",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:50:20.361Z"
+      }
+    },
+    {
+      "name": "Replacement backed up before on-chain key change",
+      "status": "passed",
+      "at": "2026-12-04T02:51:36.061Z",
+      "operation": "rotateRecovery",
+      "fingerprint": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "15603975",
+          "spendableLamports": "8000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529239627",
+          "contextSlot": "529239627",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:51:31.436Z"
+      }
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:52:13.813Z",
+      "phase": "old-recovery-backup",
+      "file": "request-recovery-prepared.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "15603975",
+          "spendableLamports": "8000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529239783",
+          "contextSlot": "529239783",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": false
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": false,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:52:09.072Z"
+      }
+    },
+    {
+      "name": "Old backup detects retired recovery authority while retaining the operator",
+      "status": "passed",
+      "at": "2026-12-04T02:52:19.097Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "15603975",
+          "spendableLamports": "8000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529239783",
+          "contextSlot": "529239783",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": false
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": false,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:52:09.072Z"
+      },
+      "submissions": 0
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:52:55.309Z",
+      "phase": "lost-response",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "15603975",
+          "spendableLamports": "8000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529239957",
+          "contextSlot": "529239957",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:52:50.748Z"
+      }
+    },
+    {
+      "name": "Confirmed transaction response deliberately hidden from controller",
+      "status": "passed",
+      "at": "2026-12-04T02:53:07.310Z",
+      "signature": "48Y7zmpzhNJT5xmYznaJig1jDzPFrWt6gKf9PNxtZFih9Vv31GxzgAuAnUkF5yxnxz7AZFapaFuXXzcZkef4C6z1",
+      "injected": true,
+      "submissions": 1
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:53:43.885Z",
+      "phase": "reconcile",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "25603975",
+          "spendableLamports": "18000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529240147",
+          "contextSlot": "529240147",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": {
+          "signature": "48Y7zmpzhNJT5xmYznaJig1jDzPFrWt6gKf9PNxtZFih9Vv31GxzgAuAnUkF5yxnxz7AZFapaFuXXzcZkef4C6z1",
+          "label": "deposit",
+          "lastValidBlockHeight": "516300834",
+          "initialization": false,
+          "recordedAt": "2026-12-04T02:53:07.223Z"
+        },
+        "checkedAt": "2026-12-04T02:53:36.909Z"
+      }
+    },
+    {
+      "name": "Restored original signature reconciled without resubmission",
+      "status": "passed",
+      "at": "2026-12-04T02:54:07.873Z",
+      "signature": "48Y7zmpzhNJT5xmYznaJig1jDzPFrWt6gKf9PNxtZFih9Vv31GxzgAuAnUkF5yxnxz7AZFapaFuXXzcZkef4C6z1",
+      "submissions": 0,
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "25603975",
+          "spendableLamports": "18000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529240243",
+          "contextSlot": "529240243",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:54:00.423Z"
+      }
+    },
+    {
+      "name": "Injected RPC failure retains keys and blocks signing until refresh",
+      "status": "passed",
+      "at": "2026-12-04T02:54:49.327Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "25603975",
+          "spendableLamports": "18000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529240417",
+          "contextSlot": "529240417",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:54:41.968Z"
+      },
+      "submissions": 0
+    },
+    {
+      "name": "Restore verified without submission",
+      "status": "passed",
+      "at": "2026-12-04T02:55:26.495Z",
+      "phase": "withdraw-rest",
+      "file": "current.json",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "6",
+          "totalLamports": "25603975",
+          "spendableLamports": "18000000",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529240573",
+          "contextSlot": "529240573",
+          "stateHash": "ee4e25406415c343d853fb812160eb47ea095cc268775245ecf52ce911838f11",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:55:22.054Z"
+      }
+    },
+    {
+      "name": "All spendable faucet deposits returned to the test payer",
+      "status": "passed",
+      "at": "2026-12-04T02:56:08.088Z",
+      "observation": {
+        "payer": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+        "vault": {
+          "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+          "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+          "version": 4,
+          "nonce": "7",
+          "totalLamports": "7603975",
+          "spendableLamports": "0",
+          "rentReserve": "7603975",
+          "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+          "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+          "recoveryDelay": "100",
+          "pending": null,
+          "slot": "529240751",
+          "contextSlot": "529240751",
+          "stateHash": "49bf4b859a7cdc10ed1ca81c7c217dc52dcf76a2968da989b5aa2412251f976f",
+          "isOwned": true,
+          "canOperate": true,
+          "canRecover": true
+        },
+        "coverage": {
+          "operator": true,
+          "recovery": true,
+          "pending": null
+        },
+        "verified": true,
+        "unknown": null,
+        "checkedAt": "2026-12-04T02:56:02.878Z"
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "phase": "initialize",
+      "signature": "3h7evCnjGLhCMR3cCuF56PmLQfUR1vuvMf44RRHRMkSEox5E85eAUX3WZzMyDQ1ev8oypG1bZ2R1JzNw1rMHRZqg",
+      "explorer": "https://explorer.solana.com/tx/3h7evCnjGLhCMR3cCuF56PmLQfUR1vuvMf44RRHRMkSEox5E85eAUX3WZzMyDQ1ev8oypG1bZ2R1JzNw1rMHRZqg?cluster=devnet",
+      "slot": "529237097",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "784956",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 784900 of 941948 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352078",
+      "observedAt": "2026-12-04T02:41:20.541Z",
+      "transactionBytes": 3468,
+      "simulationUnits": "784956",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "initialize",
+      "signature": "4gK3aV74AA8vidKMMfFsM2tmJsMSdx7yhr8NUGwQg8jD8dwqPNUDhgrrrGgB5dQWW4b8Q2y3zz5QtNAU7UdPK882",
+      "explorer": "https://explorer.solana.com/tx/4gK3aV74AA8vidKMMfFsM2tmJsMSdx7yhr8NUGwQg8jD8dwqPNUDhgrrrGgB5dQWW4b8Q2y3zz5QtNAU7UdPK882?cluster=devnet",
+      "slot": "529237372",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796352145",
+      "observedAt": "2026-12-04T02:42:26.939Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "restore-withdraw",
+      "signature": "4VQfnXuxtnJUjm9JT5cJue2M43PkkEC2mJozeYrsGi2zm5DKBYfdVGmqKNf3s15DDYXqaLN6mQt8oYxG316SWk8u",
+      "explorer": "https://explorer.solana.com/tx/4VQfnXuxtnJUjm9JT5cJue2M43PkkEC2mJozeYrsGi2zm5DKBYfdVGmqKNf3s15DDYXqaLN6mQt8oYxG316SWk8u?cluster=devnet",
+      "slot": "529237650",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "391987",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 391931 of 470385 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352211",
+      "observedAt": "2026-12-04T02:43:33.444Z",
+      "transactionBytes": 1092,
+      "simulationUnits": "391987",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "rotate",
+      "signature": "3cZPace5QuNx11xRDh3Ay2n9aG4j29c112S1c8PnnpTHyLEXZcdzSGPKEzTibyeK8ufcCJX95LRMp5t1g7aMkrVu",
+      "explorer": "https://explorer.solana.com/tx/3cZPace5QuNx11xRDh3Ay2n9aG4j29c112S1c8PnnpTHyLEXZcdzSGPKEzTibyeK8ufcCJX95LRMp5t1g7aMkrVu?cluster=devnet",
+      "slot": "529238101",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "790107",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 790051 of 948129 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352319",
+      "observedAt": "2026-12-04T02:45:21.460Z",
+      "transactionBytes": 2654,
+      "simulationUnits": "790107",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "request-recovery",
+      "signature": "63F29WtaborHdhgt53bYtWYe9MGpyjHNCzbwiXxoux3f5SHdmN9M4zqxPojDXjzWwpsT1zj1DcDjwJvggHrzCac9",
+      "explorer": "https://explorer.solana.com/tx/63F29WtaborHdhgt53bYtWYe9MGpyjHNCzbwiXxoux3f5SHdmN9M4zqxPojDXjzWwpsT1zj1DcDjwJvggHrzCac9?cluster=devnet",
+      "slot": "529238712",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "790544",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 790488 of 948653 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352466",
+      "observedAt": "2026-12-04T02:47:48.439Z",
+      "transactionBytes": 2654,
+      "simulationUnits": "790544",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "complete-recovery",
+      "signature": "3uy9zCSdQcxwTCJgY3FeEgwkr2iUCBrd4v5SRK5YY6SvrVWwxMNu9yybPYrSRyYggwwR87MMuTH53vsDEiB8trSS",
+      "explorer": "https://explorer.solana.com/tx/3uy9zCSdQcxwTCJgY3FeEgwkr2iUCBrd4v5SRK5YY6SvrVWwxMNu9yybPYrSRyYggwwR87MMuTH53vsDEiB8trSS?cluster=devnet",
+      "slot": "529238995",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "2274",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 2218 of 20000 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352534",
+      "observedAt": "2026-12-04T02:48:56.481Z",
+      "transactionBytes": 228,
+      "simulationUnits": "2274",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "complete-recovery",
+      "signature": "5a47WPhGhd5h1pkaWbS2YYgcQjEEj5vwjMDaLXBeh1DJtotMyybHsUj5abHnhLru357CjpY5NiC36wS99354gRiU",
+      "explorer": "https://explorer.solana.com/tx/5a47WPhGhd5h1pkaWbS2YYgcQjEEj5vwjMDaLXBeh1DJtotMyybHsUj5abHnhLru357CjpY5NiC36wS99354gRiU?cluster=devnet",
+      "slot": "529239132",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "401513",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 401457 of 481816 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352567",
+      "observedAt": "2026-12-04T02:49:29.249Z",
+      "transactionBytes": 1092,
+      "simulationUnits": "401513",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "rotate-recovery",
+      "signature": "41JmmXVFURcgPFiCvULoavfrLWVM2GySH8UzC9Qv3ZstmeE61Wa7iBLjV5rRrGTzPRruNPb9LqnJTRCQdA1Vc9eM",
+      "explorer": "https://explorer.solana.com/tx/41JmmXVFURcgPFiCvULoavfrLWVM2GySH8UzC9Qv3ZstmeE61Wa7iBLjV5rRrGTzPRruNPb9LqnJTRCQdA1Vc9eM?cluster=devnet",
+      "slot": "529239583",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "780619",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 780563 of 936743 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352675",
+      "observedAt": "2026-12-04T02:51:17.175Z",
+      "transactionBytes": 2654,
+      "simulationUnits": "780619",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "lost-response",
+      "signature": "48Y7zmpzhNJT5xmYznaJig1jDzPFrWt6gKf9PNxtZFih9Vv31GxzgAuAnUkF5yxnxz7AZFapaFuXXzcZkef4C6z1",
+      "explorer": "https://explorer.solana.com/tx/48Y7zmpzhNJT5xmYznaJig1jDzPFrWt6gKf9PNxtZFih9Vv31GxzgAuAnUkF5yxnxz7AZFapaFuXXzcZkef4C6z1?cluster=devnet",
+      "slot": "529240041",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796352785",
+      "observedAt": "2026-12-04T02:53:07.221Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "phase": "withdraw-rest",
+      "signature": "5G8KkRP56KWi4PcMhhh27F4mqmmBUCHxNagrRfPe5Sq3Uv2GWecLsmU42FFkTNcgeEJ57hngrWFw6w4sLtPdC57h",
+      "explorer": "https://explorer.solana.com/tx/5G8KkRP56KWi4PcMhhh27F4mqmmBUCHxNagrRfPe5Sq3Uv2GWecLsmU42FFkTNcgeEJ57hngrWFw6w4sLtPdC57h?cluster=devnet",
+      "slot": "529240667",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "391809",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 391753 of 470171 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796352936",
+      "observedAt": "2026-12-04T02:55:38.437Z",
+      "transactionBytes": 1092,
+      "simulationUnits": "391809",
+      "expectedErrorCode": null,
+      "matched": true
+    }
+  ],
+  "activePhase": null,
+  "startedAt": "2026-12-04T02:40:37.798Z",
+  "finalState": {
+    "address": "BFwugMQ1YShqnjPmUFhPsaeaVtGMMcM67HuhtJSV9tfX",
+    "creator": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+    "version": 4,
+    "nonce": "7",
+    "totalLamports": "7603975",
+    "spendableLamports": "0",
+    "rentReserve": "7603975",
+    "operator": "b6183688f68ea27fc6813e7e149ae745070f25939488841260c4c67d1adec62b",
+    "recovery": "947b35d16fbe428e7bdf23fbbd6a61246cbbfc9ac4d76e2565479ed31f072206",
+    "recoveryDelay": "100",
+    "pending": null,
+    "slot": "529240751",
+    "contextSlot": "529240751",
+    "stateHash": "49bf4b859a7cdc10ed1ca81c7c217dc52dcf76a2968da989b5aa2412251f976f",
+    "isOwned": true,
+    "canOperate": true,
+    "canRecover": true
+  },
+  "completedAt": "2026-12-04T02:56:08.101Z",
+  "transactionCount": 10,
+  "checkCount": 24
+}
