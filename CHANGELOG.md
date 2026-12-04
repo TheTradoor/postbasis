@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1 — 4 December 2026
+
+- Add a devnet recovery runner with twelve separate processes, encrypted checkpoints, verified old-backup authority coverage, and original-signature reconciliation. Interrupted runs stop without automatic replay.
+- Add a recorded recovery walkthrough with transaction receipts and explicit fault-injection labels. Network results are kept separate from the original program-validation record.
+- Reject malformed non-null pending metadata and enforce the encrypted file size in UTF-8 bytes.
+- Expand the JavaScript suite to 49 tests, including live-state mismatch and changed-executable restore guards.
+- Publish the reproduction guide and internal review. No independent audit, mainnet readiness, or change to the deployed binary is claimed.
+
+
 ## 0.4.0 · 4 December 2026
 
 - Add explicit local session backups using PBKDF2-SHA256 and AES-256-GCM, with bounded versioned parsing and no server upload.
