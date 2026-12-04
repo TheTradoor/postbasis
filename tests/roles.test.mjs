@@ -65,6 +65,15 @@ test('recovery role cannot withdraw, rotate the operator directly, or cancel rec
  const next=await fresh(c,'operator');await imported(b,await identity(next));
  await assert.rejects(()=>b.handle('requestReplacement',{...ack,operation:'rotate'}),/current authority/);assert.equal(c.submissions,before);
 });
+test('deposit requires amount plus fee and rejects insufficient device funds before submission',async()=>{
+ const {c,a}=await enroll();const before=c.submissions;
+ for(const amount of [0n,10_000_000n,10_004_999n]){
+  c.client.balance=async()=>amount;
+  await assert.rejects(()=>a.handle('deposit',ack),/0\.010005 devnet SOL/);
+  assert.equal(c.submissions,before);assert.equal(a.publicSession().unknown,null);
+ }
+ c.client.balance=async()=>10_005_000n;await a.handle('deposit',ack);assert.equal(c.submissions,before+1);
+});
 test('operator loss recovers to a third independent signer and old operator becomes read-only',async()=>{
  const {c,a,b}=await enroll(),third=await fresh(c,'operator'),old=await save(a);
  await request(b,third,'beginRecovery');const replacementBackup=await save(third);
