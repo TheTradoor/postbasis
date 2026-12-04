@@ -42,9 +42,14 @@ private def permute (input : Array UInt64) : Array UInt64 := Id.run do
 private def xorByte (s : Array UInt64) (offset : Nat) (v : UInt8) : Array UInt64 :=
   s.set! (offset / 8) (s[offset / 8]! ^^^ (v.toUInt64 <<< ((offset % 8)*8).toUInt64))
 
-/-- SHAKE256 with the 136-byte rate and 0x1f domain suffix, including pad10*1.
-    All loops have finite input/output-derived bounds. No FFI or hash syscall. -/
-def shake256 (message : ByteArray) (outputBytes : Nat) : ByteArray := Id.run do
+/-- A finalized SHAKE256 stream. Construct through shakeStart. -/
+structure ShakeStream where
+  private mk ::
+  private lanes : Array UInt64
+  private offset : Nat
+
+/-- Absorb a byte-aligned message and apply SHAKE's domain and pad10*1. -/
+def shakeStart (message : ByteArray) : ShakeStream := Id.run do
   let mut s := Array.replicate 25 (0 : UInt64)
   let blocks := message.size / 136
   for block in [:blocks] do
@@ -55,11 +60,23 @@ def shake256 (message : ByteArray) (outputBytes : Nat) : ByteArray := Id.run do
   s := xorByte s remaining 0x1f
   s := xorByte s 135 0x80
   s := permute s
+  return ⟨s, 0⟩
+
+/-- Continue squeezing without restarting or discarding the rate position. -/
+def shakeRead (stream : ShakeStream) (outputBytes : Nat) : ByteArray × ShakeStream := Id.run do
+  let mut s := stream.lanes
+  let mut offset := stream.offset
   let mut output := ByteArray.emptyWithCapacity outputBytes
-  for i in [:outputBytes] do
-    if i > 0 && i % 136 == 0 then s := permute s
-    let offset := i % 136
+  for _ in [:outputBytes] do
+    if offset == 136 then
+      s := permute s
+      offset := 0
     output := output.push ((s[offset/8]! >>> ((offset%8)*8).toUInt64).toUInt8)
-  return output
+    offset := offset+1
+  return (output, ⟨s, offset⟩)
+
+/-- Byte-aligned SHAKE256. No FFI or hash syscall. -/
+def shake256 (message : ByteArray) (outputBytes : Nat) : ByteArray :=
+  (shakeRead (shakeStart message) outputBytes).1
 
 end Postbasis.Crypto
