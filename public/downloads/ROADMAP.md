@@ -26,7 +26,11 @@ One Falcon role per worker and encrypted backup, public enrollment and action-bo
 
 ## v0.6: executable Lean policy
 
-Bounded policy functions, proofs about their behavior, native differential fixtures and a diagnostic sBPF v3 build executed in LiteSVM. The existing Rust vault remains deployed. The diagnostic accepts asserted facts and cannot authorize custody. Next: strict Falcon decoding and SHAKE256 in Lean, followed by polynomial verification and a reviewed account adapter. See `docs/lean-policy.md` and `docs/falcon-lean-feasibility.md`.
+Bounded policy functions, proofs about their behavior, native differential fixtures and a diagnostic sBPF v3 build executed in LiteSVM. The existing Rust vault remains deployed. The diagnostic accepts asserted facts and cannot authorize custody. Native decoding and SHAKE256 follow in v0.6.1; full cryptographic verification and a reviewed account adapter remain open. See `docs/lean-policy.md` and `docs/falcon-lean-feasibility.md`.
+
+## v0.6.1: native cryptography foundations
+
+Completed: byte-aligned SHAKE256, canonical public-key and padded-signature decoding, two published NIST sample vectors and 2,698 native cases. The decoder comparison reuses the unchanged Rust dependency. Next: hash-to-point, polynomial operations and norm verification. No complete Lean signature verifier or sBPF crypto build is claimed. See `docs/lean-crypto.md`.
 
 ## Signing and operational recovery
 

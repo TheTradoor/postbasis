@@ -8,6 +8,10 @@ The policy now compiles from Lean into a working sBPF v3 diagnostic. Falcon veri
 
 The pinned compiler supports scalar fixed-width arithmetic, bounded loops and pointer-based runtime memory access. Its value-layout pass rejects heap values such as `Array` and `String` at register boundaries, and caps a flattened value at 16 virtual registers. A 512-coefficient polynomial cannot be passed as an ordinary large Lean structure through that path. A verifier needs an explicit, bounds-checked memory layout, or additional compiler support with its own validation.
 
+## v0.6.1 update
+
+The native decoder and SHAKE256 reference now pass 2,698 finite cases, including published NIST samples and complete coefficient comparisons with the locked Rust codec. See [the implementation and limits](lean-crypto.md). Hash-to-point, polynomial arithmetic, norm verification and sBPF cryptography remain open. The compiler constraints described above still apply.
+
 ## Required components
 
 | Component | Concrete acceptance gate |
@@ -23,7 +27,7 @@ The existing Blueshift verifier uses explicit polynomial buffers, SHAKE-based ha
 
 ## Work order
 
-1. Build a native Lean reference decoder and SHAKE256 implementation with published known-answer tests. Keep parsing and arithmetic errors distinct.
+1. Completed in v0.6.1: native Lean reference decoders and SHAKE256 with published samples and explicit errors. Maintain independent vectors as the implementation evolves.
 2. Define polynomial arithmetic and norm checks with executable bounds. Test valid signatures and independently generated malformed inputs, including worst-case decoding and hash-to-point paths.
 3. Lower a separately reviewed buffer-based implementation through the pinned compiler. Prove or test its correspondence to the native reference at each stage.
 4. Benchmark the complete verifier in the same local Solana runtime, including malformed inputs. Measure stack, scratch memory, instruction size and compute consumption before integrating custody.
