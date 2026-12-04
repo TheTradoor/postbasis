@@ -14,7 +14,10 @@ The homepage runs eight repeating authorization scenarios in a dedicated browser
 
 ## Status
 
-Version 0.4.1 adds a process-isolated devnet recovery runner and a receipt-backed walkthrough, alongside password-encrypted session backups, local restore, on-chain key coverage checks, and backup-before-submit preparation for key changes. Bounded RPC reads, transaction reconciliation, and the foreground recovery watch remain available. The devnet client supports account inspection, disposable browser sessions, and an executable network-validation runner. The unchanged v1 vault program compiles to SBPF v3. See `public/evidence/devnet.json` for the actual deployment and validation status. The local lab continues to simulate balances and time. No mainnet deployment, independent audit, or production readiness is claimed.
+v0.5.0 adds independent operator and recovery devices at `/devices/`. Each worker and encrypted backup holds one Falcon role. Public enrollment signatures and replacement possession proofs let the devices initialize, rotate and recover the unchanged V1 vault without sharing their private keys. The legacy combined session remains at `/vault/`. See [the device guide](docs/independent-devices.md), [standalone integration client](examples/README.md), and [internal review](docs/security-review-v0.5.0.md).
+
+
+Version 0.4.1 added a process-isolated devnet recovery runner and a receipt-backed walkthrough, alongside password-encrypted session backups, local restore, on-chain key coverage checks, and backup-before-submit preparation for key changes. Bounded RPC reads, transaction reconciliation, and the foreground recovery watch remain available. The devnet client supports account inspection, disposable browser sessions, and an executable network-validation runner. The unchanged v1 vault program compiles to SBPF v3. See `public/evidence/devnet.json` for the actual deployment and validation status. The local lab continues to simulate balances and time. No mainnet deployment, independent audit, or production readiness is claimed.
 
 The first release has one operational key and one independent recovery key. Multisig, SPL tokens, arbitrary CPI, program-upgrade administration, native recovery-key registration, and production wallet signing are not implemented.
 
@@ -107,4 +110,4 @@ This is an abstract specification, not a proof of the Rust implementation. [Scop
 
 Run `scripts/recovery-devnet.mjs` with a private directory outside the repository and a disposable faucet-funded payer. Twelve separate processes exercise backup, restore, rotation, recovery, old-file authority checks, injected response loss, and reconciliation. The runner stops on an interrupted phase without replaying transactions. See [the reproduction guide](docs/recovery-validation.md) and [the internal review](docs/security-review-v0.4.1.md). The separate `public/evidence/recovery-devnet.json` records the network run; `/recovery/` presents its receipts without sending transactions.
 
-The JavaScript suite contains 49 tests. The v0.4.1 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.
+The JavaScript suite contains 66 tests, including 17 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.

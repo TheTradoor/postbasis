@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 4 December 2026
+
+- Added independent operator and recovery sessions with one Falcon role per worker and encrypted backup.
+- Added signed public enrollment and action-bound replacement proofs for operator recovery and both key rotations.
+- Added the black, responsive `/devices/` workspace, fingerprint review, explicit backup acknowledgments and retained-signature reconciliation.
+- Kept combined v0.4 sessions available through the clearly labeled legacy vault page.
+- Added a standalone Node integration client, separate-process devnet runner and 17 role-specific regressions.
+- Preserved the deployed V1 binary, wire domains and 150-slot signature window. No production or independent-audit claim is made.
+
+
 ## 0.4.1 — 4 December 2026
 
 - Add a devnet recovery runner with twelve separate processes, encrypted checkpoints, verified old-backup authority coverage, and original-signature reconciliation. Interrupted runs stop without automatic replay.
