@@ -32,6 +32,10 @@ Bounded policy functions, proofs about their behavior, native differential fixtu
 
 Completed: byte-aligned SHAKE256, canonical public-key and padded-signature decoding, two published NIST sample vectors and 2,698 native cases. The decoder comparison reuses the unchanged Rust dependency. Next: hash-to-point, polynomial operations and norm verification. No complete Lean signature verifier or sBPF crypto build is claimed. See `docs/lean-crypto.md`.
 
+## v0.7: native Falcon verification
+
+Completed: streaming SHAKE256, hash-to-point, direct negacyclic multiplication, coefficient centering and complete verification for the existing padded Falcon-512 wire profile. The new 2,211-case suite compares full verdicts and intermediate outputs with independent implementations. Sampling-budget exhaustion remains distinct from invalidity. Next: bounded memory lowering and efficient polynomial arithmetic, followed by full sBPF resource measurements. See `docs/lean-verifier.md`.
+
 ## Signing and operational recovery
 
 Next: independent review of device signing, backups and exchange authentication; usability testing across physical devices; persistent external recovery alerts. The separate-role workflow establishes an application boundary, not hardware isolation or production custody.
