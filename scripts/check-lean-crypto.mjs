@@ -54,7 +54,7 @@ for(let i=0;i<cases.length;i++) {
 }
 const sourceHashes={};
 for(const path of ['lean/Postbasis/Crypto/Shake256.lean','lean/Postbasis/Crypto/FalconCodec.lean',
-  'lean/CryptoVectors.lean','scripts/lean-crypto-fixtures.mjs','scripts/check-lean-crypto.mjs',
+  'lean/Postbasis/Crypto/FalconVerify.lean','lean/CryptoVectors.lean','scripts/lean-crypto-fixtures.mjs','scripts/check-lean-crypto.mjs',
   'protocol/examples/crypto_codec_oracle.rs','protocol/Cargo.toml','Cargo.lock','package-lock.json']) {
   const source=await readFile(path);
   if(path.endsWith('.lean')) assert.doesNotMatch(source.toString(),/\b(?:sorry|admit)\b|^\s*(?:axiom|opaque|partial|unsafe)\s/m);
@@ -62,7 +62,7 @@ for(const path of ['lean/Postbasis/Crypto/Shake256.lean','lean/Postbasis/Crypto/
 }
 const counts={};
 for(const kind of ['shake','pk','sig']) counts[kind]=results.filter(r=>r.kind===kind).length;
-const record={schema:1,release:'0.6.1',status:'passed',checkedAt:new Date().toISOString(),toolchain,
+const record={schema:1,release:JSON.parse(await readFile('package.json','utf8')).version,status:'passed',checkedAt:new Date().toISOString(),toolchain,
   passed:results.length,counts,nistKnownAnswers:2,nobleValidSignatures:16,
   accepted:results.filter(r=>r.outcome==='accepted').length,rejected:results.filter(r=>r.outcome==='rejected').length,
   nativeProcessMs:durationMs,sourceHashes,fixtureSha256:sha(await readFile(input)),
@@ -73,7 +73,7 @@ const record={schema:1,release:'0.6.1',status:'passed',checkedAt:new Date().toIS
     'https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHAKE256_Msg0.pdf',
     'https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/examples/SHAKE256_Msg1600.pdf',
     'https://falcon-sign.info/falcon.pdf'],
-  scope:'Native Lean SHAKE256 and canonical Falcon-512 wire decoding. Finite differential tests, not cryptographic proofs. Decoding does not verify signatures. No sBPF crypto build, hash-to-point, polynomial verification, signing, key generation or vault integration.',
+  scope:'Native Lean SHAKE256 and canonical Falcon-512 wire decoding. Finite differential tests, not cryptographic proofs. Decoding does not verify signatures. This foundation record does not cover full verification; see lean-verifier.json. No sBPF crypto build, signing, key generation or vault integration.',
   results};
 await writeFile('public/evidence/lean-crypto.json',JSON.stringify(record,null,2)+'\n');
 console.log(`PASS ${results.length} cases: ${counts.shake} SHAKE256, ${counts.pk} public keys, ${counts.sig} signatures.`);
