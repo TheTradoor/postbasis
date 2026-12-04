@@ -47,7 +47,7 @@ Only public deterministic fixtures are produced. No signer keys, funded wallet o
 
 This is internal implementation validation, not an independent audit. The original 17 policy theorems do not prove the new cryptographic functions. Differential agreement is useful evidence but cannot establish cryptographic security or eliminate shared specification mistakes.
 
-Next: hash-to-point with explicit stream and rejection-sampling behavior, polynomial arithmetic, coefficient centering and the exact Falcon norm check. These need their own independent vectors before full-signature verification. Only then should a reviewed memory implementation be compiled to sBPF, benchmarked and connected to real vault accounts.
+Update in v0.7.0: hash-to-point, polynomial arithmetic, coefficient centering and norm checks are connected in the native verifier and checked by a separate 2,211-case suite. See [the verifier guide](lean-verifier.md). A reviewed memory implementation, sBPF compilation and resource measurements remain prerequisites to real-account integration.
 
 ## Primary references
 

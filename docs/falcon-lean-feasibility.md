@@ -4,13 +4,17 @@ Reviewed for Postbasis v0.6.0 against Lean 4.36.0, lean-svm commit `02e09746138e
 
 ## Finding
 
-The policy now compiles from Lean into a working sBPF v3 diagnostic. Falcon verification is a separate, unfinished implementation task. Its feasibility is not established by the policy's small compute cost or compiler certificates.
+The policy now compiles from Lean into a working sBPF v3 diagnostic. Native Falcon verification is implemented in v0.7.0; sBPF verification remains unfinished. Its feasibility is not established by the policy's small compute cost or compiler certificates.
 
 The pinned compiler supports scalar fixed-width arithmetic, bounded loops and pointer-based runtime memory access. Its value-layout pass rejects heap values such as `Array` and `String` at register boundaries, and caps a flattened value at 16 virtual registers. A 512-coefficient polynomial cannot be passed as an ordinary large Lean structure through that path. A verifier needs an explicit, bounds-checked memory layout, or additional compiler support with its own validation.
 
 ## v0.6.1 update
 
 The native decoder and SHAKE256 reference now pass 2,698 finite cases, including published NIST samples and complete coefficient comparisons with the locked Rust codec. See [the implementation and limits](lean-crypto.md). Hash-to-point, polynomial arithmetic, norm verification and sBPF cryptography remain open. The compiler constraints described above still apply.
+
+## v0.7.0 update
+
+The native reference now verifies the complete Postbasis padded Falcon-512 profile. A separate 2,211-case suite checks hash-to-point, polynomial arithmetic, norms and full verdicts. The default sampling budget can return a distinct resource error. See [scope and reproduction](lean-verifier.md). This does not resolve the sBPF memory constraints below or establish cryptographic correctness.
 
 ## Required components
 
@@ -28,7 +32,7 @@ The existing Blueshift verifier uses explicit polynomial buffers, SHAKE-based ha
 ## Work order
 
 1. Completed in v0.6.1: native Lean reference decoders and SHAKE256 with published samples and explicit errors. Maintain independent vectors as the implementation evolves.
-2. Define polynomial arithmetic and norm checks with executable bounds. Test valid signatures and independently generated malformed inputs, including worst-case decoding and hash-to-point paths.
+2. Completed as a native reference in v0.7.0: polynomial arithmetic, norm checks and full verification with independent comparisons. Further adversarial review and efficient lowering remain necessary.
 3. Lower a separately reviewed buffer-based implementation through the pinned compiler. Prove or test its correspondence to the native reference at each stage.
 4. Benchmark the complete verifier in the same local Solana runtime, including malformed inputs. Measure stack, scratch memory, instruction size and compute consumption before integrating custody.
 5. Integrate the actual account adapter and review upgrade governance and signing-device security. Run an external cryptographic and program review before any mainnet proposal.
