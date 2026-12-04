@@ -80,3 +80,5 @@ jobs:
         run: node scripts/check-lean.mjs
       - name: Check native Lean cryptography against independent implementations
         run: node scripts/check-lean-crypto.mjs
+      - name: Check complete native Falcon verification
+        run: node scripts/check-lean-verifier.mjs
