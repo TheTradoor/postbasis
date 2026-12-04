@@ -43,3 +43,7 @@ wincode = "=0.6.3"
 [[example]]
 name = "crypto_codec_oracle"
 required-features = ["crypto-oracle"]
+
+[[example]]
+name = "falcon_verify_oracle"
+required-features = ["crypto-oracle"]
