@@ -52,9 +52,42 @@ test('encrypted files use independent randomness and reject wrong passwords, tam
   await assert.rejects(()=>decryptSessionBackup(a,'another test-only password'),/incorrect or.*damaged/);
   const corrupted=JSON.parse(a);corrupted.ciphertext=(corrupted.ciphertext[0]==='A'?'B':'A')+corrupted.ciphertext.slice(1);
   await assert.rejects(()=>decryptSessionBackup(JSON.stringify(corrupted),password),/incorrect or.*damaged/);
+  for(const field of ['salt','iv']){const e=JSON.parse(a);e[field]=(e[field][0]==='0'?'1':'0')+e[field].slice(1);await assert.rejects(()=>decryptSessionBackup(JSON.stringify(e),password),/incorrect or.*damaged/);}
   for(const mutate of [e=>e.iterations=1,e=>e.iterations=1e10,e=>e.version=2,e=>e.salt='00',e=>e.iv='00',e=>e.unexpected=true,e=>e.ciphertext='AB==']){const e=JSON.parse(a);mutate(e);await assert.rejects(()=>decryptSessionBackup(JSON.stringify(e),password),/supported/);}
   await assert.rejects(()=>decryptSessionBackup('x'.repeat(MAX_BACKUP_BYTES+1),password),/supported/);
   await assert.rejects(()=>encryptSessionBackup(payload,'short'),/16 characters/);
+});
+
+test('malformed pending-transaction values cannot silently clear restored transaction metadata',async()=>{
+  const c=chain(),controller=await fresh(c);await controller.handle('session',{});
+  const payload=await decryptSessionBackup(await backup(controller),password);
+  for(const unknown of [false,0,'',[],{}]){
+    const empty=await fresh(c),file=await encryptSessionBackup({...payload,unknown},password);
+    await assert.rejects(()=>empty.handle('restore',{file,password}),/supported/);
+    assert.equal(empty.publicSession().payer,null);assert.equal(c.submissions,0);
+  }
+});
+
+test('missing or mismatched live vault state keeps a restored session locked',async()=>{
+  const {c,controller}=await initialized(),file=await backup(controller),read=c.client.readVault;
+  for(const change of [s=>({...s,creator:SYSTEM_PROGRAM}),s=>({...s,commitment:'00'.repeat(32)}),s=>({...s,delay:101n})]){
+    c.client.readVault=async(...args)=>change(await read(...args));
+    const restored=await fresh(c);await assert.rejects(()=>restored.handle('restore',{file,password}),/does not match/);
+    assert.equal(restored.publicSession().backup.verified,false);
+    await assert.rejects(()=>restored.handle('transfer',{vault:c.address,recipient:controller.publicSession().payer,amount:'1'}),/verify the restored/);
+    assert.equal(c.submissions,1);
+  }
+  c.client.readVault=read;c.client.getAccount=async()=>({value:null});
+  const restored=await fresh(c);await assert.rejects(()=>restored.handle('restore',{file,password}),/could not be found/);
+  assert.equal(restored.publicSession().backup.verified,false);
+});
+
+test('a changed executable blocks restore and later signing without discarding validated keys',async()=>{
+  const {c,controller}=await initialized(),file=await backup(controller),restored=await fresh(c);
+  c.client.inspectProgram=async()=>({program,binarySha256:'different'});
+  await assert.rejects(()=>restored.handle('restore',{file,password}),/deployed program changed/);
+  assert.equal(restored.publicSession().keyCount,2);assert.equal(restored.publicSession().backup.verified,false);
+  await assert.rejects(()=>restored.handle('deposit',{vault:c.address}),/verify the restored/);assert.equal(c.submissions,1);
 });
 test('backup before initialization restores the same payer and vault without sending a transaction',async()=>{
   const c=chain(),original=await fresh(c);await original.handle('session',{});const file=await backup(original);
