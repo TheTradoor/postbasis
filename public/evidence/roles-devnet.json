@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "release": "0.5.0",
+  "status": "passed",
+  "network": "devnet",
+  "startedAt": "2026-12-04T03:15:11.741Z",
+  "completedAt": "2026-12-04T03:34:51.785Z",
+  "program": {
+    "program": "BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh",
+    "programData": "AvmTecq1tZysDe4fKjyUjWswv1hVf9wHGLKaAXMUD5iZ",
+    "deploymentSlot": "529014152",
+    "upgradeAuthority": "G3k1PRehCGLJppAx7eistGRxYLoppvBikCrdgvJrR4HX",
+    "binaryBytes": 184960,
+    "binarySha256": "117c79377917cc96b532442b93e1f955b024376e4e12deaf2489cd6e9111137c",
+    "checkedAt": "2026-12-04T03:15:12.094Z"
+  },
+  "funder": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+  "scope": "Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.",
+  "devices": [
+    {
+      "name": "operator-a",
+      "processId": 24,
+      "startedAt": "2026-12-04T03:15:12.102Z",
+      "payer": "EGpLP7SL7MuhcZCtRsTjmuAdjoVyDD25zBvJDQL46B6M"
+    },
+    {
+      "name": "recovery-b",
+      "processId": 36,
+      "startedAt": "2026-12-04T03:15:21.557Z",
+      "payer": "AktPVmaru4BZHPsVndBwUW3mLQcsA3jvpvkJCKTACphR"
+    },
+    {
+      "name": "operator-c",
+      "processId": 48,
+      "startedAt": "2026-12-04T03:15:31.199Z",
+      "payer": "A4NinJZo3BmJ4AnvtruxEeMxKpCW2w2xM3ieuhMuRiJK"
+    },
+    {
+      "name": "recovery-d",
+      "processId": 60,
+      "startedAt": "2026-12-04T03:15:42.278Z",
+      "payer": "HAawNMecBxddRXsxoGcR72mHR5uvKuvtA8ddConuqoPq"
+    },
+    {
+      "name": "operator-a",
+      "processId": 23,
+      "startedAt": "2026-12-04T03:21:23.004Z"
+    },
+    {
+      "name": "recovery-b",
+      "processId": 35,
+      "startedAt": "2026-12-04T03:21:42.045Z"
+    },
+    {
+      "name": "operator-c",
+      "processId": 47,
+      "startedAt": "2026-12-04T03:21:56.620Z"
+    },
+    {
+      "name": "recovery-d",
+      "processId": 59,
+      "startedAt": "2026-12-04T03:22:25.716Z"
+    },
+    {
+      "name": "operator-a",
+      "processId": 14,
+      "startedAt": "2026-12-04T03:25:28.650Z"
+    },
+    {
+      "name": "recovery-b",
+      "processId": 26,
+      "startedAt": "2026-12-04T03:26:01.614Z"
+    },
+    {
+      "name": "operator-c",
+      "processId": 38,
+      "startedAt": "2026-12-04T03:26:34.845Z"
+    },
+    {
+      "name": "recovery-d",
+      "processId": 50,
+      "startedAt": "2026-12-04T03:26:58.503Z"
+    },
+    {
+      "name": "operator-c",
+      "processId": 62,
+      "startedAt": "2026-12-04T03:28:33.390Z"
+    },
+    {
+      "name": "operator-a",
+      "processId": 74,
+      "startedAt": "2026-12-04T03:30:02.656Z"
+    },
+    {
+      "name": "operator-c",
+      "processId": 15,
+      "startedAt": "2026-12-04T03:32:47.541Z"
+    },
+    {
+      "name": "operator-c",
+      "processId": 27,
+      "startedAt": "2026-12-04T03:33:32.364Z"
+    },
+    {
+      "name": "operator-c",
+      "processId": 39,
+      "startedAt": "2026-12-04T03:33:50.810Z"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Four distinct role processes and fee payers created",
+      "status": "passed",
+      "at": "2026-12-04T03:17:27.198Z",
+      "processes": [
+        24,
+        36,
+        48,
+        60
+      ]
+    },
+    {
+      "name": "operator-a restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:21:42.041Z",
+      "processId": 23
+    },
+    {
+      "name": "recovery-b restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:21:56.614Z",
+      "processId": 35
+    },
+    {
+      "name": "operator-c restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:22:25.713Z",
+      "processId": 47
+    },
+    {
+      "name": "recovery-d restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:22:46.294Z",
+      "processId": 59
+    },
+    {
+      "name": "operator-a restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:26:01.611Z",
+      "processId": 14
+    },
+    {
+      "name": "recovery-b restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:26:34.843Z",
+      "processId": 26
+    },
+    {
+      "name": "operator-c restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:26:58.500Z",
+      "processId": 38
+    },
+    {
+      "name": "recovery-d restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:27:20.196Z",
+      "processId": 50
+    },
+    {
+      "name": "Confirmed initialization reconciled; separate recovery cannot withdraw",
+      "status": "passed",
+      "at": "2026-12-04T03:27:58.312Z"
+    },
+    {
+      "name": "operator-c restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:29:04.172Z",
+      "processId": 62
+    },
+    {
+      "name": "Operator A terminated; restored C controls recovered vault",
+      "status": "passed",
+      "at": "2026-12-04T03:30:02.654Z",
+      "operator": "782408a23125c3885dea10e42b91d8ec3258a7014ae4fdddf92c5cbe20eb2e87"
+    },
+    {
+      "name": "operator-a restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:30:21.139Z",
+      "processId": 74
+    },
+    {
+      "name": "Old operator backup cannot sign after recovery",
+      "status": "passed",
+      "at": "2026-12-04T03:30:21.377Z"
+    },
+    {
+      "name": "Recovery B retired; separate recovery D active",
+      "status": "passed",
+      "at": "2026-12-04T03:31:13.445Z"
+    },
+    {
+      "name": "operator-c restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:33:06.093Z",
+      "processId": 15
+    },
+    {
+      "name": "operator-c restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-04T03:33:45.539Z",
+      "processId": 27
+    },
+    {
+      "name": "Original signature reconciled after process restart without resubmission",
+      "status": "passed",
+      "at": "2026-12-04T03:33:50.800Z"
+    },
+    {
+      "name": "RPC failure blocks signing; final spendable deposits returned to funder",
+      "status": "passed",
+      "at": "2026-12-04T03:34:51.784Z"
+    }
+  ],
+  "transactions": [
+    {
+      "device": "funder",
+      "step": "fund-A",
+      "signature": "5KD9cDHxj6JmhTVkxf3JNUNrioev5XTHMuYfCcmikrSzzYbKbtHZmQfXhLDm5QAxctWRJzpzuYqSofA8CyUc3JN8",
+      "explorer": "https://explorer.solana.com/tx/5KD9cDHxj6JmhTVkxf3JNUNrioev5XTHMuYfCcmikrSzzYbKbtHZmQfXhLDm5QAxctWRJzpzuYqSofA8CyUc3JN8?cluster=devnet",
+      "slot": "529245818",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796354174",
+      "observedAt": "2026-12-04T03:16:16.661Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "funder",
+      "step": "fund-B",
+      "signature": "Kr7JQ7k5fbyuARVU1wAJFRNDMYA7g6aZZZku1G2LActs4LTTZHGePb6UVh8y652ZVPUCQ1T4xHthRcz8fseKvYf",
+      "explorer": "https://explorer.solana.com/tx/Kr7JQ7k5fbyuARVU1wAJFRNDMYA7g6aZZZku1G2LActs4LTTZHGePb6UVh8y652ZVPUCQ1T4xHthRcz8fseKvYf?cluster=devnet",
+      "slot": "529245911",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796354197",
+      "observedAt": "2026-12-04T03:16:39.335Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "funder",
+      "step": "fund-C",
+      "signature": "3rAdynDnN4a6L2mc3DmCY6zV2QmzXTsG9qdqb1aSnFB5T1LHN68ncyqBWzWQ2jhjHUN73x6nDS2QWo9CsBVk9QJ2",
+      "explorer": "https://explorer.solana.com/tx/3rAdynDnN4a6L2mc3DmCY6zV2QmzXTsG9qdqb1aSnFB5T1LHN68ncyqBWzWQ2jhjHUN73x6nDS2QWo9CsBVk9QJ2?cluster=devnet",
+      "slot": "529246016",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796354223",
+      "observedAt": "2026-12-04T03:17:05.006Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "funder",
+      "step": "fund-D",
+      "signature": "2VBVPKuAHG76hztbZm2V1hG7Dgvgk4aiiERWK5pp7TCEGctbYFLeNVkRMwAnBaWjMYszQk77CBpxbUrG71nrCGY4",
+      "explorer": "https://explorer.solana.com/tx/2VBVPKuAHG76hztbZm2V1hG7Dgvgk4aiiERWK5pp7TCEGctbYFLeNVkRMwAnBaWjMYszQk77CBpxbUrG71nrCGY4?cluster=devnet",
+      "slot": "529246108",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796354245",
+      "observedAt": "2026-12-04T03:17:27.197Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-a",
+      "step": "enroll-and-deposit",
+      "signature": "2qywqq6GTrLdW9WwHUwKXBkaBUV6Y67RXcVVFCeHVjSPaVigQZbuuQpoWfBm4hhwALMj1sqbK9WoYKczqDUChQcL",
+      "explorer": "https://explorer.solana.com/tx/2qywqq6GTrLdW9WwHUwKXBkaBUV6Y67RXcVVFCeHVjSPaVigQZbuuQpoWfBm4hhwALMj1sqbK9WoYKczqDUChQcL?cluster=devnet",
+      "slot": "529247583",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "797103",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 797047 of 956524 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796354598",
+      "observedAt": "2026-12-04T03:25:28.644Z"
+    },
+    {
+      "device": "operator-a",
+      "step": "enroll-and-deposit",
+      "signature": "2HJiUfSce6dDgw5Xbuy6Knn88B6Cr2SPmybx7ZWETeNZiAD9a2r1eXHpBEi4RiFVnS5Vqkcf5wjNVFXrYdgGL6RS",
+      "explorer": "https://explorer.solana.com/tx/2HJiUfSce6dDgw5Xbuy6Knn88B6Cr2SPmybx7ZWETeNZiAD9a2r1eXHpBEi4RiFVnS5Vqkcf5wjNVFXrYdgGL6RS?cluster=devnet",
+      "slot": "529248676",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796354860",
+      "observedAt": "2026-12-04T03:27:41.806Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "recovery-b",
+      "step": "recover-to-third-device",
+      "signature": "4ZKRwpLmcPSdgznfDRQmt3XwEozjaG2W9kSJzaWBUkXKxhdRKo7GrezutypWjGhNszK77x7UXkePWqq8u1fTYDTy",
+      "explorer": "https://explorer.solana.com/tx/4ZKRwpLmcPSdgznfDRQmt3XwEozjaG2W9kSJzaWBUkXKxhdRKo7GrezutypWjGhNszK77x7UXkePWqq8u1fTYDTy?cluster=devnet",
+      "slot": "529248868",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "780360",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 780304 of 936432 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796354906",
+      "observedAt": "2026-12-04T03:28:28.609Z",
+      "transactionBytes": 2654,
+      "simulationUnits": "780360",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "recovery-b",
+      "step": "recover-to-third-device",
+      "signature": "3wGs7mvYoosZxfK5bdzBaW6yZcgKuWD1XUXnjQgkfhagwDci6KrVa6PGtRH9gtajCqocKZxCp15hYiNxiTAhL8m1",
+      "explorer": "https://explorer.solana.com/tx/3wGs7mvYoosZxfK5bdzBaW6yZcgKuWD1XUXnjQgkfhagwDci6KrVa6PGtRH9gtajCqocKZxCp15hYiNxiTAhL8m1?cluster=devnet",
+      "slot": "529249104",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "2274",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 2218 of 20000 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796354963",
+      "observedAt": "2026-12-04T03:29:25.125Z",
+      "transactionBytes": 228,
+      "simulationUnits": "2274",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-c",
+      "step": "recover-to-third-device",
+      "signature": "35u1BTzBan3cwLyBjhjpCCd2t4NtsuEntU22cCNqBcpdndasVTqcmiGwSP1gaeFJt3EfYwZF6rte1CFTzdLa7Bhm",
+      "explorer": "https://explorer.solana.com/tx/35u1BTzBan3cwLyBjhjpCCd2t4NtsuEntU22cCNqBcpdndasVTqcmiGwSP1gaeFJt3EfYwZF6rte1CFTzdLa7Bhm?cluster=devnet",
+      "slot": "529249243",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "391378",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 391322 of 469654 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796354996",
+      "observedAt": "2026-12-04T03:29:58.130Z",
+      "transactionBytes": 1124,
+      "simulationUnits": "391378",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-c",
+      "step": "rotate-recovery-device",
+      "signature": "5D6uKGG5HBFGyYjrLLPxcRUUFn1TaKpGTKkxLZPBjy8mdyU6WkiCmfYJEoyRUF7Rid9xJ6xh8q63VRw9Dm47tizb",
+      "explorer": "https://explorer.solana.com/tx/5D6uKGG5HBFGyYjrLLPxcRUUFn1TaKpGTKkxLZPBjy8mdyU6WkiCmfYJEoyRUF7Rid9xJ6xh8q63VRw9Dm47tizb?cluster=devnet",
+      "slot": "529249461",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "790681",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 790625 of 948818 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796355048",
+      "observedAt": "2026-12-04T03:30:50.602Z",
+      "transactionBytes": 2654,
+      "simulationUnits": "790681",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-c",
+      "step": "ambiguous-submit-and-restore",
+      "signature": "KD8o2GbRmoZtxPq7sg6EqQo88FD2gAAFqmdhkqruLdd7AEpLhicMDohUaLC6musiZGnY8iEXH9oTczNqWMDNb31",
+      "explorer": "https://explorer.solana.com/tx/KD8o2GbRmoZtxPq7sg6EqQo88FD2gAAFqmdhkqruLdd7AEpLhicMDohUaLC6musiZGnY8iEXH9oTczNqWMDNb31?cluster=devnet",
+      "slot": "529250136",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "391376",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 391320 of 469652 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796355210",
+      "observedAt": "2026-12-04T03:33:32.270Z",
+      "transactionBytes": 1124,
+      "simulationUnits": "391376",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-c",
+      "step": "rpc-failure-and-final-withdrawal",
+      "signature": "523Sv76Zd9gzUHYQPcxq9XBCTT9oM1ro54obt3HSPhbSCskptDDLgMHeg3n7zLQmLXdFbRdVYwkCJ6P9pg3HCvQX",
+      "explorer": "https://explorer.solana.com/tx/523Sv76Zd9gzUHYQPcxq9XBCTT9oM1ro54obt3HSPhbSCskptDDLgMHeg3n7zLQmLXdFbRdVYwkCJ6P9pg3HCvQX?cluster=devnet",
+      "slot": "529250450",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "401459",
+      "logs": [
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh invoke [1]",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh consumed 401403 of 481751 compute units",
+        "Program BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh success"
+      ],
+      "blockTime": "1796355285",
+      "observedAt": "2026-12-04T03:34:47.696Z",
+      "transactionBytes": 1124,
+      "simulationUnits": "401459",
+      "expectedErrorCode": null,
+      "matched": true
+    }
+  ],
+  "currentStep": null,
+  "vault": "4p86DG5eGMMV2G9NdUR9RzeK5uNAovBt2m6jnABiRhek",
+  "attempts": [
+    {
+      "status": "interrupted",
+      "error": "Preflight: Approval expired or outside its validity window",
+      "stoppedAt": "2026-12-04T03:21:22.999Z",
+      "transactions": 4
+    },
+    {
+      "status": "interrupted",
+      "error": "Do not know how to serialize a BigInt",
+      "stoppedAt": "2026-12-04T03:25:28.644Z",
+      "transactions": 4,
+      "reconciledSignature": "2qywqq6GTrLdW9WwHUwKXBkaBUV6Y67RXcVVFCeHVjSPaVigQZbuuQpoWfBm4hhwALMj1sqbK9WoYKczqDUChQcL"
+    },
+    {
+      "status": "interrupted",
+      "error": "The input did not match the regular expression /Injected confirmed response loss/. Input:\n\n'Error: Preflight: Invalid vault state'\n",
+      "stoppedAt": "2026-12-04T03:32:47.528Z",
+      "transactions": 10,
+      "reason": "Replacement fee payer held less than the second 0.01 SOL deposit plus fee. Continue with a 0.001 SOL withdrawal from the existing vault balance."
+    }
+  ],
+  "sourceHashes": {
+    "src/role-controller.mjs": "9a227360c1656fdd0ff6ede799bb8c7c14bde235bf99282818c7a19e003b5bc1",
+    "src/role-protocol.mjs": "64a8b8274f40b51afaa6b3006b59a42a4afb931c4547a626439e0e34982101af",
+    "src/session-backup.mjs": "725058e906990f6566fbfbdff0cdb925b46c9c0cfa9d95f8678f4ace762ea262",
+    "scripts/roles-devnet.mjs": "065f928c5fd5f39b188d899cb0811b7f2598b16dc6cecfe8ea22caeabfb90aaf"
+  },
+  "replacement": "782408a23125c3885dea10e42b91d8ec3258a7014ae4fdddf92c5cbe20eb2e87",
+  "finalState": {
+    "address": "4p86DG5eGMMV2G9NdUR9RzeK5uNAovBt2m6jnABiRhek",
+    "operator": "782408a23125c3885dea10e42b91d8ec3258a7014ae4fdddf92c5cbe20eb2e87",
+    "recovery": "cbef358bfeb1cc8c79d945d2c55ca2d089c56a1d1680d94aaccb37071f300563",
+    "version": 3,
+    "nonce": "6",
+    "spendableLamports": "0",
+    "pending": null
+  },
+  "transactionCount": 12,
+  "checkCount": 19
+}
