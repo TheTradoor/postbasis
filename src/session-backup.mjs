@@ -8,7 +8,8 @@ const encoder=new TextEncoder(), decoder=new TextDecoder('utf-8',{fatal:true});
 export const MAX_BACKUP_BYTES=512*1024;
 export const BACKUP_ITERATIONS=600_000;
 const FORMAT='postbasis-session';
-const AAD=encoder.encode('postbasis-session:1:PBKDF2-SHA256:600000:AES-256-GCM');
+const profile=(format)=>({format,aad:encoder.encode(`${format}:1:PBKDF2-SHA256:600000:AES-256-GCM`)});
+const SESSION=profile(FORMAT), ROLE=profile('postbasis-role');
 const invalid=()=>new Error('This is not a supported Postbasis session backup.');
 function object(value,fields){if(!value||Array.isArray(value)||typeof value!=='object'||Object.keys(value).sort().join(',')!==[...fields].sort().join(','))throw invalid();}
 function bytes(value,length){if(typeof value!=='string'||value.length!==length*2||!/^[0-9a-f]+$/.test(value))throw invalid();return unhex(value);}
@@ -23,20 +24,20 @@ async function wrappingKey(password,salt){
   const raw=passwordBytes(password);
   try{const material=await crypto.subtle.importKey('raw',raw,'PBKDF2',false,['deriveKey']);return await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:BACKUP_ITERATIONS},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}finally{raw.fill(0);}
 }
-export async function encryptSessionBackup(payload,password){
+async function encryptBackup(payload,password,profile){
   const plaintext=encoder.encode(JSON.stringify(payload));if(plaintext.length>256*1024)throw invalid();
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-  try{const key=await wrappingKey(password,salt);const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:128},key,plaintext);return JSON.stringify({format:FORMAT,version:1,kdf:'PBKDF2-SHA256',iterations:BACKUP_ITERATIONS,cipher:'AES-256-GCM',salt:hex(salt),iv:hex(iv),ciphertext:base64(new Uint8Array(encrypted))});}finally{plaintext.fill(0);}
+  try{const key=await wrappingKey(password,salt);const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:profile.aad,tagLength:128},key,plaintext);return JSON.stringify({format:profile.format,version:1,kdf:'PBKDF2-SHA256',iterations:BACKUP_ITERATIONS,cipher:'AES-256-GCM',salt:hex(salt),iv:hex(iv),ciphertext:base64(new Uint8Array(encrypted))});}finally{plaintext.fill(0);}
 }
-export async function decryptSessionBackup(file,password){
+async function decryptBackup(file,password,profile){
   if(typeof file!=='string'||file.length>MAX_BACKUP_BYTES||encoder.encode(file).length>MAX_BACKUP_BYTES)throw invalid();
   let envelope;try{envelope=JSON.parse(file);}catch{throw invalid();}
   object(envelope,['format','version','kdf','iterations','cipher','salt','iv','ciphertext']);
-  if(envelope.format!==FORMAT||envelope.version!==1||envelope.kdf!=='PBKDF2-SHA256'||envelope.iterations!==BACKUP_ITERATIONS||envelope.cipher!=='AES-256-GCM')throw invalid();
+  if(envelope.format!==profile.format||envelope.version!==1||envelope.kdf!=='PBKDF2-SHA256'||envelope.iterations!==BACKUP_ITERATIONS||envelope.cipher!=='AES-256-GCM')throw invalid();
   const salt=bytes(envelope.salt,16),iv=bytes(envelope.iv,12),ciphertext=from64(envelope.ciphertext);
   if(ciphertext.length<17||ciphertext.length>256*1024+16)throw invalid();
   const key=await wrappingKey(password,salt);let plaintext;
-  try{plaintext=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:AAD,tagLength:128},key,ciphertext));return JSON.parse(decoder.decode(plaintext));}
+  try{plaintext=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:profile.aad,tagLength:128},key,ciphertext));return JSON.parse(decoder.decode(plaintext));}
   catch{throw new Error('The password is incorrect or the backup has been damaged. No session was replaced.');}
   finally{plaintext?.fill(0);}
 }
@@ -72,3 +73,8 @@ export async function validateRestoredSession(payload,expectedProgram){
   }
   return {payer,keys,initialKeys:{operator,recovery},salt,vault:payload.vault,initialized:payload.initialized,observedSlot,unknown,commitment:hex(derived.commitment)};
 }
+
+export const encryptSessionBackup=(payload,password)=>encryptBackup(payload,password,SESSION);
+export const decryptSessionBackup=(file,password)=>decryptBackup(file,password,SESSION);
+export const encryptRoleBackup=(payload,password)=>encryptBackup(payload,password,ROLE);
+export const decryptRoleBackup=(file,password)=>decryptBackup(file,password,ROLE);
