@@ -14,6 +14,8 @@ The homepage runs eight repeating authorization scenarios in a dedicated browser
 
 ## Status
 
+v0.7.0 adds complete native Lean verification for the Postbasis padded Falcon-512 profile, using streaming SHAKE256, hash-to-point, direct negacyclic multiplication and exact squared norms. A new 2,211-case suite agrees with Noble and the locked Rust verifier; resource-budget exhaustion is a distinct result. See [scope and reproduction](docs/lean-verifier.md) and [verification evidence](public/evidence/lean-verifier.json). Run `node scripts/check-lean-verifier.mjs`. This is not an sBPF verifier or a cryptographic correctness proof.
+
 v0.6.1 adds native Lean SHAKE256 and strict Falcon-512 wire decoders, with 2,698 known-answer, boundary and differential cases. The test adapter reuses the exact Rust codec already locked by the vault. All accepted coefficients and all decoder rejection outcomes are compared. This is a cryptography foundation, not a complete Lean signature verifier. See [scope and reproduction](docs/lean-crypto.md) and [recorded results](public/evidence/lean-crypto.json). Run `node scripts/check-lean-crypto.mjs` with the pinned toolchains.
 
 v0.6.0 adds an executable Lean policy kernel and a local sBPF v3 diagnostic. The same transition function is checked natively and executed in LiteSVM. Its proofs cover bounded counters, rejection preservation, replay and recovery properties. Falcon verification and the deployed V1 vault remain outside this Lean kernel. See [the Lean guide](docs/lean-policy.md), [verification records](public/evidence/lean-policy.json), and [Falcon feasibility assessment](docs/falcon-lean-feasibility.md). Reproduce with `node scripts/check-lean.mjs` after installing the pinned Lean and Rust toolchains.

@@ -9,3 +9,4 @@ target/
 !.env.example
 lean/.lake/
 lean/fixtures/crypto/
+lean/fixtures/verifier/

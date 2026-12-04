@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 — 4 December 2026
+
+- Connect the existing Lean SHAKE256 and decoders to complete native Falcon-512 verification for the Postbasis padded profile.
+- Add resumable squeezing, bounded rejection sampling with a distinct resource error, direct negacyclic multiplication and exact norm checks.
+- Compare 2,211 stage and verification cases against OpenSSL, Noble and the unchanged Rust codec/NTT dependency. Retain all 2,698 foundation cases.
+- Publish reproducible source and scoped evidence on the existing Lean page. The deployed vault and policy diagnostic are unchanged; sBPF cryptography and custody integration remain open.
+
 ## 0.6.1 — 4 December 2026
 
 - Add native Lean SHAKE256 and canonical Falcon-512 public-key and padded-signature decoders.
