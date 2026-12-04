@@ -6,7 +6,7 @@
 - Added signed public enrollment and action-bound replacement proofs for operator recovery and both key rotations.
 - Added the black, responsive `/devices/` workspace, fingerprint review, explicit backup acknowledgments and retained-signature reconciliation.
 - Kept combined v0.4 sessions available through the clearly labeled legacy vault page.
-- Added a standalone Node integration client, separate-process devnet runner and 17 role-specific regressions.
+- Added a standalone Node integration client, separate-process devnet runner and 18 role-specific regressions.
 - Preserved the deployed V1 binary, wire domains and 150-slot signature window. No production or independent-audit claim is made.
 
 
