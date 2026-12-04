@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "release": "0.6.0",
+  "status": "passed",
+  "checkedAt": "2026-12-04T11:49:57.391Z",
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "compilerCommit": "02e09746138ef5d6840ce387085aa7ad2eb96b80",
+  "sourceHashes": {
+    "lean/Postbasis/Policy.lean": "f4becb1620dbacf5f330a7c96417fc1a67858cf5b0e6795af7ea971d1fd6552f",
+    "lean/Postbasis/Proofs.lean": "69a919cde8afc8fb9efe3601276d19ed7c37316b957800b8b382e8b8f89b7dcd",
+    "lean/Postbasis/Probe.lean": "8aead6dfb6bfa96da377097a68594e01701f5d7bda9321f503f96816e80b921a",
+    "lean/Postbasis.lean": "cc8e2f80e0cf52c1c0d312cb8f1987943f9196db0f6eb45dc45b93acf87fab04",
+    "lean/Vectors.lean": "3bce7b830e6f3c4364196e720a177ae4a0fa4f0f4b29d42d225f1b326d724545",
+    "lean/lakefile.toml": "46e702ef6f5bc04abb5548837d5d84d3f543dd2f97016b23887658c4dc0f82d1",
+    "lean/lake-manifest.json": "3eec00a60c1d9a4a4532ccb34a070f37a1d15543bc467edfec830d91c65c2e0c",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "theorems": [
+    "rejection_preserves_state",
+    "success_iff_check",
+    "success_consumes_nonce",
+    "exhausted_nonce_rejected",
+    "success_nonce_strictly_increases",
+    "recovery_cannot_finish_early",
+    "completion_requires_pending",
+    "completion_rejects_exhausted_version",
+    "completion_clears_pending",
+    "cancellation_preserves_version",
+    "begin_recovery_preserves_balance",
+    "accepted_authorization_checked",
+    "accepted_authorization_has_current_nonce",
+    "accepted_authorization_has_current_version",
+    "accepted_authorization_requires_signature_fact",
+    "consumed_approval_cannot_replay",
+    "accepted_completion_has_elapsed"
+  ],
+  "proofCount": 17,
+  "nativeCases": 174,
+  "referenceCases": 168,
+  "falconAuthenticatedCases": 149,
+  "explicitBoundaryCases": 6,
+  "fixturesSha256": "58d074792d89df79404be80a0bbab0c9a83bd47eadc7a2ff8b734fdb6b1e0600",
+  "elfSha256": "25d96e009d538dfd9439aba9b01f9af15e6f28e70638f140bc01f4f3f190fb03",
+  "elfBytes": 3128,
+  "compilerOutput": "[lean-svm] Compiled Postbasis.Probe.entrypoint (sBPF v3)\n  instructions : 349 (helpers: 0)\n  .text size   : 2792 bytes\n  .rodata size : 0 bytes\n  stack frame  : 88 bytes (spills: 14)\n  heap alloc   : 0 bytes (zero-allocation)\n  ELF .so size : 3128 bytes\n  lower cert   : CERTIFIED (certifyLoweredProg = true)\n  opt cert     : CERTIFIED (validateOptProgram = true, 8 verified pass steps)\n  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 3128 B, 0 unverified peephole rewrites)\n  output       : ../public/downloads/postbasis_lean_probe.so",
+  "runtimeChecks": 189,
+  "computeUnits": {
+    "max": 178,
+    "min": 107
+  },
+  "scope": "Executable bounded policy functions and a local diagnostic sBPF probe. Cryptographic and account facts are premises. No proof of the Rust vault, complete Lean-to-runtime equivalence, Falcon security or mainnet readiness."
+}
