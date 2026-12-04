@@ -14,6 +14,7 @@ await build({
     "recovery-replay": "src/recovery-replay.mjs",
     devices: "src/devices.mjs",
     "role-worker": "src/role-worker.mjs",
+    "lean-evidence": "src/lean-evidence.mjs",
   },
   bundle: true,
   format: "esm",
