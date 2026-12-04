@@ -22,7 +22,7 @@ Optional truthiness checks could have skipped validation of an empty replacement
 
 Slow devnet reads exhausted the enrollment approval window during the network exercise. Independent reads now run concurrently, and authority signatures use a fresh slot after state checks. The replacement device's possession proof is local, while the initiating authority still verifies current state before submission. The program's 150-slot rule is unchanged.
 
-An initialization confirmed before the test runner failed to serialize its BigInt receipt over process IPC. The runner now uses advanced serialization and records interrupted public session metadata. That initialization was recovered by its original chain signature before continuing; it was not submitted twice. The evidence retains both interrupted attempts.
+An initialization confirmed before the test runner failed to serialize its BigInt receipt over process IPC. The runner now uses advanced serialization and records interrupted public session metadata. That initialization was recovered by its original chain signature before continuing; it was not submitted twice. The evidence retains interrupted attempts. A later test deposit lacked funds in the replacement fee payer; the device controller now checks the deposit amount plus fee before submission, with boundary tests. The response-loss scenario uses a withdrawal from the existing vault balance.
 
 ## Remaining risks
 
