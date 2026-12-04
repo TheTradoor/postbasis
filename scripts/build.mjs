@@ -11,6 +11,7 @@ await build({
     "signal-worker": "src/signal-worker.mjs",
     vault: "src/vault.mjs",
     "vault-worker": "src/vault-worker.mjs",
+    "recovery-replay": "src/recovery-replay.mjs",
   },
   bundle: true,
   format: "esm",

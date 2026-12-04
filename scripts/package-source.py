@@ -17,7 +17,7 @@ with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
             if not path.is_file(): continue
             relative = path.relative_to(root)
             if relative.parts[:2] == ('public', 'downloads'): continue
-            if 'target' in relative.parts or path.name.endswith('-keypair.json'): continue
+            if 'target' in relative.parts or '__pycache__' in relative.parts or path.name.endswith('-keypair.json'): continue
             archive.write(path, 'postbasis/' + str(relative))
     archive.write(root / 'target/deploy/postbasis_vault.so', 'postbasis/artifacts/postbasis_vault.so')
 print(f'Packaged {output.name}: {output.stat().st_size} bytes')
