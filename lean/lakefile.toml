@@ -1,5 +1,5 @@
 name = "postbasis-policy"
-version = "0.6.0"
+version = "0.6.1"
 defaultTargets = ["Postbasis", "policy-vectors"]
 
 [[require]]
@@ -13,3 +13,7 @@ name = "Postbasis"
 [[lean_exe]]
 name = "policy-vectors"
 root = "Vectors"
+
+[[lean_exe]]
+name = "crypto-vectors"
+root = "CryptoVectors"
