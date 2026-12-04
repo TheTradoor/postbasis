@@ -1,6 +1,6 @@
 # Security model
 
-Postbasis v0.4.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
+Postbasis v0.5.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
 
 ## Protected boundary
 
@@ -71,3 +71,11 @@ Password strength governs resistance to offline guessing. PBKDF2 is used for bui
 Prepared key changes require an updated backup before submission. After an ambiguous send, export again to include its signature. A file created before broadcast cannot preserve a later transaction signature. Restore never repeats a stored intent. Current RPC observations determine available authority; RPC honesty and availability remain assumptions. Run only one restored session for a vault at a time to avoid conflicting actions; the program nonce rejects stale approvals but does not coordinate tabs.
 
 Buffer clearing is best effort. JavaScript strings, structured clones, garbage collection, browser extensions, and compromised delivered code prevent guarantees of memory erasure or hardware isolation. Backup and restore remain unaudited and devnet-only. See `docs/session-backup.md` for the format and verification scope.
+
+## Independent device roles (v0.5)
+
+The `/devices/` application holds one Falcon role per worker and per `postbasis-role` encrypted backup. Operator and recovery signers exchange public identity, enrollment and action-bound possession proofs. Each device has its own disposable fee payer. The original descriptor is public; it never contains either secret. The controller verifies the original commitment and current on-chain role before signing.
+
+The combined backup descriptions above apply to the legacy `/vault/` workflow. Legacy and role backup envelopes have different authenticated domains and are not interchangeable. Separate tabs on the same host do not establish independent device security. A self-signed identity proves possession, not the human owner's identity; compare fingerprints through a trusted channel.
+
+See [the device guide](docs/independent-devices.md) and [internal review](docs/security-review-v0.5.0.md). Production key handling, external monitoring and independent cryptographic/application review remain outstanding.
