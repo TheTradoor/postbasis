@@ -41,7 +41,7 @@ if(mode==='child'){
   }catch(error){process.send({id,ok:false,error:error.message,session:controller.publicSession()});}
   finally{busy=false;}
  });
-}else if(['run','resume-enrollment','resume-after-initialize'].includes(mode)){
+}else if(['run','resume-enrollment','resume-after-initialize','resume-after-rotation'].includes(mode)){
  if(mode==='run'){const guard=await open(resolve(dir,'started.lock'),'wx',0o600);await guard.close();}
  if(!options.payer)throw new Error('--payer requires a disposable devnet funding key file');
  const transport=createDevnetClient(options.rpc),raw=Uint8Array.from(JSON.parse(await privateRead(resolve(options.payer))));
@@ -61,6 +61,12 @@ if(mode==='child'){
   if(!receipt.ok)throw new Error('Initialization receipt was not successful');
   report.attempts=[...(report.attempts??[]),{status:report.status,error:report.error,stoppedAt:now(),transactions:report.transactions.length,reconciledSignature:receipt.signature}];
   report.transactions.push({device:'operator-a',step:'enroll-and-deposit',...receipt});delete report.error;report.status='running';
+ }
+ if(mode==='resume-after-rotation'){
+  if(report.status!=='interrupted'||report.currentStep!=='ambiguous-submit-and-restore'||report.transactions.length!==10||report.transactions.at(-1).step!=='rotate-recovery-device'||!report.checks.some(c=>c.name==='Recovery B retired; separate recovery D active')||!report.error.includes('Preflight: Invalid vault state'))throw new Error('Continuation requires the inspected insufficient test-deposit preflight after recovery rotation.');
+  const state=await transport.readVault(report.program.program,report.vault);
+  if(report.funder!==funder.address||state.balance!==9_000_000n||state.version!==3||state.nonce!==4n||state.pending)throw new Error('Vault changed since the interrupted preflight. Inspect manually.');
+  report.attempts=[...(report.attempts??[]),{status:report.status,error:report.error,stoppedAt:now(),transactions:report.transactions.length,reason:'Replacement fee payer held less than the second 0.01 SOL deposit plus fee. Continue with a 0.001 SOL withdrawal from the existing vault balance.'}];delete report.error;report.status='running';
  }
  report.sourceHashes={};for(const name of ['src/role-controller.mjs','src/role-protocol.mjs','src/session-backup.mjs','scripts/roles-devnet.mjs'])report.sourceHashes[name]=createHash('sha256').update(await readFile(resolve(root,name))).digest('hex');
  assert.equal(report.program.binarySha256,config.program.binarySha256);
@@ -88,13 +94,14 @@ if(mode==='child'){
  }
  let a,b,c,d;
  try{
-  if(mode!=='run'){a=await restoreDevice('operator-a');b=await restoreDevice('recovery-b');c=await restoreDevice('operator-c');d=await restoreDevice('recovery-d');}
+  if(mode==='resume-after-rotation'){c=await restoreDevice('operator-c');assert.equal((await c.call('refresh')).session.canOperate,true);}
+  else if(mode!=='run'){a=await restoreDevice('operator-a');b=await restoreDevice('recovery-b');c=await restoreDevice('operator-c');d=await restoreDevice('recovery-d');}
   else await step('create-independent-signers',async()=>{
    a=await spawnDevice('operator-a');b=await spawnDevice('recovery-b');c=await spawnDevice('operator-c');d=await spawnDevice('recovery-d');
    for(const [device,role,name]of [[a,'operator','A'],[b,'recovery','B'],[c,'operator','C'],[d,'recovery','D']]){const created=await device.call('create',{role});assert.equal(created.session.keyCount,1);await device.call('save');report.devices.find(x=>x.processId===device.child.pid).payer=created.session.payer;const receipt=await transport.submit(depositInstruction(funder.address,created.session.payer,role==='operator'&&name==='A'?50_000_000n:10_000_000n),funder);report.transactions.push({device:'funder',step:'fund-'+name,...receipt});await saveReport();}
    check('Four distinct role processes and fee payers created',{processes:report.devices.map(x=>x.processId)});
   });
-  await step('enroll-and-deposit',async()=>{
+  if(mode!=='resume-after-rotation')await step('enroll-and-deposit',async()=>{
    if(mode==='resume-after-initialize'){await a.call('save');await a.call('save',{name:'original.json'});await a.call('deposit',ack);await assert.rejects(()=>b.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/operator/);check('Confirmed initialization reconciled; separate recovery cannot withdraw');return;}
    let proposal;
    if(mode==='resume-enrollment')proposal={format:'postbasis-enrollment',version:1,descriptor:(await a.call('refresh')).session.descriptor};
@@ -105,7 +112,7 @@ if(mode==='child'){
    await a.call('deposit',ack);await assert.rejects(()=>b.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/operator/);
    check('Independent enrollment confirmed; recovery device cannot withdraw');
   });
-  await step('recover-to-third-device',async()=>{
+  if(mode!=='resume-after-rotation')await step('recover-to-third-device',async()=>{
    const value=await change(b,c,'beginRecovery');assert.ok(value.session.vault.pending);report.replacement=value.session.vault.pending.fingerprint;
    await b.call('save');await stop('operator-a');await stop('operator-c');c=await restoreDevice('operator-c');
    const ready=BigInt(value.session.vault.pending.readyAt),until=Date.now()+180_000;
@@ -115,12 +122,12 @@ if(mode==='child'){
    check('Operator A terminated; restored C controls recovered vault',{operator:restored.fingerprint});
    a=await restoreDevice('operator-a','original.json');const before=report.transactions.length;await assert.rejects(()=>a.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/operator/);assert.equal(report.transactions.length,before);await stop('operator-a');check('Old operator backup cannot sign after recovery');
   });
-  await step('rotate-recovery-device',async()=>{
+  if(mode!=='resume-after-rotation')await step('rotate-recovery-device',async()=>{
    await change(c,d,'rotateRecovery');await d.call('save');const old=(await b.call('refresh')).session,newRole=(await d.call('refresh')).session;
    assert.equal(old.canRecover,false);assert.equal(newRole.canRecover,true);assert.equal(newRole.canOperate,false);check('Recovery B retired; separate recovery D active');
   });
   await step('ambiguous-submit-and-restore',async()=>{
-   await c.call('fault',{lose:true});await assert.rejects(()=>c.call('deposit',ack),/Injected confirmed response loss/);await c.call('save');await stop('operator-c');c=await restoreDevice('operator-c');
+   await c.call('fault',{lose:true});await assert.rejects(()=>c.call('transfer',{...ack,recipient:funder.address,amount:'1000000'}),/Injected confirmed response loss/);await c.call('save');await stop('operator-c');c=await restoreDevice('operator-c');
    const before=report.transactions.length;await assert.rejects(()=>c.call('deposit',ack),/pending transaction/);const result=await c.call('resolve');assert.equal(result.session.unknown,null);assert.equal(report.transactions.length,before);await c.call('save');check('Original signature reconciled after process restart without resubmission');
   });
   await step('rpc-failure-and-final-withdrawal',async()=>{
