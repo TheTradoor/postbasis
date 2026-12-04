@@ -16,6 +16,10 @@ Completed: bounded RPC retries, explicit progress and elapsed time, preserved se
 
 Completed: password-encrypted local backups, strict restore validation, authority coverage against current devnet state, backup-before-submit key preparation, and regression tests for session loss, old backups, pending replacements, and unresolved signatures. Restore never sends a transaction. These features remain unaudited.
 
+## v0.4.1: reproducible session recovery
+
+Process-isolated devnet runner, original-signature reconciliation, old-backup authority checks, stricter backup parsing, and a recorded walkthrough linked to network receipts. See `public/evidence/recovery-devnet.json` for the run status and `docs/security-review-v0.4.1.md` for the internal review. Independent review remains outstanding.
+
 ## Signing and operational recovery
 
 Next: independent review of backup and key handling, separate custody for operator and recovery roles, and persistent external recovery alerts. The combined session backup and foreground watch are not production safeguards.
