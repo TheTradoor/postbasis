@@ -197,7 +197,10 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
     requireBackup(payload);await refresh();
     if(!binding||!state)throw new Error('Initialize the paired vault before submitting an action.');
     let instruction;
-    if(type==='deposit')instruction=depositInstruction(payer.address,binding.vault,10_000_000n);
+    if(type==='deposit'){
+      if(BigInt(balance??'0')<10_005_000n)throw new Error('This device needs at least 0.010005 devnet SOL for the 0.01 SOL test deposit and transaction fee.');
+      instruction=depositInstruction(payer.address,binding.vault,10_000_000n);
+    }
     else if(type==='completeRecovery'){
       if(!state.pending||state.pending.readyAt>network.slot)throw new Error('Recovery is not ready to complete.');
       instruction=completionInstruction(binding.program,binding.vault);
