@@ -1,5 +1,7 @@
 import { renderLeanPage } from "./lean-page.mjs";
+import { prepareReleaseArtifacts } from "./release-artifacts.mjs";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+await prepareReleaseArtifacts();
 const devnet = JSON.parse(await readFile("public/evidence/devnet.json", "utf8"));
 const live = devnet.status === "passed";
 let recoveryRun = null;
@@ -88,7 +90,7 @@ await writeFile(
   page(
     "Documentation",
     "Implementation, wire format, and reproducible evidence for the Postbasis vault.",
-    docs.replaceAll("\n+", "\n"),
+    docs.replaceAll("\n+", "\n").replace('<h2 id="roadmap">', `<h2 id="release-build">Rebuild the release</h2><p>The website and source package can be rebuilt from the included, measured binaries with Node 24+ and Python 3. Every binary must match its saved execution record before it can be included in a build.</p><pre><code>npm ci\nnpm run release:build\nnpm run check:release</code></pre><p>The release check rebuilds an extracted ZIP, checks local page and asset references, and rejects missing or altered binaries. It reuses installed dependencies and does not repeat Rust or Lean compilation. <a href="/downloads/release-review-v0.9.0.md">Read the release review and its scope</a>.</p><h2 id="roadmap">`),
   ),
 );
 await writeFile(
@@ -104,11 +106,8 @@ for (const name of ["SECURITY.md", "docs/protocol.md", "docs/ROADMAP.md", "docs/
     "public/downloads/" + name.split("/").at(-1),
     await readFile(name),
   );
-await writeFile(
-  "public/downloads/postbasis_vault.so",
-  await readFile("target/deploy/postbasis_vault.so"),
-);
 console.log("Generated documentation from actual verification records.");
+await writeFile('public/downloads/release-review-v0.9.0.md', await readFile('docs/release-review-v0.9.0.md'));
 
 await writeFile("public/downloads/Authority.lean", await readFile("formal/Authority.lean"));
 await writeFile("public/downloads/formal-model.md", await readFile("formal/README.md"));

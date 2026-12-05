@@ -1,0 +1,152 @@
+"""Exercise the distributed source archive, website links and artifact failures."""
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import subprocess
+import sys
+import tempfile
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlparse
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = json.loads((ROOT / 'package.json').read_text())['version']
+ARCHIVE = ROOT / f'public/downloads/postbasis-v{VERSION}-source.zip'
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+def run(command, cwd, expected_error=None):
+    result = subprocess.run(command, cwd=cwd, text=True, capture_output=True, timeout=120)
+    output = result.stdout + result.stderr
+    if expected_error is None:
+        require(result.returncode == 0, f'{command} failed:\n{output[-6000:]}')
+    else:
+        require(result.returncode != 0 and expected_error in output,
+                f'{command} did not reject {expected_error}:\n{output[-6000:]}')
+
+
+class Page(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.ids, self.references = set(), []
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get('id'):
+            require(attrs['id'] not in self.ids, f'duplicate HTML id: {attrs["id"]}')
+            self.ids.add(attrs['id'])
+        for key in ('href', 'src'):
+            if attrs.get(key):
+                self.references.append(attrs[key])
+
+
+def check_website(root):
+    root = root.resolve()
+    pages = {p: Page(p.read_text()) for p in root.rglob('*.html')}
+    require(len(pages) >= 8, 'website pages are missing')
+    references = 0
+
+    def check(source, href):
+        nonlocal references
+        url = urlparse(href)
+        if url.scheme or url.netloc:
+            return
+        path = unquote(url.path)
+        target = (root / path.lstrip('/') if path.startswith('/')
+                  else source.parent / path) if path else source
+        target = target.resolve()
+        require(target.is_relative_to(root), f'{source}: reference escapes site: {href}')
+        if target.is_dir():
+            target /= 'index.html'
+        references += 1
+        require(target.is_file(), f'{source.relative_to(root)}: missing {href}')
+        if url.fragment and target.suffix == '.html':
+            require(unquote(url.fragment) in pages[target].ids,
+                    f'{source.relative_to(root)}: missing anchor {href}')
+
+    for path, page in pages.items():
+        for href in page.references:
+            check(path, href)
+    for path in root.rglob('*.css'):
+        for match in re.finditer(r'url\(\s*[\"\']?([^\)\"\']+)[\"\']?\s*\)', path.read_text()):
+            check(path, match.group(1).strip())
+    return len(pages), references
+
+
+def extract_source(path, destination):
+    with ZipFile(path) as archive:
+        names = archive.namelist()
+        require(len(names) == len(set(names)), 'duplicate source archive entries')
+        for entry in archive.infolist():
+            name = PurePosixPath(entry.filename)
+            require(not name.is_absolute() and name.parts[0] == 'postbasis'
+                    and '..' not in name.parts, f'unsafe archive entry: {name}')
+            require((entry.external_attr >> 16) & 0o170000 != 0o120000,
+                    f'symlink in source archive: {name}')
+            require(not any(p in name.parts for p in ['node_modules', '.lake', 'target', 'dist', '.git'])
+                    and not name.name.endswith('-keypair.json')
+                    and not name.name.startswith('.env'), f'private/build material in source archive: {name}')
+        archive.extractall(destination)
+    return destination / 'postbasis'
+
+
+pages, references = check_website(ROOT / 'dist')
+with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
+    extracted = extract_source(ARCHIVE, Path(temporary))
+    # Reuse already installed, lockfile-pinned dependencies. No network access or
+    # local compiler caches are needed to rebuild the distributed website.
+    require((ROOT / 'node_modules').is_dir(), 'run npm ci before the release check')
+    os.symlink(ROOT / 'node_modules', extracted / 'node_modules', target_is_directory=True)
+    require(not (extracted / 'target').exists(), 'archive unexpectedly contains a Rust build')
+    require(not list((extracted / 'public/downloads').glob('*.so'))
+            and not list((extracted / 'public/downloads').glob('*.zip')),
+            'archive unexpectedly embeds generated binaries or nested source packages')
+    transfer = json.loads((extracted / 'public/evidence/lean-transfer.json').read_text())
+    # Generated fixtures are intentionally absent from Git checkouts. Recreate
+    # this public deterministic corpus, then verify it against the saved hash.
+    if not (extracted / 'lean/fixtures/transfer/boundaries.json').exists():
+        run(['node', 'scripts/lean-transfer-fixtures.mjs'], extracted)
+    for name, expected in transfer['sourceHashes'].items():
+        require(hashlib.sha256((extracted / name).read_bytes()).hexdigest() == expected,
+                f'archive source differs from transfer evidence: {name}')
+    run(['npm', 'run', 'release:build'], extracted)
+    rebuilt_pages, rebuilt_references = check_website(extracted / 'dist')
+    require((pages, references) == (rebuilt_pages, rebuilt_references), 'rebuilt website reference coverage differs')
+    with ZipFile(extracted / f'public/downloads/postbasis-v{VERSION}-source.zip') as rebuilt:
+        for name in ['postbasis_vault.so', 'postbasis_lean_probe.so',
+                     'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so']:
+            expected = (ROOT / 'public/downloads' / name).read_bytes()
+            require((extracted / 'dist/downloads' / name).read_bytes() == expected,
+                    f'rebuilt website binary differs: {name}')
+            require(rebuilt.read('postbasis/artifacts/' + name) == expected,
+                    f'rebuilt archive binary differs: {name}')
+
+    binary = extracted / 'public/downloads/postbasis_lean_transfer.so'
+    original = binary.read_bytes()
+    altered = bytearray(original)
+    altered[-1] ^= 1
+    binary.write_bytes(altered)
+    # An intact fallback exists. The modified preferred candidate must still fail.
+    run(['npm', 'run', 'build'], extracted, 'binary hash differs from evidence')
+    run([sys.executable, 'scripts/package-source.py'], extracted, 'binary hash differs from evidence')
+    binary.write_bytes(original[:-1])
+    run(['node', 'scripts/release-artifacts.mjs'], extracted, 'binary size differs from evidence')
+    binary.unlink()
+    (extracted / 'artifacts/postbasis_lean_transfer.so').unlink()
+    run(['node', 'scripts/release-artifacts.mjs'], extracted, 'release binary is missing')
+    binary.write_bytes(original)
+    record_path = extracted / 'public/evidence/lean-transfer.json'
+    record = json.loads(record_path.read_text())
+    record['status'] = 'failed'
+    record_path.write_text(json.dumps(record))
+    run(['node', 'scripts/release-artifacts.mjs'], extracted, 'evidence has not passed')
+
+print(f'PASS release archive rebuild; {pages} pages, {references} local references, '
+      'four identical binaries and five artifact rejection checks.')
