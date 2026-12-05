@@ -36,6 +36,12 @@ Completed: byte-aligned SHAKE256, canonical public-key and padded-signature deco
 
 Completed: streaming SHAKE256, hash-to-point, direct negacyclic multiplication, coefficient centering and complete verification for the existing padded Falcon-512 wire profile. The new 2,211-case suite compares full verdicts and intermediate outputs with independent implementations. Sampling-budget exhaustion remains distinct from invalidity. Next: bounded memory lowering and efficient polynomial arithmetic, followed by full sBPF resource measurements. See `docs/lean-verifier.md`.
 
+## v0.8: fixed-memory verifier and local runtime measurements
+
+The full verifier now has a separate buffer implementation in Lean, with NTT multiplication and local sBPF execution. Existing public fixtures are reused for differential checks. The compiled diagnostic has no vault access. See `docs/lean-buffer-verifier.md` and `public/evidence/lean-buffer.json` for the measured scope.
+
+Next: reduce verification compute and rerun the two-signature composition test, which currently exhausts the 1.4-million-CU transaction budget. Then review and test an account adapter that binds the verifier to the existing policy kernel, canonical actions, role state, configuration and runtime clock. Preserve the native verifier as a reference. Do not replace the deployed vault until that integration and independent review are complete.
+
 ## Signing and operational recovery
 
 Next: independent review of device signing, backups and exchange authentication; usability testing across physical devices; persistent external recovery alerts. The separate-role workflow establishes an application boundary, not hardware isolation or production custody.

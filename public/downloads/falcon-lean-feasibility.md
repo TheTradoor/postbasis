@@ -4,7 +4,7 @@ Reviewed for Postbasis v0.6.0 against Lean 4.36.0, lean-svm commit `02e09746138e
 
 ## Finding
 
-The policy now compiles from Lean into a working sBPF v3 diagnostic. Native Falcon verification is implemented in v0.7.0; sBPF verification remains unfinished. Its feasibility is not established by the policy's small compute cost or compiler certificates.
+The policy now compiles from Lean into a working sBPF v3 diagnostic. Native Falcon verification is implemented in v0.7.0. v0.8.0 adds a separate fixed-memory sBPF diagnostic and complete-verifier runtime measurements. Account integration remains unfinished. The policy's compute cost and compiler certificates do not establish cryptographic security.
 
 The pinned compiler supports scalar fixed-width arithmetic, bounded loops and pointer-based runtime memory access. Its value-layout pass rejects heap values such as `Array` and `String` at register boundaries, and caps a flattened value at 16 virtual registers. A 512-coefficient polynomial cannot be passed as an ordinary large Lean structure through that path. A verifier needs an explicit, bounds-checked memory layout, or additional compiler support with its own validation.
 
@@ -15,6 +15,10 @@ The native decoder and SHAKE256 reference now pass 2,698 finite cases, including
 ## v0.7.0 update
 
 The native reference now verifies the complete Postbasis padded Falcon-512 profile. A separate 2,211-case suite checks hash-to-point, polynomial arithmetic, norms and full verdicts. The default sampling budget can return a distinct resource error. See [scope and reproduction](lean-verifier.md). This does not resolve the sBPF memory constraints below or establish cryptographic correctness.
+
+## v0.8.0 update
+
+A separate buffer implementation now covers decoding, SHAKE256, hash-to-point, radix-2 NTT multiplication and the norm check. It retains the pinned compiler and uses an explicit 8,704-byte result/scratch account. The native reference remains unchanged. See [implementation, runtime measurements and limits](lean-buffer-verifier.md). Neither a caller-supplied fixture nor a passing signature proves the current authority of a vault; the account adapter is the next integration boundary.
 
 ## Required components
 
