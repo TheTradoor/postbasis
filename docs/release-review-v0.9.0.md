@@ -18,6 +18,10 @@ Page generation previously copied a local Rust binary without checking it agains
 
 `scripts/release-artifacts.mjs` checks all four binaries before page generation, packaging and website builds. A present candidate with a mismatched hash or size fails immediately, even when an intact fallback exists. All candidates are validated before download files are written. These checks establish artifact consistency with the records, not independent authenticity of those records.
 
+### CI actions targeted a deprecated Node runtime
+
+GitHub reported that the v4 checkout and Node setup actions targeted the deprecated Node 20 runtime. The workflow now uses the official v7 actions, which use Node 24. The application continues to use Node 24 and the existing pinned Rust, Lean and SBF toolchains. See the [checkout release notes](https://github.com/actions/checkout) and [setup-node release notes](https://github.com/actions/setup-node).
+
 ## Automated release gate
 
 Run:
