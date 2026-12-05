@@ -1,0 +1,767 @@
+{
+  "computeUnitLimit": 1400000,
+  "computeUnits": {
+    "max": 1061056,
+    "min": 1031626
+  },
+  "matrixDistinctKeyPairs": 56,
+  "matrixPairs": 64,
+  "minimumHeadroom": 338944,
+  "pairs": 68,
+  "protocolMessagePairs": 4,
+  "regressionCeiling": 1200000,
+  "results": [
+    {
+      "computeUnits": 1033820,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1047438,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1032723,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1033183,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1033502,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1046533,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1046237,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1033971,
+      "family": "matrix",
+      "first": "valid-0-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1047438,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1061056,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1046341,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1046801,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1047120,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1060151,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1059855,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1047589,
+      "family": "matrix",
+      "first": "valid-1-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1032723,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1046341,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1031626,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1032086,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1032405,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1045436,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1045140,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1032874,
+      "family": "matrix",
+      "first": "valid-2-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1033183,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1046801,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1032086,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1032546,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1032865,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1045896,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1045600,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1033334,
+      "family": "matrix",
+      "first": "valid-3-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1033502,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1047120,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1032405,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1032865,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1033184,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1046215,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1045919,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1033653,
+      "family": "matrix",
+      "first": "valid-4-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1046533,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1060151,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1045436,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1045896,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1046215,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1059246,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1058950,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1046684,
+      "family": "matrix",
+      "first": "valid-5-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1046237,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1059855,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1045140,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1045600,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1045919,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1058950,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1058654,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1046388,
+      "family": "matrix",
+      "first": "valid-6-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1033971,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-0-197"
+    },
+    {
+      "computeUnits": 1047589,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-1-197"
+    },
+    {
+      "computeUnits": 1032874,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-2-197"
+    },
+    {
+      "computeUnits": 1033334,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-3-197"
+    },
+    {
+      "computeUnits": 1033653,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-4-197"
+    },
+    {
+      "computeUnits": 1046684,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-5-197"
+    },
+    {
+      "computeUnits": 1046388,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-6-197"
+    },
+    {
+      "computeUnits": 1034122,
+      "family": "matrix",
+      "first": "valid-7-197",
+      "messageBytes": [
+        197,
+        197
+      ],
+      "passed": true,
+      "second": "valid-7-197"
+    },
+    {
+      "computeUnits": 1045434,
+      "family": "initialize",
+      "first": "flow/initialize/operator",
+      "messageBytes": [
+        216,
+        216
+      ],
+      "passed": true,
+      "second": "flow/initialize/recovery"
+    },
+    {
+      "computeUnits": 1044508,
+      "family": "rotate",
+      "first": "flow/rotate/authority",
+      "messageBytes": [
+        197,
+        198
+      ],
+      "passed": true,
+      "second": "flow/rotate/candidate"
+    },
+    {
+      "computeUnits": 1046557,
+      "family": "beginRecovery",
+      "first": "flow/beginRecovery/authority",
+      "messageBytes": [
+        197,
+        198
+      ],
+      "passed": true,
+      "second": "flow/beginRecovery/candidate"
+    },
+    {
+      "computeUnits": 1045437,
+      "family": "rotateRecovery",
+      "first": "flow/rotateRecovery/authority",
+      "messageBytes": [
+        197,
+        198
+      ],
+      "passed": true,
+      "second": "flow/rotateRecovery/candidate"
+    }
+  ],
+  "runtime": "LiteSVM 0.18.2",
+  "schema": 1,
+  "scope": "64 ordered pairs of public 197-byte-message fixtures and four pairs extracted from existing SDK initialization, rotation and recovery fixtures (197/198/216-byte messages). Separate results and fixtures; both verdicts and norms checked. Public message bytes are supplied by the caller. No runtime authority binding, vault policy, custody adapter, transfer or worst-case compute proof.",
+  "status": "passed"
+}

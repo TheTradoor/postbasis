@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "release": "0.8.0",
+  "release": "0.8.1",
   "status": "passed",
-  "checkedAt": "2026-12-05T02:49:26.295Z",
+  "checkedAt": "2026-12-05T08:39:08.107Z",
   "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "passed": 2211,
   "counts": {
@@ -24,14 +24,14 @@
     "lean/Postbasis/Crypto/FalconCodec.lean": "fe29f73b913d88187f085787dbbd002c8d414ceaa135b691756e891f1c2f3c00",
     "lean/Postbasis/Crypto/FalconVerify.lean": "46a968fb4f0e4c1733bd429163c3cec7f56c10db2a3fe204c1e162c2303c50ef",
     "lean/CryptoVectors.lean": "8b96bc9b7753eadb793773fa64fb6ca257827c8c63abec97a20b10afa1bef828",
-    "lean/lakefile.toml": "755f61f1fd557659a7b7a4b36e889a24a7e5e3d92b0bfd8a6b5090fa4badc252",
+    "lean/lakefile.toml": "67dd803de239372794e1d4f2de16159323b2ef32f9c7c999a8a0721c0dbc121d",
     "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "scripts/check-lean-verifier.mjs": "d9a5083b8489e80a7ec2b47010eeea2dd3d604a8a0b748d93bf502ee238909cc",
     "scripts/lean-verifier-fixtures.mjs": "1e00e148ef471fcc053c7601e5c08ca0313a1728fff5f7c3a5a22868f882b942",
     "protocol/examples/falcon_verify_oracle.rs": "e77646c51c6139e406df9b581c99047fa9d30235729f3da1123cc9b0509375a9",
     "protocol/Cargo.toml": "743d12081cbf02ed4e9cf606a8e62d5029142a80e7fac25513b77ea6ef9f33e6",
     "Cargo.lock": "bc41128f75e8ed11d13852368a00ac43c3b2211df0a6356da1af85ea72a19332",
-    "package-lock.json": "8abb2b141477d2baa3b52f6beded130ff6d9655db036c5f0a822449967184f9e"
+    "package-lock.json": "fac3c6b8ad22333ecdf2e8661aebf0cf467f09ff3d69d0e1ea14d5a30afcc23b"
   },
   "fixtureSha256": "58844ff3022e64de1b876912843806d13a81d5b1ac92f2d2eb88819495c1b1c7",
   "oracle": {
@@ -43,7 +43,7 @@
     },
     "secondVerifier": "Noble post-quantum 0.7.1"
   },
-  "nativeProcessMs": 4878,
+  "nativeProcessMs": 4932,
   "scope": "Native Lean verifier for the Postbasis padded Falcon-512 profile. Direct negacyclic multiplication and exact integer norms. A 4096-candidate default resource limit is distinct from invalidity. No sBPF verifier, custody integration, signing, key generation, cryptographic proof or independent audit.",
   "results": [
     {

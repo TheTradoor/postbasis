@@ -1,0 +1,37 @@
+{
+  "elfBytes": 18288,
+  "fixture": "valid-0-197",
+  "measurements": {
+    "fullVerification": {
+      "computeUnits": 516985,
+      "inputBytes": 1784,
+      "mode": 0
+    },
+    "hashToPoint": {
+      "computeUnits": 147857,
+      "inputBytes": 237,
+      "mode": 5
+    },
+    "polynomialProduct": {
+      "computeUnits": 300568,
+      "inputBytes": 8192,
+      "mode": 1
+    },
+    "publicKey": {
+      "computeUnits": 11619,
+      "inputBytes": 897,
+      "mode": 3
+    },
+    "signature": {
+      "computeUnits": 65067,
+      "inputBytes": 666,
+      "mode": 4
+    }
+  },
+  "runtime": "LiteSVM 0.18.2",
+  "schema": 1,
+  "scope": "Separate diagnostic instructions on one public fixture, each including adapter overhead. Components are not additive and exclude vault policy and account operations.",
+  "release": "0.8.1",
+  "checkedAt": "2026-12-05T08:38:27.845Z",
+  "elfSha256": "6d50a7ab63b10a3c06a6ebef4f31524541836a8e846bfac1185cf6eb1f9494a7"
+}
