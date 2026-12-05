@@ -1,7 +1,7 @@
 import { falcon512padded as falcon512 } from "@noble/post-quantum/falcon.js";
 import { sha256 } from "@noble/hashes/sha2.js";
 
-export const RELEASE = "0.7.0";
+export const RELEASE = "0.8.0";
 export const ACTION_SIZE = 197;
 export const DOMAIN = new Uint8Array([65, 86, 69, 78, 79, 82, 0, 1]);
 export const OPS = Object.freeze({
