@@ -4,7 +4,7 @@ This application release adds automated browser recovery regressions and context
 
 ## User-visible changes
 
-Public exchange downloads now require a direct click after the request is prepared. Chromium testing exposed a stalled automatic download following asynchronous request preparation. The browser suite verifies the complete explicit-download path across engines.
+Public exchange downloads now require a direct click after the request is prepared. Public preparation and file download are separate user actions. A Chromium run exposed a file-read race: the old review checkbox could be acknowledged before the new import completed, then cleared when that import returned. File reads now enter the busy state synchronously; review and action controls remain disabled until completion. The suite injects a bounded file-read delay and waits for the completed import notice. The browser suite verifies the complete explicit-download path across engines.
 
 The device page identifies the next action from the public session state: save an updated backup, confirm it was kept, compare public fingerprints, exchange a proposal or proof, renew expired approval, wait for recovery, or reconcile the original signature. It distinguishes the initiating device from the nominated replacement and retired keys. The guidance cannot grant authority or bypass controller checks.
 
@@ -18,7 +18,7 @@ The required release gates are the JavaScript suite, Chromium/Firefox/WebKit bro
 
 ## Evidence and packaging
 
-The historical v0.12 process and v0.13 browser devnet records retain their original release numbers. The generator rejects any change to their recorded content hashes. Browser regression dependencies live in a separate package and lockfile; the original measured dependency lock differs only in its root release version. Source packaging excludes nested dependency directories.
+The historical v0.12 process and v0.13 browser devnet records retain their original release numbers. The generator rejects any change to their recorded content hashes. The new CI summary binds the tested application source and the device-page template; release checks reject a failed CI record, a changed source hash and a changed template hash. Browser regression dependencies live in a separate package and lockfile; the original measured dependency lock differs only in its root release version. Source packaging excludes nested dependency directories.
 
 ## Remaining boundaries
 

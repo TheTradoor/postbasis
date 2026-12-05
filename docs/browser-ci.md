@@ -8,6 +8,8 @@ Public exchange files are downloaded with the visible **Download public file** b
 
 The fixture checks transaction signatures, enrollment possession signatures, canonical vault addresses and action signatures. It applies the JavaScript reference state machine and returns encoded account bytes. Simulation evaluates a copy; a send commits the state. This is not an SBF runtime or a network validator. It does not measure compute costs or establish network finality. The separate Lean VM jobs and historical devnet records cover those boundaries.
 
+The browser test delays `File.text()` by 500 ms to expose import/acknowledgement races. It waits for the completed import notice before checking the reviewed request. The application locks actions before reading either a public exchange or an encrypted backup.
+
 The lifecycle checks:
 
 1. Distinct profile directories, isolated cookies and local storage, distinct role fingerprints, and no application keys in browser storage.

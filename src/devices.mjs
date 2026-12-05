@@ -7,7 +7,7 @@ import { keyHash, unhex } from './sdk.mjs';
 const $=id=>document.getElementById(id), worker=new Worker((typeof __BROWSER_QA__!=='undefined'&&__BROWSER_QA__)?'/browser-check/role-worker.js':'/role-worker.js',{type:'module'});
 if(typeof __BROWSER_QA__!=='undefined'&&__BROWSER_QA__)import('../tests/browser/controls.mjs').then(({install})=>install(worker));
 const leanMode=new URLSearchParams(location.search).get('engine')!=='rust';
-let session={},pending=null,sequence=0,outgoing=null,lastBinding=null,configured=false,failed=false,started=0;
+let session={},pending=null,reading=false,sequence=0,outgoing=null,lastBinding=null,configured=false,failed=false,started=0;
 const set=(id,value)=>{$(id).textContent=value;};
 const show=(id,visible)=>{$(id).hidden=!visible;};
 const message=(id,value)=>{set(id,value??'');show(id,!!value);};
@@ -28,8 +28,16 @@ function output(packet){
  render();
 }
 function request(type,payload={}){
- if(pending||failed)return Promise.reject(new Error(failed?'The signing worker stopped. Restore a saved backup in a new session.':'Wait for this request to finish.'));
+ if(pending||reading||failed)return Promise.reject(new Error(failed?'The signing worker stopped. Restore a saved backup in a new session.':'Wait for this request to finish.'));
  return new Promise((resolve,reject)=>{started=Date.now();pending={id:++sequence,type,resolve,reject};message('device-error',null);message('device-notice',null);message('device-progress','Checking this device…');render();worker.postMessage({id:sequence,type,payload});});
+}
+// Enter the busy state before File.text() yields. Keep the reviewed packet locked
+// until its replacement has been parsed and the worker has returned its result.
+async function readAndRequest(type,file,payload={}){
+ if(pending||reading||failed)throw new Error('Wait for the current operation to finish.');
+ reading=true;message('device-error',null);message('device-notice',null);message('device-progress','Reading the selected file…');render();
+ try{const text=await file.text();reading=false;return await request(type,{...payload,file:text});}
+ finally{reading=false;if(!pending)message('device-progress',null);render();}
 }
 worker.onmessage=({data})=>{
  if(data.id!==pending?.id)return;
@@ -55,14 +63,14 @@ function summary(packet){
  for(const [label,value]of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;list.append(dt,dd);}
 }
 function render(){
- const busy=!!pending||failed,has=!!session.role,v=session.vault,packet=session.incoming;
+ const busy=!!pending||reading||failed,has=!!session.role,v=session.vault,packet=session.incoming;
  show('device-start',!has);show('device-workspace',has);
  const binding=session.descriptor?.vault??null;
  if(binding!==lastBinding||!session.backupCurrent){$('backup-saved').checked=false;lastBinding=binding;}
  set('connection',session.verified?'Devnet verified':configured?'Refresh required':'Checking devnet…');
  set('observation',session.checkedAt?`Observed slot ${session.slot}`:'No verified observation');
  document.querySelectorAll('button').forEach(b=>b.disabled=busy||!configured);
- $('refresh').disabled=busy||!configured;
+ $('refresh').disabled=busy||!configured;$('reviewed').disabled=busy;
  const next=deviceGuidance(session,{saved:session.backupCurrent&&$('backup-saved').checked,reviewed:$('reviewed').checked,outgoing});
  set('device-next-title',next.title);set('device-next-detail',next.detail);
  if(!has)return;
@@ -101,8 +109,8 @@ function render(){
 $('create-operator').onclick=()=>perform('create',{role:'operator'});$('create-recovery').onclick=()=>perform('create',{role:'recovery'});$('refresh').onclick=()=>perform('refresh');
 $('backup-saved').onchange=render;$('reviewed').onchange=render;
 $('backup-device').onsubmit=async event=>{event.preventDefault();let password=$('backup-password').value,confirmation=$('backup-confirm').value;$('backup-password').value='';$('backup-confirm').value='';try{if(password!==confirmation)throw new Error('Passwords do not match.');const result=await request('backup',{password});download(result.file,`postbasis-${session.role}-${session.fingerprint.slice(0,12)}.json`);$('backup-saved').checked=false;render();message('device-notice','Save this encrypted role file and keep its password separately.');}catch(error){message('device-error',error.message);}finally{password='';confirmation='';}};
-$('restore-device').onsubmit=async event=>{event.preventDefault();let password=$('restore-password').value;const file=$('restore-file').files[0];$('restore-password').value='';try{if(!file||file.size>MAX_BACKUP_BYTES)throw new Error('Choose a role backup no larger than 512 KiB.');await request('restore',{file:await file.text(),password,expectedRole:$('restore-role').value});$('restore-file').value='';message('device-notice','Role restored and verified. No transaction was sent.');}catch(error){message('device-error',error.message);}finally{password='';}};
-$('exchange-form').onsubmit=async event=>{event.preventDefault();try{const file=$('exchange-file').files[0];if(file?.size>MAX_PACKET_BYTES)throw new Error('Public exchange files must be at most 32 KiB.');const text=file?await file.text():$('exchange-text').value.trim();await request('import',{file:text});$('exchange-file').value='';$('exchange-text').value='';message('device-notice','Public exchange inspected. No signature or transaction was created.');}catch(error){message('device-error',error.message);}};
+$('restore-device').onsubmit=async event=>{event.preventDefault();let password=$('restore-password').value;const file=$('restore-file').files[0];$('restore-password').value='';try{if(!file||file.size>MAX_BACKUP_BYTES)throw new Error('Choose a role backup no larger than 512 KiB.');await readAndRequest('restore',file,{password,expectedRole:$('restore-role').value});$('restore-file').value='';message('device-notice','Role restored and verified. No transaction was sent.');}catch(error){message('device-error',error.message);}finally{password='';}};
+$('exchange-form').onsubmit=async event=>{event.preventDefault();try{const file=$('exchange-file').files[0];if(file?.size>MAX_PACKET_BYTES)throw new Error('Public exchange files must be at most 32 KiB.');$('reviewed').checked=false;if(file)await readAndRequest('import',file);else await request('import',{file:$('exchange-text').value.trim()});$('exchange-file').value='';$('exchange-text').value='';message('device-notice','Public exchange inspected. No signature or transaction was created.');}catch(error){message('device-error',error.message);}};
 for(const [id,type]of [['renew-replacement','renewReplacement'],['resend-enrollment','enrollmentProposal'],['export-identity','identity'],['propose','propose'],['approve-enrollment','enrollmentApproval'],['initialize','initialize'],['approve-replacement','replacementApproval'],['commit-replacement','commitReplacement'],['discard-exchange','discard'],['deposit','deposit'],['complete-recovery','completeRecovery'],['cancel-recovery','cancelRecovery'],['resolve','resolve']])$(id).onclick=()=>perform(type);
 $('replacement-form').onsubmit=event=>{event.preventDefault();perform('requestReplacement',{operation:$('replacement-operation').value});};
 $('withdraw-form').onsubmit=event=>{event.preventDefault();try{perform('transfer',{recipient:$('recipient').value.trim(),amount:amount($('amount').value.trim())});}catch(error){message('device-error',error.message);}};

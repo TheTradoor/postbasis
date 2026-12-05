@@ -18,6 +18,8 @@ test('production workers complete recovery across two persistent profiles',async
   const context=await engine.launchPersistentContext(path.join(directory,name),{headless:true,acceptDownloads:true,serviceWorkers:'block',viewport:{width:1280,height:900}});
   context.setDefaultTimeout(45_000);
   contexts.set(name,context);
+  // Make file-read races reproducible without changing the production bundle.
+  await context.addInitScript(()=>{const read=File.prototype.text;File.prototype.text=async function(){await new Promise(resolve=>setTimeout(resolve,500));return read.call(this);};});
   if(!info.annotations.some(a=>a.type==='browserVersion'))info.annotations.push({type:'browserVersion',description:context.browser()?.version()??'unreported'});
   await context.route('**/*',async route=>{
    const request=route.request(),url=new URL(request.url());
@@ -46,7 +48,7 @@ test('production workers complete recovery across two persistent profiles',async
  async function create(page,role){await click(page,'create-'+role);await expect(page.locator('#device-next-title')).toHaveText('Save this device’s updated backup');await backup(page);}
  async function downloadPacket(page){const download=page.waitForEvent('download');await page.locator('#download-exchange').click();const file=await download;return JSON.parse(await readFile(await file.path(),'utf8'));}
  async function packet(page,id){await click(page,id);return downloadPacket(page);}
- async function exchange(page,value){await page.locator('#exchange-file').setInputFiles({name:'public-exchange.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});await page.locator('#exchange-form button').click();await idle(page);await expect(page.locator('#device-error')).toBeHidden();await page.locator('#reviewed').check();}
+ async function exchange(page,value){await page.locator('#exchange-file').setInputFiles({name:'public-exchange.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(value))});await page.locator('#exchange-form button').click();await expect(page.locator('#device-notice')).toHaveText('Public exchange inspected. No signature or transaction was created.');await idle(page);await expect(page.locator('#device-error')).toBeHidden();await page.locator('#reviewed').check();await expect(page.locator('#reviewed')).toBeChecked();}
  async function restore(page,bytes,role,pass=password,success=true){await page.locator('#restore-role').selectOption(role);await page.locator('#restore-file').setInputFiles({name:'encrypted-role.json',mimeType:'application/json',buffer:bytes});await page.locator('#restore-password').fill(pass);await page.locator('#restore-device button').click();await idle(page);if(success){await expect(page.locator('#device-error')).toBeHidden();await page.locator('#backup-saved').check();}}
  async function replace(initiator,candidate,operation,{expire=false}={}){
   await exchange(initiator,await packet(candidate,'export-identity'));

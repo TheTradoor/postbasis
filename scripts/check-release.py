@@ -153,6 +153,21 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
             require(rebuilt.read('postbasis/artifacts/' + name) == expected,
                     f'rebuilt archive binary differs: {name}')
 
+    # Public browser evidence must never survive a failed run or source drift.
+    ci_path = extracted / 'public/evidence/browser-ci.json'
+    if ci_path.exists():
+        ci_original = ci_path.read_bytes()
+        for mutate, expected in [
+            (lambda item: item.update(status='failed'), 'Incomplete browser CI evidence'),
+            (lambda item: item['sourceHashes'].update({'src/devices.mjs': '0' * 64}), 'Browser CI source changed'),
+            (lambda item: item.update(deviceTemplateSha256='0' * 64), 'Browser CI device template changed'),
+        ]:
+            changed = json.loads(ci_original)
+            mutate(changed)
+            ci_path.write_text(json.dumps(changed))
+            run(['node', 'scripts/roles-page.mjs'], extracted, expected)
+        ci_path.write_bytes(ci_original)
+
     binary = extracted / 'public/downloads/postbasis_lean_vault.so'
     original = binary.read_bytes()
     altered = bytearray(original)

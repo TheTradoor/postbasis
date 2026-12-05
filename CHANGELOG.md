@@ -2,6 +2,8 @@
 
 ## 0.14.0
 
+- Lock the UI before asynchronous file reads and wait for completed import before accepting review acknowledgement.
+
 - Download public exchange files through an explicit click after preparation, avoiding reliance on an automatic download after asynchronous network work.
 
 - Add next-step instructions for saved backups, public-file exchange, approval renewal, recovery timing, retired keys and unresolved transactions.
