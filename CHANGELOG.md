@@ -2,6 +2,9 @@
 
 ## 0.9.0
 
+- Verify all four downloadable binaries against their execution records before website generation, packaging or builds. Restore included artifacts when rebuilding an extracted source archive; reject present but mismatched binaries instead of silently falling back.
+- Check the source ZIP by rebuilding it in a separate directory, validating local links and testing missing, modified and inconsistent binary artifacts.
+
 - Add a Lean transfer adapter that reuses the V1 account layout, action format, Falcon verifier and executable policy.
 - Authenticate the active operator from account state, obtain Clock and Rent through runtime syscalls, and validate V1 PDA signer seeds through a fixed System Program CPI.
 - Apply transfers and nonce increments only after all checks pass. Cover replay, pending recovery, changed messages, aliases, account permissions, exact rent boundaries, destination overflow and transaction-wide rollback.

@@ -6,6 +6,8 @@
   "description": "Post-quantum authorization research for Solana",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "release:build": "node scripts/pages.mjs && python3 scripts/package-source.py && npm run build",
+    "check:release": "python3 scripts/check-release.py",
     "test": "node --test tests/*.test.mjs",
     "evidence": "node scripts/evidence.mjs"
   },

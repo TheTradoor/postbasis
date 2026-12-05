@@ -79,6 +79,16 @@ npm run build
 
 Serve `dist/` using a local static HTTP server. The lab uses a module worker and requires a secure browser context or localhost. The local lab makes no RPC calls. The devnet application uses a genesis-checked RPC client and temporary test keys. Neither asks for a wallet seed phrase.
 
+To rebuild the website and source package from the included, already measured binaries, use Node 24+ and Python 3:
+
+```sh
+npm ci
+npm run release:build
+npm run check:release
+```
+
+This path works in a GitHub checkout or an extracted source ZIP. It verifies all four binary hashes against the execution records before preparing downloads. It does not recompile Rust or Lean or replace their runtime tests. The release check rebuilds an extracted archive, checks local website links and rejects missing or modified binaries. See [the release review](docs/release-review-v0.9.0.md).
+
 ## Source map
 
 | Path | Purpose |
