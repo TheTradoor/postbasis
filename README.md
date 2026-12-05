@@ -140,4 +140,4 @@ This is an abstract specification, not a proof of the Rust implementation. [Scop
 
 Run `scripts/recovery-devnet.mjs` with a private directory outside the repository and a disposable faucet-funded payer. Twelve separate processes exercise backup, restore, rotation, recovery, old-file authority checks, injected response loss, and reconciliation. The runner stops on an interrupted phase without replaying transactions. See [the reproduction guide](docs/recovery-validation.md) and [the internal review](docs/security-review-v0.4.1.md). The separate `public/evidence/recovery-devnet.json` records the network run; `/recovery/` presents its receipts without sending transactions.
 
-The JavaScript suite contains 120 tests, including 51 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.
+The JavaScript suite contains 121 tests, including 51 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.

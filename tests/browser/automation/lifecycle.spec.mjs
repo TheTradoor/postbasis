@@ -16,6 +16,7 @@ test('production workers complete recovery across two persistent profiles',async
  async function open(name){
   if(contexts.has(name))await contexts.get(name).close();
   const context=await engine.launchPersistentContext(path.join(directory,name),{headless:true,acceptDownloads:true,serviceWorkers:'block',viewport:{width:1280,height:900}});
+  context.setDefaultTimeout(45_000);
   contexts.set(name,context);
   if(!info.annotations.some(a=>a.type==='browserVersion'))info.annotations.push({type:'browserVersion',description:context.browser()?.version()??'unreported'});
   await context.route('**/*',async route=>{

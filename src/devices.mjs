@@ -13,7 +13,7 @@ const show=(id,visible)=>{$(id).hidden=!visible;};
 const message=(id,value)=>{set(id,value??'');show(id,!!value);};
 function sol(value){if(value==null)return '—';const n=BigInt(value);return `${n/1_000_000_000n}${n%1_000_000_000n?'.'+(n%1_000_000_000n).toString().padStart(9,'0').replace(/0+$/,''):''}`;}
 function amount(value){if(!/^(0|[1-9]\d*)(\.\d{1,9})?$/.test(value))throw new Error('Enter a SOL amount with at most nine decimal places.');const [whole,part='']=value.split('.');return (BigInt(whole)*1_000_000_000n+BigInt(part.padEnd(9,'0'))).toString();}
-const ack=()=>({savedBackup:$('backup-saved').checked,reviewed:$('reviewed').checked});
+const ack=()=>({savedBackup:$('backup-saved').checked,reviewed:$('reviewed').checked,outgoing});
 function download(content,name){const url=URL.createObjectURL(new Blob([content],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function output(packet){
  outgoing=packet;show('outgoing-panel',true);
@@ -25,7 +25,7 @@ function output(packet){
   'postbasis-replacement-approval':['Signed replacement proof','Return this public proof to the device that prepared the request. Only that device’s current authority can authorize the key change.'],
  }[packet.format];
  set('outgoing-title',help[0]);set('outgoing-help',help[1]);set('outgoing-json',jsonPublic(packet));
- download(jsonPublic(packet),`${packet.format}.json`);
+ download(jsonPublic(packet),`${packet.format}.json`);render();
 }
 function request(type,payload={}){
  if(pending||failed)return Promise.reject(new Error(failed?'The signing worker stopped. Restore a saved backup in a new session.':'Wait for this request to finish.'));
@@ -63,7 +63,7 @@ function render(){
  set('observation',session.checkedAt?`Observed slot ${session.slot}`:'No verified observation');
  document.querySelectorAll('button').forEach(b=>b.disabled=busy||!configured);
  $('refresh').disabled=busy||!configured;
- const next=deviceGuidance(session,{saved:session.backupCurrent&&$('backup-saved').checked,reviewed:$('reviewed').checked});
+ const next=deviceGuidance(session,{saved:session.backupCurrent&&$('backup-saved').checked,reviewed:$('reviewed').checked,outgoing});
  set('device-next-title',next.title);set('device-next-detail',next.detail);
  if(!has)return;
  set('role-label',session.role==='operator'?'Operator device':'Recovery device');set('role-symbol',session.role==='operator'?'O':'R');
