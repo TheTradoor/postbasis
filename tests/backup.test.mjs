@@ -46,6 +46,32 @@ async function initialized(){const c=chain(),controller=await fresh(c);await con
 async function restore(c,file){const controller=await fresh(c);const snapshot=await controller.handle('restore',{file,password});return {controller,snapshot};}
 async function prepare(controller,c,type){await controller.handle(type,{vault:c.address});const file=await backup(controller);return {file,commit:()=>controller.handle('commitPrepared',{vault:c.address,savedBackup:true})};}
 
+test('Lean controller boot, initialization and restored backup retain one transport adapter',async()=>{
+  const c=chain(),scratch=publicAddress(new Uint8Array(32).fill(23));
+  const leanConfig={...config,engine:'lean',scratch};
+  const submit=c.client.submit,seen=[];
+  c.client.submit=async(ix,...args)=>{
+    seen.push(ix);
+    assert.equal(ix.accounts.filter(a=>a.address===scratch).length,1);
+    assert.equal(ix.accounts.at(-1).address,SYSTEM_PROGRAM);
+    return submit(ix,...args);
+  };
+  const controller=createVaultController({client:c.client});
+  await controller.handle('boot',{config:leanConfig});
+  await controller.handle('boot',{config:leanConfig});
+  await controller.handle('session',{});await backup(controller);
+  await controller.handle('initialize',{savedBackup:true});
+  assert.equal(seen[0].accounts.length,4);assert.equal(seen[0].accounts[2].address,scratch);
+  const rotation=await prepare(controller,c,'rotate');await rotation.commit();
+  assert.equal(seen[1].accounts.length,3);
+  const file=await backup(controller),restored=createVaultController({client:c.client});
+  await restored.handle('boot',{config:leanConfig});
+  const result=await restored.handle('restore',{file,password});
+  assert.equal(result.backup.verified,true);assert.equal(result.vault.canOperate,true);
+  const next=await prepare(restored,c,'rotateRecovery');await next.commit();
+  assert.equal(seen[2].accounts.length,3);assert.equal(c.submissions,3);
+});
+
 test('encrypted files use independent randomness and reject wrong passwords, tampering and unsupported costs',async()=>{
   const payload={test:'no real keys'};const a=await encryptSessionBackup(payload,password),b=await encryptSessionBackup(payload,password);
   assert.notEqual(a,b);assert.equal(a.includes(payload.test),false);assert.deepEqual(await decryptSessionBackup(a,password),payload);

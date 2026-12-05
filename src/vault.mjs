@@ -129,7 +129,7 @@ function renderMonitor(){
 }
 $('copy-vault-link').onclick=async()=>{
   if(!current?.vault)return;
-  const url=new URL('/vault/',location.origin);url.searchParams.set('vault',current.vault.address);
+  const url=new URL(location.pathname,location.origin);if(configuration.engine==='lean')url.searchParams.set('engine','lean');url.searchParams.set('vault',current.vault.address);
   try{await navigator.clipboard.writeText(url.href);text('copy-vault-link','Inspection link copied');}catch{notice(url.href);}
 };
 async function perform(type,payload={}){try{notice(type==='refresh'?null:'Checking devnet state. Keep this tab open until the result is confirmed.');await request(type,{vault:inspected,...payload});notice(null);}catch(e){error(e.message);notice(null);}}

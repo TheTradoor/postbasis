@@ -5,7 +5,7 @@
 - Added canonical Lean vault initialization with two real Falcon possession signatures, prefunding support, rent allocation and atomic state writes.
 - Added an explicit PDA-syscall compiler extension with executable model comparisons and checked ABI/model bindings. All compiler certificates remain enabled.
 - Passed 70 initialization cases, 61 Rust comparisons and a continuous 17-step trace from initialization. Reused 697 lifecycle and 299 transfer regressions against the complete binary.
-- Added separate devnet deployment and transport support, preserving the original Rust app and backup program identities. Published evidence controls Lean app activation.
+- Deployed the complete Lean binary separately on devnet and passed 17 finalized transaction outcomes, including six expected rejections. The deployed hash matches the local ELF. The original Rust app and backup identities remain separate.
 - Fixed reconciliation of finalized receipts whose signature-status cache entry is missing, with success, failure and missing-metadata regressions.
 - Included the complete ELF, source hashes, compiler patch and regression checks in release packaging and CI.
 

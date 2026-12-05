@@ -16,7 +16,7 @@ while (args.length) {
   if (!name?.startsWith('--') || !value) throw new Error('Options require --name value');
   options[name.slice(2)] = value;
 }
-let client = createDevnetClient(options.rpc ?? DEVNET_RPC);
+let client = createDevnetClient(options.rpc ?? DEVNET_RPC,options.scratch?{retryDelayMs:3000,pollMs:3000}:{});
 if(options.scratch){if(!options.program)throw new Error('--scratch requires --program');client=withLeanTransport(client,{program:{program:options.program},scratch:options.scratch});}
 const output = resolve(options.out ?? `${root}/public/evidence/devnet.json`);
 const save = async value => { await mkdir(dirname(output), { recursive: true }); await writeFile(output, jsonPublic(value) + '\n'); };
@@ -69,7 +69,7 @@ if (command === 'probe') {
     if (!receipt.ok && (before.stateHash !== after.stateHash || before.totalLamports !== after.totalLamports)) throw new Error(`${label}: rejected action changed vault state or balance`);
     if (check) check(state, before, receipt);
     console.log(`${receipt.ok ? 'ACCEPTED' : 'REJECTED'} ${label}: ${receipt.signature}`);
-    if(options.scratch)await new Promise(resolve=>setTimeout(resolve,1500));
+    if(options.scratch)await new Promise(resolve=>setTimeout(resolve,3000));
     return receipt;
   }
   async function signed(kind, key, fields = {}, replacement) {

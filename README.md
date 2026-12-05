@@ -2,7 +2,7 @@
 
 Experimental post-quantum authorization and recovery for a Solana SOL vault.
 
-[Website](https://thewatchers.ai) · [Post-Quantum](https://thewatchers.ai/post-quantum) · [Devnet app](https://thewatchers.ai/app) · [Source](https://github.com/TheTradoor/postbasis) · [Security model](SECURITY.md)
+[Website](https://thewatchers.ai) · [Post-Quantum](https://thewatchers.ai/post-quantum) · [Lean devnet app](https://thewatchers.ai/app?engine=lean) · [Source](https://github.com/TheTradoor/postbasis) · [Security model](SECURITY.md)
 
 TheWatchers post-quantum engineering contains an independent vault program, a JavaScript reference model, public instruction-data helpers, a browser signing lab, and executable security checks. It uses standard SHAKE256 Falcon-512 signatures. It does not introduce a new signature algorithm.
 
@@ -14,7 +14,7 @@ The standalone frontend in this repository runs eight repeating authorization sc
 
 ## Status
 
-v0.11.0 adds canonical vault initialization to the complete Lean program. The same binary passes 70 initialization cases, 697 lifecycle cases and 299 transfer regressions. A continuous 17-step trace begins with real Lean initialization and funding. The build includes an explicit, hashed PDA-syscall compiler extension. See the [complete vault guide](docs/lean-initialize.md) and [execution record](public/evidence/lean-initialize.json). Reproduce with `node scripts/check-lean-initialize.mjs`. The separate Lean devnet application uses `/app?engine=lean`; the original Rust program and its backups retain their own application. Published network receipts determine the deployment validation status.
+v0.11.0 adds canonical vault initialization to the complete Lean program. The same binary passes 70 initialization cases, 697 lifecycle cases and 299 transfer regressions. A continuous 17-step trace begins with real Lean initialization and funding. The build includes an explicit, hashed PDA-syscall compiler extension. See the [complete vault guide](docs/lean-initialize.md) and [execution record](public/evidence/lean-initialize.json). Reproduce with `node scripts/check-lean-initialize.mjs`. The separate Lean devnet application uses `/app?engine=lean`; the original Rust program and its backups retain their own application. The separate Lean deployment passed [17 finalized devnet transactions](public/evidence/lean-devnet.json), including intentional rejection tests, and returned the remaining faucet deposit. Its deployed binary hash matches the locally tested ELF.
 
 v0.10.0 adds authenticated Lean operator rotation, recovery-key rotation, recovery requests, cancellation and delayed completion for existing V1 accounts. The local suite passes 697 lifecycle cases with 617 Rust comparisons; the combined binary also passes all 299 transfer regressions. See the [lifecycle guide](docs/lean-lifecycle.md) and [execution record](public/evidence/lean-lifecycle.json). Reproduce with `node scripts/check-lean-lifecycle.mjs`. At this milestone initialization was pending; v0.11.0 adds it in a separate complete binary. The original Rust vault is unchanged.
 
@@ -41,7 +41,7 @@ Create an encrypted backup before initializing a vault. For operator rotation, r
 
 An old backup may lack a rotated operator or pending replacement. The application displays exactly which authority keys remain available. An unresolved submission can be backed up with its original signature and reconciled after restore. Backups made before submission cannot contain that later signature. The file contains both authority roles; this is a disposable devnet recovery exercise, not independent production key custody.
 
-See [the backup format and threat model](docs/session-backup.md). The local restore lifecycle tests verify real Falcon signatures against the JavaScript reference model with injected RPC responses. They are not additional public-devnet transactions. The existing 17-transaction devnet record belongs to the unchanged program deployment.
+See [the backup format and threat model](docs/session-backup.md). The local restore lifecycle tests verify real Falcon signatures against the JavaScript reference model with injected RPC responses. They are not additional public-devnet transactions. The original 17-transaction record in `devnet.json` belongs to the Rust deployment; `lean-devnet.json` records the separate Lean run.
 
 ## Connection handling and recovery watch
 
@@ -91,7 +91,7 @@ npm run release:build
 npm run check:release
 ```
 
-This path works in a GitHub checkout or an extracted source ZIP. It verifies all five binary hashes against the execution records before preparing downloads. It does not recompile Rust or Lean or replace their runtime tests. The release check rebuilds an extracted archive, checks local website links and rejects missing or modified binaries. See [the release review](docs/release-review-v0.10.0.md).
+This path works in a GitHub checkout or an extracted source ZIP. It verifies all six binary hashes against the execution records before preparing downloads. It does not recompile Rust or Lean or replace their runtime tests. The release check rebuilds an extracted archive, checks local website links and rejects missing or modified binaries. See [the release review](docs/release-review-v0.11.0.md).
 
 ## Source map
 
@@ -134,4 +134,4 @@ This is an abstract specification, not a proof of the Rust implementation. [Scop
 
 Run `scripts/recovery-devnet.mjs` with a private directory outside the repository and a disposable faucet-funded payer. Twelve separate processes exercise backup, restore, rotation, recovery, old-file authority checks, injected response loss, and reconciliation. The runner stops on an interrupted phase without replaying transactions. See [the reproduction guide](docs/recovery-validation.md) and [the internal review](docs/security-review-v0.4.1.md). The separate `public/evidence/recovery-devnet.json` records the network run; `/recovery/` presents its receipts without sending transactions.
 
-The JavaScript suite contains 75 tests, including 18 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.
+The JavaScript suite contains 76 tests, including 18 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.
