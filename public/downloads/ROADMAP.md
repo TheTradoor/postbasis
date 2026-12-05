@@ -40,7 +40,13 @@ Completed: streaming SHAKE256, hash-to-point, direct negacyclic multiplication, 
 
 The full verifier now has a separate buffer implementation in Lean, with NTT multiplication and local sBPF execution. Existing public fixtures are reused for differential checks. The compiled diagnostic has no vault access. See `docs/lean-buffer-verifier.md` and `public/evidence/lean-buffer.json` for the measured scope.
 
-Next: reduce verification compute and rerun the two-signature composition test, which currently exhausts the 1.4-million-CU transaction budget. Then review and test an account adapter that binds the verifier to the existing policy kernel, canonical actions, role state, configuration and runtime clock. Preserve the native verifier as a reference. Do not replace the deployed vault until that integration and independent review are complete.
+The v0.8.0 two-signature test exhausted the 1.4-million-CU transaction budget. The next milestone measures compute optimization against that saved baseline.
+
+## v0.8.1: verifier compute reduction
+
+Byte-oriented decoding and paired DIF/DIT transforms reduce repeated work while preserving the native verifier as the reference. The runtime suite retains the existing corpus, adds decoder boundary cases and checks two-signature composition with a 1.2-million-CU regression ceiling. Composition covers an eight-key matrix and the existing SDK initialization, rotation and recovery message fixtures, including 198-byte possession messages and 216-byte initialization messages. See the runtime record for measured results and scope.
+
+Next: review and test an account adapter that binds the verifier to the existing policy kernel, canonical actions, active role state, configuration and runtime clock. Measure the complete account and policy path; the diagnostic margin is not a guaranteed integration budget. Reuse the existing lifecycle fixtures and retain the deployed Rust vault until integration and independent review are complete.
 
 ## Signing and operational recovery
 

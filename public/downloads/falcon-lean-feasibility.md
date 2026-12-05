@@ -4,7 +4,7 @@ Reviewed for Postbasis v0.6.0 against Lean 4.36.0, lean-svm commit `02e09746138e
 
 ## Finding
 
-The policy now compiles from Lean into a working sBPF v3 diagnostic. Native Falcon verification is implemented in v0.7.0. v0.8.0 adds a separate fixed-memory sBPF diagnostic and complete-verifier runtime measurements. Account integration remains unfinished. The policy's compute cost and compiler certificates do not establish cryptographic security.
+The policy now compiles from Lean into a working sBPF v3 diagnostic. Native Falcon verification is implemented in v0.7.0. v0.8.0 adds a separate fixed-memory sBPF diagnostic and complete-verifier runtime measurements. v0.8.1 adds measured compute reductions and a two-signature regression gate. Account integration remains unfinished. The policy's compute cost and compiler certificates do not establish cryptographic security.
 
 The pinned compiler supports scalar fixed-width arithmetic, bounded loops and pointer-based runtime memory access. Its value-layout pass rejects heap values such as `Array` and `String` at register boundaries, and caps a flattened value at 16 virtual registers. A 512-coefficient polynomial cannot be passed as an ordinary large Lean structure through that path. A verifier needs an explicit, bounds-checked memory layout, or additional compiler support with its own validation.
 
@@ -19,6 +19,10 @@ The native reference now verifies the complete Postbasis padded Falcon-512 profi
 ## v0.8.0 update
 
 A separate buffer implementation now covers decoding, SHAKE256, hash-to-point, radix-2 NTT multiplication and the norm check. It retains the pinned compiler and uses an explicit 8,704-byte result/scratch account. The native reference remains unchanged. See [implementation, runtime measurements and limits](lean-buffer-verifier.md). Neither a caller-supplied fixture nor a passing signature proves the current authority of a vault; the account adapter is the next integration boundary.
+
+## v0.8.1 update
+
+Byte-oriented decoding and paired DIF/DIT transforms reduce the diagnostic compute cost. A saved v0.8.0 profile provides a matched baseline. The composition gate checks the eight-key fixture matrix and existing SDK initialization, rotation and recovery messages, with at least 200,000 CU reserved in each tested pair. This margin does not establish the cost or correctness of the missing account adapter.
 
 ## Required components
 
@@ -37,8 +41,8 @@ The existing Blueshift verifier uses explicit polynomial buffers, SHAKE-based ha
 
 1. Completed in v0.6.1: native Lean reference decoders and SHAKE256 with published samples and explicit errors. Maintain independent vectors as the implementation evolves.
 2. Completed as a native reference in v0.7.0: polynomial arithmetic, norm checks and full verification with independent comparisons. Further adversarial review and efficient lowering remain necessary.
-3. Lower a separately reviewed buffer-based implementation through the pinned compiler. Prove or test its correspondence to the native reference at each stage.
-4. Benchmark the complete verifier in the same local Solana runtime, including malformed inputs. Measure stack, scratch memory, instruction size and compute consumption before integrating custody.
+3. Implemented in v0.8.0: a separate buffer implementation lowered through the pinned compiler and differentially tested against the native reference. Independent review and complete correspondence proofs remain open.
+4. Measured in v0.8.0 and optimized in v0.8.1: complete local runtime verification, malformed inputs, stack, scratch, binary size and composition costs. Adversarial worst-case bounds and the complete integration cost remain open.
 5. Integrate the actual account adapter and review upgrade governance and signing-device security. Run an external cryptographic and program review before any mainnet proposal.
 
 No Lean Falcon verifier, verifier benchmark, cryptographic security proof or production-custody claim is included in v0.6.0. Browser code remains JavaScript, the live devnet vault remains Rust, and the local VM harness is Rust. The executable policy and its theorems are Lean.
