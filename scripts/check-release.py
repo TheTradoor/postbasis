@@ -117,7 +117,7 @@ def extract_source(path, destination):
 
 pages, references = check_website(ROOT / 'dist')
 browser_bundles = {}
-for name in ['browser-ci', 'lean-isolated-browser-devnet']:
+for name in ['browser-ci', 'lean-isolated-browser-devnet', 'mobile-browser-ci']:
     evidence_path = ROOT / f'public/evidence/{name}.json'
     if evidence_path.exists():
         evidence = json.loads(evidence_path.read_text())
@@ -200,6 +200,21 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
             run(['node', 'scripts/roles-page.mjs'], extracted, expected)
             evidence_rejections += 1
         isolated_path.write_bytes(isolated_original)
+
+    mobile_path = extracted / 'public/evidence/mobile-browser-ci.json'
+    if mobile_path.exists():
+        mobile_original = mobile_path.read_bytes()
+        for mutate, expected in [
+            (lambda item: item.update(status='failed'), 'Mobile browser run has not passed'),
+            (lambda item: item['sourceHashes'].update({'src/device-resume.mjs': '0' * 64}), 'Mobile browser source changed'),
+            (lambda item: item.update(deviceTemplateSha256='0' * 64), 'Mobile device template changed'),
+        ]:
+            changed = json.loads(mobile_original)
+            mutate(changed)
+            mobile_path.write_text(json.dumps(changed))
+            run(['node', 'scripts/roles-page.mjs'], extracted, expected)
+            evidence_rejections += 1
+        mobile_path.write_bytes(mobile_original)
 
     binary = extracted / 'public/downloads/postbasis_lean_vault.so'
     original = binary.read_bytes()

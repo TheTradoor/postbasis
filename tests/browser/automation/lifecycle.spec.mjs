@@ -94,7 +94,9 @@ test('production workers complete recovery across two persistent profiles',async
    await b.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('clipboard blocked by test');}}});});
    await b.locator('#copy-exchange').click();await expect(b.locator('#device-error')).toContainText('Download the public file instead');
    const identity=await downloadPacket(b);expect(identity.format).toBe('postbasis-identity');expect(identity.role).toBe('recovery');
-   expect(rpc.sent.length).toBe(before);expect(await b.evaluate(()=>navigator.maxTouchPoints)).toBeGreaterThan(0);
+   expect(rpc.sent.length).toBe(before);
+   await b.locator('#outgoing-panel summary').tap();await expect(b.locator('#outgoing-json')).toBeVisible();
+   await b.locator('#outgoing-panel summary').tap();await expect(b.locator('#outgoing-json')).toBeHidden();
    expect(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   });
   if(mobile)await test.step('page resume and reconnect refresh authority without repeating a submission',async()=>{

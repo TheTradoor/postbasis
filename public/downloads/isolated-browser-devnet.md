@@ -1,14 +1,16 @@
 # Isolated browser validation on devnet
 
-The v0.15 runner combines independent persistent browser profiles with the deployed Lean program on Solana devnet. It uses the production `devices.js` and `role-worker.js`. It does not replace the signing controller, simulate account state, accelerate slots, or execute a JavaScript state-machine substitute.
+The v0.16 runner combines independent persistent browser profiles with the deployed Lean program on Solana devnet. It uses the production `devices.js` and `role-worker.js`. It does not replace the signing controller, simulate account state, accelerate slots, or execute a JavaScript state-machine substitute.
 
 ## Environment and boundaries
 
-Two separate Chromium processes use separate profile directories. Five disposable roles are generated through the browser UI and saved as encrypted files outside the repository. At most two role sessions are open at once. Restarting a profile discards its worker; restoring the intended encrypted file is required to recover its role.
+A desktop Chromium process and a mobile-emulated WebKit process use separate profile directories. The mobile profile uses a 390 by 844 viewport, touch input and a device scale factor of 3. Five disposable roles are generated through the browser UI and saved as encrypted files outside the repository. At most two role sessions are open at once. Restarting a profile discards its worker; restoring the intended encrypted file is required to recover its role.
 
 Static production assets are served through request interception at `https://watchers.test`. RPC requests are forwarded once to `https://api.devnet.solana.com`. The harness spaces browser requests by at least 400 ms across profiles to reduce shared-runner bursts. It records HTTP failures and does not retry transaction writes. The application retains its own bounded read-retry policy.
 
 Two faults are deliberate: after a real `sendTransaction` returns its original signature, the harness drops that response; separately, it refuses RPC reads during backup restoration. The record identifies both. Signatures and receipts still come from the actual devnet deployment. These tests do not establish physical-device, iPhone Safari, operating-system, extension, or hardware isolation.
+
+The v0.15 historical run used two desktop Chromium profiles. Its record remains unchanged. v0.16 adds a fifteenth checkpoint that dispatches synthetic visibility events and checks a read-only refresh against real devnet without another submission. This does not simulate an operating system suspending or evicting a browser.
 
 ## Lifecycle
 
@@ -31,13 +33,13 @@ Expiry and recovery use observed network slots. Local refusals are not additiona
 
 ## Run
 
-Use Node 24 and the pinned browser dependency. Set a fresh private directory outside the repository. No test backup, password, profile or funding private key belongs in source control or a website build.
+Use Node 24 and the pinned browser dependency. Install both Chromium and WebKit. Set a fresh private directory outside the repository. No test backup, password, profile or funding private key belongs in source control or a website build.
 
 ```sh
 npm ci
 npm --prefix tests/browser/automation ci
 npm run release:build
-node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps chromium
+node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps chromium webkit
 export WATCHERS_DEVNET_STATE=/absolute/private/path/to/a-new-run
 node tests/browser/live/bootstrap.mjs
 ```
@@ -50,7 +52,7 @@ node tests/browser/live/wait-funding.mjs
 node tests/browser/automation/node_modules/@playwright/test/cli.js test --config tests/browser/live/config.mjs
 ```
 
-The opt-in GitHub workflow publishes the public funding request before waiting for funds. A manual dispatch or a push to `validation/v0.15-devnet-*` starts it. Ordinary pushes and pull requests continue to run the three-engine simulated-RPC suite; they do not request funding or send network transactions.
+The opt-in GitHub workflow publishes the public funding request before waiting for funds. A manual dispatch or a push to `validation/v0.16-devnet-*` starts it. Ordinary pushes and pull requests continue to run the three-engine simulated-RPC suite; they do not request funding or send network transactions.
 
 ## Evidence
 

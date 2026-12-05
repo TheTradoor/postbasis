@@ -104,7 +104,8 @@ test('independent profiles complete the Lean lifecycle on real devnet', async ({
     });
     await step('mobile-emulated resume refreshes real devnet without a submission', async () => {
       const before = browser.sends.length, fingerprint = await b.locator('#device-fingerprint').innerText();
-      expect(await b.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
+      await b.locator('#outgoing-panel summary').tap(); await expect(b.locator('#outgoing-json')).toBeVisible();
+      await b.locator('#outgoing-panel summary').tap(); await expect(b.locator('#outgoing-json')).toBeHidden();
       await b.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
       await expect(b.locator('#connection')).toHaveText('Refresh required');
       await b.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
