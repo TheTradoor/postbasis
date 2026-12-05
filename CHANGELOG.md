@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.1 — 5 December 2026
+
+- Decode public keys in seven-byte groups and signature octets in bounded byte windows, preserving coefficient, negative-zero and padding rules.
+- Pair forward DIF with inverse DIT transforms to remove three explicit bit-reversal passes; preserve roots, scaling and the native reference.
+- Reduce the matched 197-byte-message verification from 813,521 to 516,985 CU (36.45%). Binary size increases from 16,880 to 18,288 bytes; scratch remains 8,704 bytes and heap allocation remains zero.
+- Pass 6,611 runtime checks, retaining all 4,897 earlier cases. Add 1,697 decoder boundaries compared with native Lean and the pinned Rust codec, plus 17 existing-protocol message cases.
+- Enforce a 1,200,000-CU regression ceiling for 68 signature pairs. The measured maximum is 1,061,056 CU, leaving 338,944 CU. Include 198-byte possession and 216-byte initialization messages from existing SDK fixtures.
+- Publish a saved baseline, current component profile, complete composition record and website comparison. Runtime authority binding, a complete account/policy adapter and independent review remain outside this release. The deployed Rust vault and wire protocol are unchanged.
+
 ## 0.8.0 — 5 December 2026
 
 - Add a fixed-memory Falcon-512 verification path in Lean, compiled directly to sBPF v3 through the existing pinned compiler.
