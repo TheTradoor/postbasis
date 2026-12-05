@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0
+
+- Added authenticated operator/recovery-key rotation and delayed recovery to a local Lean adapter for existing V1 accounts. Initialization remains unsupported; the live Rust deployment is unchanged.
+- Added 697 lifecycle cases, 617 Rust comparisons and a 17-step sequential trace. Reused all 299 transfer regressions against the combined binary.
+- Shared the existing PDA validation helper without changing the policy or compiler dependency. Retained the certified compiler path and explicit compute ceilings.
+- Added downloadable lifecycle evidence, binary, reproduction guide, CI checks and source-package integrity validation. Updated public-source wording after repository publication.
+
+
 ## 0.9.0
 
 - Update checkout and Node setup actions to v7 after GitHub reported deprecated Node 20 action runtimes.

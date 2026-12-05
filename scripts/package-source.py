@@ -23,6 +23,6 @@ with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
             if relative.parts[:2] == ('public', 'downloads') and relative.suffix != '.mp4': continue
             if any(part in relative.parts for part in ['target', '.lake', '__pycache__']) or path.name.endswith('-keypair.json'): continue
             archive.write(path, 'postbasis/' + str(relative))
-    for name in ['postbasis_vault.so', 'postbasis_lean_probe.so', 'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so']:
+    for name in ['postbasis_vault.so', 'postbasis_lean_probe.so', 'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so', 'postbasis_lean_lifecycle.so']:
         archive.write(root / 'public/downloads' / name, 'postbasis/artifacts/' + name)
 print(f'Packaged {output.name}: {output.stat().st_size} bytes')

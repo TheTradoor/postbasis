@@ -5540,8 +5540,8 @@
   ],
   "schema": 1,
   "status": "passed",
-  "release": "0.9.0",
-  "checkedAt": "2026-12-05T10:51:08.279Z",
+  "release": "0.10.0",
+  "checkedAt": "2026-12-05T14:08:45.077Z",
   "runtime": "LiteSVM 0.18.2",
   "transactionFormat": "Solana V1",
   "computeLimit": 1400000,
@@ -5558,20 +5558,21 @@
   "scope": "Complete transfer instruction in a local Solana VM: current operator authentication, canonical V1 action, runtime Clock and Rent, PDA signer validation, policy, lamport movement and nonce update. Main fixtures use Rust-initialized V1 accounts; 14 additional SDK-signed cases use explicitly synthetic local states. No deployed program was upgraded. Initialization, rotation and recovery are not implemented by this Lean adapter. Compiler certificates and finite tests are not an independent audit or an end-to-end proof.",
   "rollbackScope": "Rejected instructions preserve all supplied custody and scratch accounts. The transaction fee payer still pays runtime fees. The suite includes a successful first transfer rolled back when a second instruction replays its nonce.",
   "sourceHashes": {
-    "lean/Postbasis/Transfer.lean": "de67b1cf6e338a241d50ea1a7024cf6439f565cda603165b4546ed2b9f9ea573",
+    "lean/Postbasis/Transfer.lean": "0014b6c5dbed2d04986c068f11f155cf037502d59201f9e413d8c8ce16c2445a",
+    "lean/Postbasis/VaultAccount.lean": "ec4592bc8f4e2dd8421221c3c7ea4cd9c2de2535d9d52cceb549f02065c59fc8",
     "lean/Postbasis/Policy.lean": "f4becb1620dbacf5f330a7c96417fc1a67858cf5b0e6795af7ea971d1fd6552f",
     "lean/Postbasis/Crypto/BufferVerify.lean": "3c48e6c9fe08406e306b4f8663fd4fd0553b30573c0b61a260b2b45c0fe0e489",
     "lean/Postbasis/Crypto/BufferNTT.lean": "aa8f332aa1ba28d3ecf0d5b70617e65a6c21edfca95cf99873b1136013a2c71e",
     "lean/Postbasis/Crypto/BufferShake.lean": "fd25102f8682bbfe82e05ff1890cd38ae6ddcfe6ede873e9b085e92be51a29e9",
-    "scripts/check-lean-transfer.mjs": "8e8875815b7d8954301702870a699e47a6901dc11c4123b98588c322631b55f6",
+    "scripts/check-lean-transfer.mjs": "6f9933c72991e643a1df96cb0beb016bbf72d3c8a9e371352599322e7884f574",
     "scripts/lean-transfer-fixtures.mjs": "aee70e33f4260501a658dc540913fb629836712bceef02f7bfa3f06b26db9e71",
-    "protocol/tests/lean_transfer.rs": "b8d9432dd337abdabc94f5fbe8fdcae4738bb36a2360a54e5adffb590957e61b",
+    "protocol/tests/lean_transfer.rs": "6126336e179e3e78b776417fa76ac2f8d206f09f3453c93af4b8db62a17009bd",
     "src/sdk.mjs": "6d3c5fb64c44d8648067b64ccaa197abc33c99c32c5abdc881d9d70f3d0dfd89",
-    "src/protocol.mjs": "d3bc206559e2bbf9c66e6672a9cdd6e0f9535d9c5e68c7acb6e5be50a20bb457",
+    "src/protocol.mjs": "34927d70ad0089bbccf2bf1b8a9477e7aec27b55f645abefed6c5038ba259f3a",
     "tests/fixtures/native.json": "8947ab0f11c80fa2a74408191ecf46fe2af9feeaf7f9bc6c2d311a69269eafff",
     "lean/fixtures/transfer/boundaries.json": "04869ee1c66ed3edbfc8efc30d1da1ad27512d31f84312b2a62e28606c118fe6",
     "lean/lake-manifest.json": "3eec00a60c1d9a4a4532ccb34a070f37a1d15543bc467edfec830d91c65c2e0c",
     "Cargo.lock": "bc41128f75e8ed11d13852368a00ac43c3b2211df0a6356da1af85ea72a19332",
-    "package-lock.json": "ac8d3f8171f9aa01d12b9717b11cecb398086a75c0170bbbba5b50919d35b781"
+    "package-lock.json": "ff594c0a86e6fe4b7aea8688f8186eff8ea4977cb335af60ccdde0e215805b8b"
   }
 }

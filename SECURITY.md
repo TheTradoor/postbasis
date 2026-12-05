@@ -1,6 +1,6 @@
 # Security model
 
-Postbasis v0.5.0 is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
+TheWatchers is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
 
 ## Protected boundary
 
@@ -52,7 +52,7 @@ The SBF ELF is executed in LiteSVM, with genuine Ed25519 transaction signatures 
 
 ## Reporting
 
-There is no public security-reporting endpoint for this private research preview. Report findings to the project owner through the channel used to obtain this release. Do not include real secrets or active exploits involving third-party assets.
+Contact TheWatchers through the official @WatchersLabs account to arrange private disclosure of security findings. Do not include real secrets or active exploits involving third-party assets.
 
 ## Devnet client boundary
 
@@ -89,3 +89,9 @@ The executable Lean kernel accepts explicit verification premises and operates o
 A separate, undeployed Lean adapter authenticates and executes transfers against V1 accounts in the local VM. It reads the current operator, Clock and Rent itself, reconstructs the signed action, evaluates the existing policy, and applies lamport and nonce changes. PDA validation uses a fixed System Program CPI and runtime signer-seed checks. All cryptographic workspace is public account data; previous scratch verdicts are ignored.
 
 The adapter has no initialization, rotation or recovery entrypoint. Tests use accounts initialized by the unchanged Rust program and explicitly identified synthetic boundary states. The deployed program was not upgraded, and its existing devnet receipts do not validate this Lean binary. Independent review and complete lifecycle integration must precede a separate network deployment. See [the transfer guide](docs/lean-transfer.md) for account requirements, rejection behavior, measured resources and remaining gates.
+
+## Lean lifecycle boundary (v0.10.0)
+
+The new local adapter adds authenticated key rotation, recovery request/cancellation and permissionless completion after the runtime slot deadline. It shares the transfer path and unchanged policy, binds the current role and full replacement key, and performs both Falcon verifications for key actions. Its 697 lifecycle cases include 617 Rust comparisons; a separate 299-case transfer regression runs against the same binary.
+
+Initialization remains unsupported. The binary cannot replace the live Rust vault and has not been deployed. Sequential tests use real Rust initialization; isolated tests inject SDK-derived local state and synthetic boundaries. The pinned compiler certificates do not prove complete protocol correctness. See [scope, resources and remaining gates](docs/lean-lifecycle.md).

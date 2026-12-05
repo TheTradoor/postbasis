@@ -12,3 +12,7 @@ lean/fixtures/crypto/
 lean/fixtures/verifier/
 lean/fixtures/buffer/
 lean/fixtures/transfer/
+lean/fixtures/lifecycle/
+
+# Source packages are reproducible release output; retain earlier tracked releases.
+/public/downloads/*-source.zip

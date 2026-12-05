@@ -9,6 +9,7 @@ const artifacts = [
   ['postbasis_lean_probe.so', 'lean-policy', 'elfSha256', 'elfBytes'],
   ['postbasis_lean_verifier.so', 'lean-buffer', 'elfSha256', 'elfBytes'],
   ['postbasis_lean_transfer.so', 'lean-transfer', 'elfSha256', 'elfBytes'],
+  ['postbasis_lean_lifecycle.so', 'lean-lifecycle', 'elfSha256', 'elfBytes'],
 ];
 
 /** Resolve release binaries and check the published evidence before copying any.

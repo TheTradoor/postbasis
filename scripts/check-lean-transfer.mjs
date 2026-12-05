@@ -52,7 +52,7 @@ Object.assign(record,{
   rollbackScope:'Rejected instructions preserve all supplied custody and scratch accounts. The transaction fee payer still pays runtime fees. The suite includes a successful first transfer rolled back when a second instruction replays its nonce.',
   sourceHashes:{},
 });
-for(const path of ['lean/Postbasis/Transfer.lean','lean/Postbasis/Policy.lean','lean/Postbasis/Crypto/BufferVerify.lean',
+for(const path of ['lean/Postbasis/Transfer.lean','lean/Postbasis/VaultAccount.lean','lean/Postbasis/Policy.lean','lean/Postbasis/Crypto/BufferVerify.lean',
   'lean/Postbasis/Crypto/BufferNTT.lean','lean/Postbasis/Crypto/BufferShake.lean','scripts/check-lean-transfer.mjs',
   'scripts/lean-transfer-fixtures.mjs','protocol/tests/lean_transfer.rs','src/sdk.mjs','src/protocol.mjs',
   'tests/fixtures/native.json','lean/fixtures/transfer/boundaries.json','lean/lake-manifest.json','Cargo.lock','package-lock.json'])

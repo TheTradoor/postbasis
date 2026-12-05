@@ -94,3 +94,5 @@ jobs:
         run: node scripts/check-lean-buffer.mjs
       - name: Check complete Lean transfer and transaction rollback
         run: node scripts/check-lean-transfer.mjs
+      - name: Check authenticated Lean lifecycle and shared transfer regression
+        run: node scripts/check-lean-lifecycle.mjs

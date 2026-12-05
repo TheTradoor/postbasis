@@ -20,6 +20,12 @@ fn root() -> PathBuf {
         .unwrap()
         .to_path_buf()
 }
+fn transfer_binary() -> PathBuf {
+    root().join(
+        std::env::var("POSTBASIS_TRANSFER_ELF")
+            .unwrap_or_else(|_| "public/downloads/postbasis_lean_transfer.so".into()),
+    )
+}
 fn bytes(v: &Value) -> Vec<u8> {
     hex::decode(v.as_str().unwrap()).unwrap()
 }
@@ -120,11 +126,8 @@ impl Harness {
         )
         .unwrap();
         let mut lean = rust.clone();
-        lean.add_program_from_file(
-            program,
-            root().join("public/downloads/postbasis_lean_transfer.so"),
-        )
-        .unwrap();
+        lean.add_program_from_file(program, transfer_binary())
+            .unwrap();
         Self {
             f,
             rust,
@@ -688,10 +691,7 @@ fn complete_transfer_uses_runtime_authority_and_state() {
         .unwrap();
     let mut rotated_lean = rotated.clone();
     rotated_lean
-        .add_program_from_file(
-            key(&h.f["program"]),
-            root().join("public/downloads/postbasis_lean_transfer.so"),
-        )
+        .add_program_from_file(key(&h.f["program"]), transfer_binary())
         .unwrap();
     let rotated_h = Harness {
         f: h.f.clone(),
@@ -723,10 +723,7 @@ fn complete_transfer_uses_runtime_authority_and_state() {
         .unwrap();
     let mut pending_lean = recovered.clone();
     pending_lean
-        .add_program_from_file(
-            key(&h.f["program"]),
-            root().join("public/downloads/postbasis_lean_transfer.so"),
-        )
+        .add_program_from_file(key(&h.f["program"]), transfer_binary())
         .unwrap();
     let pending_h = Harness {
         f: h.f.clone(),
@@ -751,10 +748,7 @@ fn complete_transfer_uses_runtime_authority_and_state() {
     send(&mut recovered, &[complete], MAX_CU).0.unwrap();
     let mut recovered_lean = recovered.clone();
     recovered_lean
-        .add_program_from_file(
-            key(&h.f["program"]),
-            root().join("public/downloads/postbasis_lean_transfer.so"),
-        )
+        .add_program_from_file(key(&h.f["program"]), transfer_binary())
         .unwrap();
     let recovered_h = Harness {
         f: h.f.clone(),
@@ -835,7 +829,10 @@ fn complete_transfer_uses_runtime_authority_and_state() {
         "maximumAcceptedComputeUnits":accepted.iter().map(|r|r["computeUnits"].as_u64().unwrap()).max().unwrap(),
         "results":rows});
     fs::write(
-        root().join("public/evidence/lean-transfer.json"),
+        root().join(
+            std::env::var("POSTBASIS_TRANSFER_RECORD")
+                .unwrap_or_else(|_| "public/evidence/lean-transfer.json".into()),
+        ),
         serde_json::to_string_pretty(&record).unwrap() + "\n",
     )
     .unwrap();

@@ -52,7 +52,7 @@ The transfer account path is implemented and measured in v0.9.0. Two-signature d
 
 Completed locally: current-operator authentication, canonical V1 action binding, runtime Clock and Rent, PDA signer checks, policy evaluation, lamport movement and nonce update. The suite has 299 cases, 276 Rust comparisons and explicit instruction/transaction rollback checks. It reuses V1 accounts initialized by the Rust program and includes 14 synthetic SDK-signed boundary cases. See `docs/lean-transfer.md` and `public/evidence/lean-transfer.json`.
 
-Next: implement authenticated Lean initialization and the remaining key lifecycle, measure their complete costs, and review the adapter before deploying a separate devnet program. The transfer-only binary cannot replace the deployed Rust vault because it has no initialization, rotation or recovery entrypoint. No account or authority migration was performed.
+This milestone is superseded by the v0.10.0 lifecycle work below. The transfer-only binary cannot replace the deployed Rust vault because it has no initialization, rotation or recovery entrypoint. No account or authority migration was performed.
 
 ## Signing and operational recovery
 
@@ -71,3 +71,9 @@ Six theorems in the v0.2 abstract Lean model establish nonce consumption, consum
 Independent cryptographic and program review; reviewed key custody and backup; recovery monitoring; immutable deployment or PQ-secured upgrade governance; reproducible builds; fuzzing and resource bounds; incident procedures.
 
 Dates are deliberately not assigned before these requirements are measured.
+
+## v0.10.0: authenticated Lean key management
+
+Completed locally: operator rotation, recovery-key rotation, recovery request, cancellation and delayed completion, with real Falcon authorization and replacement possession proofs. The adapter reuses transfer and passes 697 lifecycle cases, 617 Rust comparisons and the full 299-case transfer regression. The 17-step sequence checks both role changes and recovery without injected intermediate state.
+
+Next: implement authenticated Lean initialization, including address commitment, two enrollment proofs, prefunded PDA handling, rent/allocation, replay and rollback. Measure the full instruction, review the integrated adapter, then deploy a separate devnet program. Do not upgrade the existing Rust deployment with the initialization-incomplete binary. See `docs/lean-lifecycle.md`.
