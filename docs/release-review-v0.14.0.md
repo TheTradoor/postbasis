@@ -4,6 +4,8 @@ This application release adds automated browser recovery regressions and context
 
 ## User-visible changes
 
+Public exchange downloads now require a direct click after the request is prepared. Chromium testing exposed a stalled automatic download following asynchronous request preparation. The browser suite verifies the complete explicit-download path across engines.
+
 The device page identifies the next action from the public session state: save an updated backup, confirm it was kept, compare public fingerprints, exchange a proposal or proof, renew expired approval, wait for recovery, or reconcile the original signature. It distinguishes the initiating device from the nominated replacement and retired keys. The guidance cannot grant authority or bypass controller checks.
 
 Unresolved submissions take priority over other steps. A changed pairing or unresolved signature requires the appropriate updated backup. No role secret is added to persistent browser storage.

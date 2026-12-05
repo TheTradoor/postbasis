@@ -2,6 +2,8 @@
 
 ## 0.14.0
 
+- Download public exchange files through an explicit click after preparation, avoiding reliance on an automatic download after asynchronous network work.
+
 - Add next-step instructions for saved backups, public-file exchange, approval renewal, recovery timing, retired keys and unresolved transactions.
 - Exercise production browser bundles in two persistent profiles across Chromium, Firefox and WebKit, using explicitly simulated RPC state and real signatures.
 - Cover the complete role lifecycle, profile restart, wrong-role and wrong-password refusal, stale-proof rejection, cancellation, outage handling and original-signature reconciliation.

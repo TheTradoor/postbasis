@@ -25,7 +25,7 @@ function output(packet){
   'postbasis-replacement-approval':['Signed replacement proof','Return this public proof to the device that prepared the request. Only that device’s current authority can authorize the key change.'],
  }[packet.format];
  set('outgoing-title',help[0]);set('outgoing-help',help[1]);set('outgoing-json',jsonPublic(packet));
- download(jsonPublic(packet),`${packet.format}.json`);render();
+ render();
 }
 function request(type,payload={}){
  if(pending||failed)return Promise.reject(new Error(failed?'The signing worker stopped. Restore a saved backup in a new session.':'Wait for this request to finish.'));

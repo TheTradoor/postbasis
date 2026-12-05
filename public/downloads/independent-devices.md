@@ -1,5 +1,7 @@
 # Independent device roles
 
+Public exchanges are prepared before download. When **Ready for the other device** appears, choose **Download public file**, then send that file to the intended device. Keep encrypted role backups private.
+
 In v0.13.0, **Renew replacement request** refreshes only the signing expiry. It preserves the original replacement identity, action, configuration and nonce, verifies current authority, and discards the old imported proof. Send the renewed request to the replacement device, obtain a new possession proof, then return it to the initiating device. If the vault state changed, start a new reviewed operation instead. An unresolved transaction must be reconciled first.
 
 For expired enrollment, the original operator can **Export enrollment again** after restore. Return that unchanged proposal to the recovery device for a fresh enrollment signature. Do not create a different vault. Expiry guidance uses the last observed slot; signing always refreshes the network and checks the original 150-slot limit. See the [v0.13.0 browser procedure](browser-validation.md).

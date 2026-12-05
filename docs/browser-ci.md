@@ -4,7 +4,7 @@ The v0.14 suite opens two persistent browser profiles, each in its own temporary
 
 ## What runs
 
-The browser creates actual Falcon role keys and Ed25519 fee payers, encrypts and downloads backups, imports public exchange files, signs V1 transactions, decodes returned accounts, and reconciles receipts through the production transport. Browser requests to the devnet endpoint are intercepted by a deterministic JSON-RPC fixture. All other external application requests are blocked.
+Public exchange files are downloaded with the visible **Download public file** button after preparation completes. The browser creates actual Falcon role keys and Ed25519 fee payers, encrypts and downloads backups, imports public exchange files, signs V1 transactions, decodes returned accounts, and reconciles receipts through the production transport. Browser requests to the devnet endpoint are intercepted by a deterministic JSON-RPC fixture. All other external application requests are blocked.
 
 The fixture checks transaction signatures, enrollment possession signatures, canonical vault addresses and action signatures. It applies the JavaScript reference state machine and returns encoded account bytes. Simulation evaluates a copy; a send commits the state. This is not an SBF runtime or a network validator. It does not measure compute costs or establish network finality. The separate Lean VM jobs and historical devnet records cover those boundaries.
 
