@@ -42,8 +42,8 @@ The existing Blueshift verifier uses explicit polynomial buffers, SHAKE-based ha
 1. Completed in v0.6.1: native Lean reference decoders and SHAKE256 with published samples and explicit errors. Maintain independent vectors as the implementation evolves.
 2. Completed as a native reference in v0.7.0: polynomial arithmetic, norm checks and full verification with independent comparisons. Further adversarial review and efficient lowering remain necessary.
 3. Implemented in v0.8.0: a separate buffer implementation lowered through the pinned compiler and differentially tested against the native reference. Independent review and complete correspondence proofs remain open.
-4. Measured in v0.8.0 and optimized in v0.8.1: complete local runtime verification, malformed inputs, stack, scratch, binary size and composition costs. Adversarial worst-case bounds and the complete integration cost remain open.
-5. Integrate the actual account adapter and review upgrade governance and signing-device security. Run an external cryptographic and program review before any mainnet proposal.
+4. Measured in v0.8.0 and optimized in v0.8.1: complete local runtime verification, malformed inputs, stack, scratch, binary size and composition costs. Adversarial worst-case bounds remain open. A complete transfer path is measured separately in v0.9.0.
+5. Extend the v0.9.0 transfer adapter to authenticated initialization and the remaining lifecycle; review upgrade governance and signing-device security. Run an external cryptographic and program review before any mainnet proposal.
 
 No Lean Falcon verifier, verifier benchmark, cryptographic security proof or production-custody claim is included in v0.6.0. Browser code remains JavaScript, the live devnet vault remains Rust, and the local VM harness is Rust. The executable policy and its theorems are Lean.
 
@@ -53,3 +53,9 @@ No Lean Falcon verifier, verifier benchmark, cryptographic security proof or pro
 - [lean-svm certified driver](https://github.com/aeyakovenko/lean-svm/blob/02e09746138ef5d6840ce387085aa7ad2eb96b80/LeanSVM/Compiler/Certify.lean)
 - [solana-falcon512 0.2.1 source](https://docs.rs/crate/solana-falcon512/0.2.1/source/src/)
 - [Noble post-quantum 0.7.1](https://github.com/paulmillr/noble-post-quantum/tree/0.7.1)
+
+## v0.9.0 transfer integration
+
+The transfer adapter now binds the existing verifier and policy to real local-VM accounts, the active operator, canonical actions and runtime sysvars. It performs lamport movement and nonce updates, with account-state differential checks and rollback tests. The pinned compiler is unchanged. PDA validation uses a fixed System Program CPI with V1 signer seeds; runtime off-curve and privilege checks are exercised explicitly. See [the adapter guide](lean-transfer.md).
+
+The adapter implements transfer only. Initialization and the remaining lifecycle must be implemented and reviewed before a separate devnet deployment. No full-program equivalence or cryptographic security proof is claimed.

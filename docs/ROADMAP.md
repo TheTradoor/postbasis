@@ -46,7 +46,13 @@ The v0.8.0 two-signature test exhausted the 1.4-million-CU transaction budget. T
 
 Byte-oriented decoding and paired DIF/DIT transforms reduce repeated work while preserving the native verifier as the reference. The runtime suite retains the existing corpus, adds decoder boundary cases and checks two-signature composition with a 1.2-million-CU regression ceiling. Composition covers an eight-key matrix and the existing SDK initialization, rotation and recovery message fixtures, including 198-byte possession messages and 216-byte initialization messages. See the runtime record for measured results and scope.
 
-Next: review and test an account adapter that binds the verifier to the existing policy kernel, canonical actions, active role state, configuration and runtime clock. Measure the complete account and policy path; the diagnostic margin is not a guaranteed integration budget. Reuse the existing lifecycle fixtures and retain the deployed Rust vault until integration and independent review are complete.
+The transfer account path is implemented and measured in v0.9.0. Two-signature diagnostic headroom remains separate from the cost of full initialization, rotation or recovery.
+
+## v0.9.0: integrated Lean transfer
+
+Completed locally: current-operator authentication, canonical V1 action binding, runtime Clock and Rent, PDA signer checks, policy evaluation, lamport movement and nonce update. The suite has 299 cases, 276 Rust comparisons and explicit instruction/transaction rollback checks. It reuses V1 accounts initialized by the Rust program and includes 14 synthetic SDK-signed boundary cases. See `docs/lean-transfer.md` and `public/evidence/lean-transfer.json`.
+
+Next: implement authenticated Lean initialization and the remaining key lifecycle, measure their complete costs, and review the adapter before deploying a separate devnet program. The transfer-only binary cannot replace the deployed Rust vault because it has no initialization, rotation or recovery entrypoint. No account or authority migration was performed.
 
 ## Signing and operational recovery
 
