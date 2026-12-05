@@ -41,7 +41,7 @@ for(const path of ['lean/Postbasis/Crypto/Shake256.lean','lean/Postbasis/Crypto/
 }
 const counts={};for(const c of cases)counts[c.kind]=(counts[c.kind]??0)+1;
 const verification=results.filter(x=>x.kind==='verify');
-const record={schema:1,release:'0.7.0',status:'passed',checkedAt:new Date().toISOString(),toolchain,passed:results.length,counts,
+const record={schema:1,release:JSON.parse(await readFile('package.json','utf8')).version,status:'passed',checkedAt:new Date().toISOString(),toolchain,passed:results.length,counts,
  valid:verification.filter(x=>x.outcome==='valid').length,invalid:verification.filter(x=>x.outcome==='invalid').length,resourceLimits:verification.filter(x=>x.outcome==='resource-limit').length,
  candidateValues:65536,canonicalResidues:12289,sourceHashes,fixtureSha256:sha(await readFile(input)),oracle:{package:'solana-falcon512',version:'0.2.1',sourceHashes:sources,secondVerifier:'Noble post-quantum 0.7.1'},nativeProcessMs,
  scope:'Native Lean verifier for the Postbasis padded Falcon-512 profile. Direct negacyclic multiplication and exact integer norms. A 4096-candidate default resource limit is distinct from invalidity. No sBPF verifier, custody integration, signing, key generation, cryptographic proof or independent audit.',results};
