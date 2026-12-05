@@ -10,7 +10,9 @@ if(process.argv.includes('--help')){
  console.log('Use separate processes/devices for each role. Backup output is encrypted; public packet output contains no private keys.');
  process.exit(0);
 }
-const config=JSON.parse(await readFile(new URL('../public/evidence/devnet.json',import.meta.url),'utf8'));
+const rust=process.argv.includes('--engine=rust');
+const config=JSON.parse(await readFile(new URL(rust?'../public/evidence/devnet.json':'../public/evidence/lean-devnet.json',import.meta.url),'utf8'));
+if(!rust&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');
 const transport=createDevnetClient(),controller=createRoleController({client:transport,progress:stage=>process.stderr.write(stage+'\n')});
 process.stdout.write(jsonPublic({ready:true,...await controller.handle('boot',{config})}).replaceAll('\n','')+'\n');
 const seen=new Set();

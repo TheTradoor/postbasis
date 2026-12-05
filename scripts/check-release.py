@@ -21,6 +21,24 @@ def require(condition, message):
         raise AssertionError(message)
 
 
+def source_matches(path, name, expected, measured_release):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() == expected:
+        return True
+    # Application-only releases retain the original measured binary and record.
+    # Allow only the two root package-version fields to change. Every dependency,
+    # integrity value and other lockfile byte must reproduce the original hash.
+    if name != 'package-lock.json':
+        return False
+    lock = json.loads(data)
+    if lock.get('version') != VERSION or lock.get('packages', {}).get('', {}).get('version') != VERSION:
+        return False
+    lock['version'] = measured_release
+    lock['packages']['']['version'] = measured_release
+    original = (json.dumps(lock, indent=2, ensure_ascii=False) + '\n').encode()
+    return hashlib.sha256(original).hexdigest() == expected
+
+
 def run(command, cwd, expected_error=None):
     result = subprocess.run(command, cwd=cwd, text=True, capture_output=True, timeout=120)
     output = result.stdout + result.stderr
@@ -113,8 +131,16 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     for record_name in ['lean-transfer', 'lean-lifecycle', 'lean-initialize']:
         record = json.loads((extracted / ('public/evidence/' + record_name + '.json')).read_text())
         for name, expected in record['sourceHashes'].items():
-            require(hashlib.sha256((extracted / name).read_bytes()).hexdigest() == expected,
+            require(source_matches(extracted / name, name, expected, record['release']),
                     f'archive source differs from {record_name} evidence: {name}')
+    lock_path = extracted / 'package-lock.json'
+    original_lock = lock_path.read_bytes()
+    changed_lock = json.loads(original_lock)
+    changed_lock['packages']['']['dependencies']['@noble/post-quantum'] = '0.0.0'
+    lock_path.write_text(json.dumps(changed_lock, indent=2) + '\n')
+    require(not source_matches(lock_path, 'package-lock.json', record['sourceHashes']['package-lock.json'], record['release']),
+            'changed dependency incorrectly accepted as release metadata')
+    lock_path.write_bytes(original_lock)
     run(['npm', 'run', 'release:build'], extracted)
     rebuilt_pages, rebuilt_references = check_website(extracted / 'dist')
     require((pages, references) == (rebuilt_pages, rebuilt_references), 'rebuilt website reference coverage differs')

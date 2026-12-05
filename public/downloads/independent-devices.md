@@ -1,6 +1,6 @@
 # Independent device roles
 
-Postbasis v0.5.0 adds `/devices/`: one Falcon role key and one disposable Ed25519 fee payer per worker and encrypted backup. The operator and recovery secrets are generated separately. The original V1 Solana program and binary are unchanged.
+TheWatchers v0.12.0 makes the complete Lean deployment the default at `/devices/`: one Falcon role key and one disposable Ed25519 fee payer per worker and encrypted backup. The operator and recovery secrets are generated separately. The deployed v0.11.0 Lean binary and V1 signed bytes are unchanged. A transport adapter supplies its public verifier scratch account and System Program accounts. The scratch owner, executable flag and exact 8,704-byte size are checked before authority signing. `/devices/?engine=rust` retains the earlier Rust deployment. Backups and packets are bound to one program and cannot migrate between them.
 
 Use separate physical devices and separate backup custody. Multiple tabs or Node processes on one machine demonstrate the protocol, not protection against compromise of that machine. This release remains devnet-only and unaudited.
 
@@ -50,7 +50,7 @@ The `postbasis-role` encrypted envelope uses AES-256-GCM, a fresh salt and IV, a
 
 The encrypted payload contains one Falcon pair, its role, the device's fee payer, public vault descriptor, initialized-state marker, minimum observed slot, and any unresolved transaction metadata. It contains no other role's secret and no replacement secret. Password strength still determines resistance to offline guessing; PBKDF2 is not memory-hard.
 
-Restoration validates the key pair, payer derivation, descriptor and pending metadata before installation. A network failure after installation retains those keys while the current authority remains unverified. Restore submits nothing. A saved file predating a submission cannot contain that later signature; save again after an ambiguous send.
+The restore form requires the expected role; a mismatch is rejected before installing a key. Integrations may pass `expectedRole` to the restore command. Restoration validates the key pair, payer derivation, descriptor and pending metadata before installation. A network failure after installation retains those keys while the current authority remains unverified. Restore submits nothing. A saved file predating a submission cannot contain that later signature; save again after an ambiguous send.
 
 Combined v0.4 backups remain available in `/vault/`. Splitting or copying an old combined backup cannot undo previous exposure of both secrets, so v0.5 does not claim to migrate those files into independent custody.
 
@@ -59,16 +59,16 @@ Combined v0.4 backups remain available in `/vault/`. Splitting or copying an old
 Use a private directory outside the repository and a disposable, faucet-funded devnet key file with mode 600:
 
 ```sh
-node scripts/roles-devnet.mjs run \
+node scripts/roles-devnet.mjs run --engine lean \
   --state /private/postbasis-role-run \
   --payer /private/faucet-payer.json \
-  --out public/evidence/roles-devnet.json
+  --out public/evidence/lean-roles-devnet.json
 ```
 
-At least 0.1 free devnet SOL is required. The runner funds four independent fee payers, enrolls A/B, recovers to C after terminating A, rotates recovery to D, rejects the retired signer, restores an unresolved signature, injects a read failure, and returns the final spendable vault balance to the funding payer. Rent remains in the vault; unused fee-payer funds remain in the separate encrypted test sessions.
+At least 0.1 free devnet SOL is required. The Lean runner funds five independent fee payers, enrolls A/B, recovers to C after terminating A, rotates recovery to D, rotates the operator to E, requests and cancels recovery, rejects retired signers, restores an unresolved signature, injects a read failure, and returns the final spendable vault balance to the funding payer. Rent remains in the vault; unused fee-payer funds remain in the separate encrypted test sessions.
 
 Each child process owns one role. Private encrypted backups and passwords are written only in that role's private directory. The parent receives public state, exchange packets and receipts. The automated test stores each test password next to its encrypted backup for repeatability; this is not the custody pattern recommended to a user.
 
-The runner stops on failure and refuses to replay a started run. Inspect the recorded signatures before attempting any manual continuation. Narrowly guarded continuation modes handle an expired enrollment preflight before vault creation, or an initialization-only IPC failure after its original signature has been independently recovered and confirmed. A third continuation handles the recorded insufficient-funds preflight after recovery-key rotation; it checks the unchanged vault version, nonce and balance before exercising response loss with a withdrawal instead. They verify the funding identity and chain state, retain the interrupted attempts, and skip already confirmed work. They are not a general transaction retry mechanism.
+The runner stops on failure and refuses to replay a started run. Inspect the recorded signatures before attempting any manual continuation. Only the earlier Rust runner has narrowly guarded continuation modes, which handle an expired enrollment preflight before vault creation, or an initialization-only IPC failure after its original signature has been independently recovered and confirmed. A third continuation handles the recorded insufficient-funds preflight after recovery-key rotation; it checks the unchanged vault version, nonce and balance before exercising response loss with a withdrawal instead. They verify the funding identity and chain state, retain the interrupted attempts, and skip already confirmed work. They are not a general transaction retry mechanism and cannot be applied to a Lean run. Every prepared child transaction is journaled synchronously before send, outside the public repository.
 
-Fault injection is explicitly identified; it is not evidence of a real network outage. The public result is `public/evidence/roles-devnet.json` when a run passes. Local rejection checks are not additional on-chain rejection transactions.
+Fault injection is explicitly identified; it is not evidence of a real network outage. The Lean public result is `public/evidence/lean-roles-devnet.json` when a run passes. `roles-devnet.json` retains the historical Rust result. Local rejection checks are not additional on-chain rejection transactions.

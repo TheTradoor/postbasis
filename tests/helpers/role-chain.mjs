@@ -5,19 +5,31 @@ import { keyHash, hex, makeState, execute, completeRecovery, deriveVault, OPS } 
 import { initializationMessage } from '../../src/role-protocol.mjs';
 export const program='BzpBxuJVaVurbR5BRV696bzw3vDLj1y3fXQtYqSBenKh';
 export const config={status:'passed',program:{program,binarySha256:'expected'},vault:null};
-export function chain(){
+export const leanProgram='87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT';
+export const scratch='ArUfSWs4m3ZoQ3mBVQbSZtaRmES8sMUQVPt25zfVzaJC';
+export function chain({engine='rust'}={}){
+  const program=engine==='lean'?leanProgram:config.program.program;
+  const configuration={...config,program:{...config.program,program},...(engine==='lean'?{engine,scratch}:{})};
   let state=null,address=null,creator=null,commitment=null,slot=1000n,submissions=0,outage=false,ambiguous=false,drop=false;
   const receipt={signature:'1'.repeat(64),slot,ok:true};
   const client={
     probe:async()=>{if(outage)throw new TypeError('Failed to fetch');return {genesis:DEVNET_GENESIS,slot,version:{'solana-core':'fixture'}};},
     inspectProgram:async()=>({program,binarySha256:'expected'}),balance:async()=>100_000_000n,slot:async()=>slot,
-    getAccount:async()=>{if(outage)throw new TypeError("Failed to fetch");return {value:state?{}:null};},
+    getAccount:async(account)=>{if(account===scratch)return {value:{owner:program,executable:false,data:[Buffer.alloc(8704).toString('base64'),'base64']}};if(outage)throw new TypeError("Failed to fetch");return {value:state?{}:null};},
     readVault:async()=>{if(!state)throw new Error('No vault');return {...state,address,creator,commitment,operatorFingerprint:keyHash(state.operator),recoveryFingerprint:keyHash(state.recovery),contextSlot:slot,stateHash:'fixture',rentReserve:10_000_000n,totalLamports:state.balance+10_000_000n};},
     reconcile:async()=>({status:'confirmed',receipt}),
     submit:async(instruction,payer,{onPrepared})=>{
       submissions++;onPrepared({signature:receipt.signature,lastValidBlockHeight:1500n});
       if(drop)throw Object.assign(new Error('Not acknowledged'),{outcome:'unknown',signature:receipt.signature,lastValidBlockHeight:1500n});
       const data=instruction.data;
+      if(instruction.programAddress!==SYSTEM_PROGRAM&&engine==='lean'){
+        const accounts=instruction.accounts,initializing=data[0]===0,transfer=data[0]===1&&data[125]===1;
+        assert.equal(accounts.length,initializing||transfer?4:3,'Lean account count');
+        assert.equal(accounts.at(-2).address,scratch,'Lean workspace');assert.equal(accounts.at(-2).role,1);
+        assert.equal(accounts.at(-1).address,SYSTEM_PROGRAM);assert.equal(accounts.at(-1).role,0);
+        assert.equal(accounts.filter(a=>a.address===scratch).length,1,'Single transport wrapper');
+      }
+
       if(instruction.programAddress===SYSTEM_PROGRAM){state.balance+=10_000_000n;}
       else if(data[0]===0){
         address=instruction.accounts[1].address;creator=payer.address;
@@ -41,5 +53,5 @@ export function chain(){
       return receipt;
     },
   };
-  return {client,get submissions(){return submissions;},get address(){return address;},get state(){return state;},set outage(v){outage=v;},set ambiguous(v){ambiguous=v;},set drop(v){drop=v;},advance:(n=101n)=>{slot+=n;}};
+  return {client,config:configuration,get submissions(){return submissions;},get address(){return address;},get state(){return state;},set outage(v){outage=v;},set ambiguous(v){ambiguous=v;},set drop(v){drop=v;},advance:(n=101n)=>{slot+=n;}};
 }

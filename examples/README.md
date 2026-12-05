@@ -38,3 +38,5 @@ In a browser, instantiate the controller inside a module worker. `src/role-worke
 The controller returns `{kind, session}`. Public packets add `packet`; encrypted exports add `file`. It rejects concurrent requests. Network verification failures retain validated keys but disable current-authority status. `session.unknown` must be reconciled with `resolve` before another submission. Reconciliation never creates another authorization.
 
 The full enrollment and replacement sequence is in [independent-devices.md](../docs/independent-devices.md). `scripts/roles-devnet.mjs` demonstrates four independent signer processes, encrypted restart, and real network receipts. Read its evidence scope before treating it as a security claim.
+
+The v0.12 client defaults to Lean. Pass `--engine=rust` to restore an earlier Rust role. A restore command can include `expectedRole: "operator"` or `expectedRole: "recovery"`; a mismatch is rejected before key installation.

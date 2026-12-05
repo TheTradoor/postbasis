@@ -30,3 +30,12 @@ export function withLeanTransport(client,configuration){
   return {...client,submit:(instruction,payer,options)=>client.submit(
     Array.isArray(instruction)?instruction.map(i=>leanInstruction(i,transport)):leanInstruction(instruction,transport),payer,options)};
 }
+
+/** Check public verifier workspace before a role creates an authorization. */
+export async function verifyLeanWorkspace(client,configuration){
+  const program=address(configuration.program.program),scratch=address(configuration.scratch);
+  if(scratch===program||scratch===SYSTEM_PROGRAM)throw new Error('Invalid Lean verification workspace');
+  const account=(await client.getAccount(scratch)).value;
+  if(!account||account.owner!==program||account.executable||account.data?.[1]!=='base64'||atob(account.data[0]).length!==8704)
+    throw new Error('The Lean verification workspace is unavailable or invalid. Signing is disabled.');
+}

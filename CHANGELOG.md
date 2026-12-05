@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0
+
+- Connect independent operator and recovery devices to the complete Lean vault without changing the deployed binary or V1 signatures.
+- Check public verifier workspace before authority signing and preserve exactly one transport adapter.
+- Require an expected role in the restore UI and reject wrong-role or wrong-program backups before key installation.
+- Run the role regression corpus against both transports; retain historical Rust routes and evidence.
+- Extend process-separated devnet validation with operator rotation, recovery cancellation and prepared-signature journals.
+- Stop read retries when an operation deadline fires, including timers that fire slightly before the wall-clock deadline. Transaction writes remain single-attempt.
+- Publish separate Lean evidence and update the website, guide and release review.
+
 ## 0.11.0
 
 - Added canonical Lean vault initialization with two real Falcon possession signatures, prefunding support, rent allocation and atomic state writes.

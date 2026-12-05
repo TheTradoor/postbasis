@@ -1,14 +1,18 @@
-import test from 'node:test';
+import nodeTest from 'node:test';
 import assert from 'node:assert/strict';
 import { createRoleController } from '../src/role-controller.mjs';
 import { decryptRoleBackup, encryptRoleBackup, decryptSessionBackup, encryptSessionBackup } from '../src/session-backup.mjs';
 import { parsePacket, MAX_PACKET_BYTES, initializationInstruction } from '../src/role-protocol.mjs';
 import { initializeInstruction, addressBytes, DEVNET_GENESIS } from '../src/devnet.mjs';
 import { unhex } from '../src/sdk.mjs';
-import { chain,config,program } from './helpers/role-chain.mjs';
+import { chain as makeChain,config as rustConfig,program as rustProgram,leanProgram,scratch } from './helpers/role-chain.mjs';
+for(const engine of ['rust','lean']){
+const test=(name,fn)=>nodeTest(`${engine}: ${name}`,fn);
+const chain=()=>makeChain({engine});
+const program=engine==='lean'?leanProgram:rustProgram;
 const password='disposable independent role backup password';
 const ack={savedBackup:true,reviewed:true};
-async function fresh(c,role){const d=createRoleController({client:c.client});await d.handle('boot',{config});if(role)await d.handle('create',{role});return d;}
+async function fresh(c,role){const d=createRoleController({client:c.client});await d.handle('boot',{config:c.config});if(role)await d.handle('create',{role});return d;}
 async function save(d){return (await d.handle('backup',{password})).file;}
 const imported=(d,packet)=>d.handle('import',{file:JSON.stringify(packet)});
 async function identity(d){await save(d);return (await d.handle('identity',ack)).packet;}
@@ -135,7 +139,7 @@ test('changed executable and substituted original vault commitments block restor
  const {c,a}=await enroll(),file=await save(a),restored=await fresh(c);c.client.inspectProgram=async()=>({binarySha256:'changed'});
  await assert.rejects(()=>restored.handle('restore',{file,password}),/program changed/);assert.equal(restored.publicSession().verified,false);
  const data=await decryptRoleBackup(file,password);data.descriptor.salt='01'.repeat(32);
- const blank=createRoleController({client:c.client});await assert.rejects(()=>blank.handle('boot',{config}));
+ const blank=createRoleController({client:c.client});await assert.rejects(()=>blank.handle('boot',{config:c.config}));
  await assert.rejects(async()=>blank.handle('restore',{file:await encryptRoleBackup(data,password),password}),/commitment/);assert.equal(blank.publicSession().keyCount,0);
 });
 
@@ -158,3 +162,27 @@ test('replacement proof is local while its authority signer still requires fresh
  const proof=(await third.handle('replacementApproval',ack)).packet;await imported(b,proof);
  await assert.rejects(()=>b.handle('commitReplacement',ack),/fetch/);assert.equal(c.submissions,1);
 });
+
+test('wrong program and explicitly selected wrong role cannot install backup keys',async()=>{
+ const c=chain(),a=await fresh(c,'operator'),file=await save(a),blank=await fresh(c);
+ await assert.rejects(()=>blank.handle('restore',{file,password,expectedRole:'recovery'}),/role does not match/);
+ assert.equal(blank.publicSession().keyCount,0);
+ const other=makeChain({engine:engine==='lean'?'rust':'lean'}),otherDevice=await fresh(other);
+ await assert.rejects(()=>otherDevice.handle('restore',{file,password,expectedRole:'operator'}),/program mismatch/);
+ assert.equal(otherDevice.publicSession().keyCount,0);assert.equal(other.submissions,0);
+});
+test('unsupported engines cannot leave a usable partial configuration',async()=>{
+ const c=chain(),d=createRoleController({client:c.client});await assert.rejects(()=>d.handle('boot',{config:{...c.config,engine:'unsupported'}}),/Unsupported/);await assert.rejects(()=>d.handle('create',{role:'operator'}),/verified devnet/);assert.equal(d.publicSession().keyCount,0);
+});
+test('a boot cannot switch the engine or wrap the transport twice',async()=>{
+ const c=chain(),a=await fresh(c,'operator');await assert.rejects(()=>a.handle('boot',{config:c.config}),/already configured/);
+ assert.equal(a.publicSession().keyCount,1);assert.equal(c.submissions,0);
+});
+if(engine==='lean')test('invalid public scratch prevents key creation and authorizations',async()=>{
+ for(const value of [null,{owner:rustProgram,executable:false,data:[Buffer.alloc(8704).toString('base64'),'base64']},{owner:program,executable:true,data:[Buffer.alloc(8704).toString('base64'),'base64']},{owner:program,executable:false,data:[Buffer.alloc(8703).toString('base64'),'base64']}]){
+  const c=chain();c.client.getAccount=async()=>({value});const a=createRoleController({client:c.client});
+  await assert.rejects(()=>a.handle('boot',{config:c.config}),/workspace/);await assert.rejects(()=>a.handle('create',{role:'operator'}),/workspace/);
+  assert.equal(a.publicSession().keyCount,0);assert.equal(c.submissions,0);
+ }
+});
+}

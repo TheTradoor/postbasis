@@ -6,8 +6,10 @@ import { createDevnetClient, DEVNET_GENESIS, addressBytes, publicAddress, execut
 import { encryptRoleBackup, decryptRoleBackup } from './session-backup.mjs';
 import { keygen, keyHash, hex, actionFor } from './sdk.mjs';
 import { fields, fixed, uint, descriptor, sameDescriptor, roleName, makeIdentity, makeDescriptor, parsePacket, validatePacket, enrollmentApproval, initializationInstruction, replacementApproval, replacementInstruction, assertActionCurrent } from './role-protocol.mjs';
+import { withLeanTransport, verifyLeanWorkspace } from './lean-transport.mjs';
 const time=()=>new Date().toISOString();
 export function createRoleController({client=createDevnetClient(),generatePayer=()=>generateKeyPairSigner(true),generateKey=keygen,progress=()=>{}}={}) {
+  let submitClient=client;
   let config,role,key,payer,binding=null,initialized=false,observedSlot=0n,unknown=null,verified=false,state=null,network=null,checkedAt=null;
   let revision=0,backedUpRevision=-1,backedUpUnknown=null,incoming=null,requestPacket=null,balance=null;
   const receipts=[];
@@ -33,6 +35,7 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
     if(config?.status!=='passed'||!config.program?.program)throw new Error('A verified devnet deployment is required.');
     progress('Checking the deployed program');
     const actual=await client.inspectProgram(config.program.program);
+    if(config.engine==='lean')await verifyLeanWorkspace(client,config);
     if(actual.binarySha256!==config.program.binarySha256)throw new Error('The deployed program changed. Signing is disabled.');
   }
   async function refresh(){
@@ -60,7 +63,7 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
   async function record(instruction,label){
     if(unknown)throw new Error('Reconcile the original transaction before another submission.');
     try{
-      const receipt=await client.submit(instruction,payer,{onPrepared:value=>{
+      const receipt=await submitClient.submit(instruction,payer,{onPrepared:value=>{
         unknown={signature:value.signature,label,lastValidBlockHeight:value.lastValidBlockHeight.toString(),initialization:label==='initialize',recordedAt:time()};
         progress('Confirming the original transaction',{unknown});
       }});
@@ -85,12 +88,14 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
       return result('backup',{file});
     }finally{seed.fill(0);jwk.d='';}
   }
-  async function restore(file,password){
+  async function restore(file,password,expectedRole){
     if(key)throw new Error('A device session is already open. Restore in a separate session.');
     const data=await decryptRoleBackup(file,password);
     fields(data,['schema','network','program','role','key','payer','descriptor','initialized','observedSlot','unknown']);
     if(data.schema!==1||data.network!=='devnet'||data.program!==config?.program?.program||typeof data.initialized!=='boolean')throw new Error('Backup network or program mismatch.');
-    const nextRole=roleName(data.role);fields(data.key,['publicKey','secretKey']);fields(data.payer,['address','seed']);
+    const nextRole=roleName(data.role);
+    if(expectedRole!==undefined&&roleName(expectedRole)!==nextRole)throw new Error('Backup role does not match the selected device role.');
+    fields(data.key,['publicKey','secretKey']);fields(data.payer,['address','seed']);
     const nextKey={publicKey:fixed(data.key.publicKey,falcon.lengths.publicKey),secretKey:fixed(data.key.secretKey,falcon.lengths.secretKey)};
     if(hex(falcon.getPublicKey(nextKey.secretKey))!==data.key.publicKey)throw new Error('Backup key validation failed.');
     const seed=fixed(data.payer.seed,32);let nextPayer;
@@ -109,7 +114,7 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
   }
   async function handle(type,payload={}){
     if(unknown&&!['refresh','backup','resolve'].includes(type))throw new Error('Resolve the pending transaction before another action.');
-    if(type==='boot'){if(config)throw new Error('Controller already configured.');config=payload.config;return refresh();}
+    if(type==='boot'){if(config)throw new Error('Controller already configured.');const next=structuredClone(payload.config);if(next.engine&&next.engine!=='lean')throw new Error('Unsupported vault engine');config=next;submitClient=config.engine==='lean'?withLeanTransport(client,config):client;return refresh();}
     if(type==='refresh')return refresh();
     if(type==='create'){
       if(key)throw new Error('This device already holds a role key.');
@@ -117,7 +122,7 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
       const nextPayer=await generatePayer(),nextKey=generateKey();
       role=nextRole;payer=nextPayer;key=nextKey;revision++;return refresh();
     }
-    if(type==='restore')return restore(payload.file,payload.password);
+    if(type==='restore')return restore(payload.file,payload.password,payload.expectedRole);
     if(type==='backup')return backup(payload.password);
     requireSession();
     if(type==='identity'){requireBackup(payload);return result('packet',{packet:makeIdentity(config.program.program,role,payer.address,key)});}

@@ -15,18 +15,20 @@ export function createRpcPolicy({ requestTimeoutMs = 8000, readRetries = 2, retr
   const expired = () => Object.assign(new Error('The connection check timed out. Refresh to try again; your session remains in this tab.'), {name:'TimeoutError'});
   async function call(pending, { write = false } = {}) {
     for (let attempt = 0; ; attempt++) {
-      const available = Math.min(requestTimeoutMs, deadline - Date.now());
+      const remaining = deadline - Date.now();
+      const operationLimited = remaining <= requestTimeoutMs;
+      const available = Math.min(requestTimeoutMs, remaining);
       if (available <= 0) throw expired();
       const controller = new AbortController();
       let timer;
       try {
         const timeout = new Promise((_, reject) => {
-          timer = setTimeout(() => { const error = expired(); controller.abort(error); reject(error); }, available);
+          timer = setTimeout(() => { const error = expired(); error.operationDeadline = operationLimited; controller.abort(error); reject(error); }, available);
         });
         return await Promise.race([Promise.resolve().then(() => pending.send({abortSignal:controller.signal})), timeout]);
       } catch (error) {
         clearTimeout(timer);
-        if (write || attempt >= readRetries || !isTransientRpcError(error) || Date.now() >= deadline) throw error;
+        if (error.operationDeadline || write || attempt >= readRetries || !isTransientRpcError(error) || Date.now() >= deadline) throw error;
         onRetry({attempt:attempt + 2, total:readRetries + 1});
         const pause = Math.min(retryDelayMs * 2 ** attempt, Math.max(0, deadline - Date.now()));
         if (pause) await new Promise(resolve => setTimeout(resolve, pause));

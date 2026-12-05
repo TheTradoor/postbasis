@@ -2,6 +2,7 @@
 /** Independent OS processes hold independent Falcon role keys. Faucet-funded devnet only. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { writeFileSync,renameSync } from 'node:fs';
 import { fork } from 'node:child_process';
 import { readFile,writeFile,mkdir,stat,realpath,open,rename } from 'node:fs/promises';
 import { dirname,resolve,relative,isAbsolute } from 'node:path';
@@ -16,12 +17,16 @@ const dir=options.state&&resolve(options.state),now=()=>new Date().toISOString()
 async function privateRead(path){if((await stat(path)).mode&0o077)throw new Error('Private files require mode 600');return readFile(path,'utf8');}
 async function atomic(path,content){await writeFile(path+'.tmp',content,{mode:0o600});await rename(path+'.tmp',path);}
 async function directory(path){await mkdir(path,{recursive:true,mode:0o700});const rel=relative(await realpath(root),await realpath(path));if(!rel||(!rel.startsWith('../')&&!isAbsolute(rel))||(await stat(path)).mode&0o077)throw new Error('Private state must be outside the repository with mode 700');}
-const config={...JSON.parse(await readFile(resolve(root,'public/evidence/devnet.json'),'utf8')),vault:null};
+const lean=options.engine!=='rust';
+if(lean&&!['run','child'].includes(mode))throw new Error('Legacy continuation modes apply only to Rust runs');
+const config={...JSON.parse(await readFile(resolve(root,lean?'public/evidence/lean-devnet.json':'public/evidence/devnet.json'),'utf8')),vault:null};
+if(lean&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');
+const rpcOptions={retryDelayMs:3000,pollMs:3000};
 if(!dir)throw new Error('--state is required');await directory(dir);
 if(mode==='child'){
- const roleDir=dir,transport=createDevnetClient(options.rpc);let busy=false,lose=false,outage=false;
+ const roleDir=dir,transport=createDevnetClient(options.rpc,rpcOptions);let busy=false,lose=false,outage=false;
  const client={...transport,probe:async(...args)=>{if(outage)throw new Error('Injected RPC read failure');return transport.probe(...args);},submit:async(instruction,payer,opts)=>{
-  let prepared;const receipt=await transport.submit(instruction,payer,{...opts,onPrepared:p=>{prepared=p;opts?.onPrepared?.(p);}});
+  let prepared;const receipt=await transport.submit(instruction,payer,{...opts,onPrepared:p=>{prepared=p;opts?.onPrepared?.(p);const journal=resolve(roleDir,'pending-submission.json');writeFileSync(journal+'.tmp',jsonPublic({prepared:p,recordedAt:now(),instructionProgram:instruction.programAddress}),{mode:0o600});renameSync(journal+'.tmp',journal);}});
   process.send({event:'receipt',receipt});
   if(lose){lose=false;throw Object.assign(new Error('Injected confirmed response loss'),{outcome:'unknown',signature:receipt.signature,lastValidBlockHeight:prepared.lastValidBlockHeight});}
   return receipt;
@@ -44,10 +49,10 @@ if(mode==='child'){
 }else if(['run','resume-enrollment','resume-after-initialize','resume-after-rotation'].includes(mode)){
  if(mode==='run'){const guard=await open(resolve(dir,'started.lock'),'wx',0o600);await guard.close();}
  if(!options.payer)throw new Error('--payer requires a disposable devnet funding key file');
- const transport=createDevnetClient(options.rpc),raw=Uint8Array.from(JSON.parse(await privateRead(resolve(options.payer))));
+ const transport=createDevnetClient(options.rpc,rpcOptions),raw=Uint8Array.from(JSON.parse(await privateRead(resolve(options.payer))));
  const funder=await createKeyPairSignerFromBytes(raw);raw.fill(0);
  await transport.probe();if(await transport.balance(funder.address)<100_000_000n)throw new Error('Funding payer needs at least 0.1 free devnet SOL');
- const report=mode!=='run'?JSON.parse(await privateRead(resolve(dir,'report.json'))):{schema:1,release:'0.5.0',status:'running',network:'devnet',startedAt:now(),completedAt:null,program:await transport.inspectProgram(config.program.program),funder:funder.address,scope:'Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.',devices:[],checks:[],transactions:[],currentStep:null};
+ const report=mode!=='run'?JSON.parse(await privateRead(resolve(dir,'report.json'))):{schema:1,release:lean?'0.12.0':'0.5.0',engine:lean?'lean':'rust',...(lean?{scratch:config.scratch}:{}),status:'running',network:'devnet',startedAt:now(),completedAt:null,program:await transport.inspectProgram(config.program.program),funder:funder.address,scope:'Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.',devices:[],checks:[],transactions:[],currentStep:null};
  if(mode==='resume-enrollment'){
   if(report.status!=='interrupted'||report.currentStep!=='enroll-and-deposit'||report.transactions.length!==4||!report.transactions.every(t=>t.device==='funder'&&t.ok)||!report.error.startsWith('Preflight: Approval expired'))throw new Error('Resume is restricted to a preflight-expired enrollment with only four funding receipts.');
   if(report.funder!==funder.address||(await transport.getAccount(report.vault)).value)throw new Error('Funding identity changed or vault already exists. Inspect manually.');
@@ -68,16 +73,16 @@ if(mode==='child'){
   if(report.funder!==funder.address||state.balance!==9_000_000n||state.version!==3||state.nonce!==4n||state.pending)throw new Error('Vault changed since the interrupted preflight. Inspect manually.');
   report.attempts=[...(report.attempts??[]),{status:report.status,error:report.error,stoppedAt:now(),transactions:report.transactions.length,reason:'Replacement fee payer held less than the second 0.01 SOL deposit plus fee. Continue with a 0.001 SOL withdrawal from the existing vault balance.'}];delete report.error;report.status='running';
  }
- report.sourceHashes={};for(const name of ['src/role-controller.mjs','src/role-protocol.mjs','src/session-backup.mjs','scripts/roles-devnet.mjs'])report.sourceHashes[name]=createHash('sha256').update(await readFile(resolve(root,name))).digest('hex');
+ report.sourceHashes={};for(const name of ['src/role-controller.mjs','src/role-protocol.mjs','src/session-backup.mjs','src/lean-transport.mjs','src/devnet.mjs','src/rpc-policy.mjs','scripts/roles-devnet.mjs'])report.sourceHashes[name]=createHash('sha256').update(await readFile(resolve(root,name))).digest('hex');
  assert.equal(report.program.binarySha256,config.program.binarySha256);
  const saveReport=()=>atomic(resolve(dir,'report.json'),jsonPublic(report)+'\n');
  const devices=new Map();let serial=0,writeQueue=Promise.resolve();
  function check(name,detail={}){report.checks.push({name,status:'passed',at:now(),...detail});console.log(`PASS: ${name}`);}
  async function spawnDevice(name){
   const path=resolve(dir,name);await directory(path);
-  const child=fork(script,['child','--state',path,...(options.rpc?['--rpc',options.rpc]:[])],{stdio:['ignore','inherit','inherit','ipc'],serialization:'advanced'});
+  const child=fork(script,['child','--state',path,'--engine',lean?'lean':'rust',...(options.rpc?['--rpc',options.rpc]:[])],{stdio:['ignore','inherit','inherit','ipc'],serialization:'advanced'});
   const waiting=new Map();
-  child.on('message',m=>{if(m.event==='progress'){console.log(`[${name}] ${m.stage}`);return;}if(m.event==='receipt'){report.transactions.push({device:name,step:report.currentStep,...m.receipt});writeQueue=writeQueue.then(saveReport);return;}const waiter=waiting.get(m.id);if(!waiter)return;waiting.delete(m.id);clearTimeout(waiter.timer);m.ok?waiter.resolve(m.value):waiter.reject(Object.assign(new Error(m.error),{session:m.session}));});
+  child.on('message',m=>{if(m.event==='progress'){console.log(`[${name}] ${m.stage}`);return;}if(m.event==='receipt'){report.transactions.push({device:name,step:report.currentStep,...m.receipt});writeQueue=writeQueue.then(saveReport);return;}const waiter=waiting.get(m.id);if(!waiter)return;waiting.delete(m.id);clearTimeout(waiter.timer);m.ok?setTimeout(()=>waiter.resolve(m.value),lean?2500:0):waiter.reject(Object.assign(new Error(m.error),{session:m.session}));});
   child.on('exit',code=>{for(const waiter of waiting.values()){clearTimeout(waiter.timer);waiter.reject(new Error(`Device ${name} exited (${code})`));}waiting.clear();});
   const device={child,call:(type,payload={})=>new Promise((resolve,reject)=>{const id=++serial,timer=setTimeout(()=>{waiting.delete(id);reject(new Error(`${name} ${type} exceeded 180 seconds`));},180_000);waiting.set(id,{resolve,reject,timer});child.send({id,type,payload});})};
   devices.set(name,device);report.devices.push({name,processId:child.pid,startedAt:now()});await device.call('boot');return device;
@@ -92,7 +97,7 @@ if(mode==='child'){
   const request=(await owner.call('requestReplacement',{...ack,operation})).packet;await importPacket(next,request);await next.call('save');
   const proof=(await next.call('replacementApproval',ack)).packet;await importPacket(owner,proof);return owner.call('commitReplacement',ack);
  }
- let a,b,c,d;
+ let a,b,c,d,activeName='operator-c';
  try{
   if(mode==='resume-after-rotation'){c=await restoreDevice('operator-c');assert.equal((await c.call('refresh')).session.canOperate,true);}
   else if(mode!=='run'){a=await restoreDevice('operator-a');b=await restoreDevice('recovery-b');c=await restoreDevice('operator-c');d=await restoreDevice('recovery-d');}
@@ -126,12 +131,24 @@ if(mode==='child'){
    await change(c,d,'rotateRecovery');await d.call('save');const old=(await b.call('refresh')).session,newRole=(await d.call('refresh')).session;
    assert.equal(old.canRecover,false);assert.equal(newRole.canRecover,true);assert.equal(newRole.canOperate,false);check('Recovery B retired; separate recovery D active');
   });
+  if(lean)await step('operator-rotation-and-cancellation',async()=>{
+   const e=await spawnDevice('operator-e');const created=await e.call('create',{role:'operator'});await e.call('save');
+   const funding=await transport.submit(depositInstruction(funder.address,created.session.payer,10_000_000n),funder);
+   report.transactions.push({device:'funder',step:'fund-E',...funding});await saveReport();
+   report.devices.find(x=>x.processId===e.child.pid).payer=created.session.payer;
+   await change(c,e,'rotate');await e.call('save');assert.equal((await c.call('refresh')).session.canOperate,false);
+   assert.equal((await e.call('refresh')).session.canOperate,true);check('Operator C retired; independent E controls the vault');
+   await change(d,c,'beginRecovery');await assert.rejects(()=>e.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/paused/);
+   await e.call('cancelRecovery',ack);assert.equal((await e.call('refresh')).session.vault.pending,null);
+   check('Current recovery D can request recovery; operator E cancels and restores withdrawals');
+   await stop('operator-c');c=e;activeName='operator-e';
+  });
   await step('ambiguous-submit-and-restore',async()=>{
-   await c.call('fault',{lose:true});await assert.rejects(()=>c.call('transfer',{...ack,recipient:funder.address,amount:'1000000'}),/Injected confirmed response loss/);await c.call('save');await stop('operator-c');c=await restoreDevice('operator-c');
+   await c.call('fault',{lose:true});await assert.rejects(()=>c.call('transfer',{...ack,recipient:funder.address,amount:'1000000'}),/Injected confirmed response loss/);await c.call('save');await stop(activeName);c=await restoreDevice(activeName);
    const before=report.transactions.length;await assert.rejects(()=>c.call('deposit',ack),/pending transaction/);const result=await c.call('resolve');assert.equal(result.session.unknown,null);assert.equal(report.transactions.length,before);await c.call('save');check('Original signature reconciled after process restart without resubmission');
   });
   await step('rpc-failure-and-final-withdrawal',async()=>{
-   await stop('operator-c');c=await spawnDevice('operator-c');await c.call('fault',{outage:true});
+   await stop(activeName);c=await spawnDevice(activeName);await c.call('fault',{outage:true});
    await assert.rejects(()=>c.call('load'),error=>{assert.equal(error.session.keyCount,1);assert.equal(error.session.verified,false);return /Injected RPC/.test(error.message);});
    const before=report.transactions.length;await assert.rejects(()=>c.call('deposit',ack),/Injected RPC/);assert.equal(report.transactions.length,before);await c.call('fault',{});const refreshed=await c.call('refresh');
    await c.call('transfer',{...ack,recipient:funder.address,amount:refreshed.session.vault.spendableLamports});await c.call('save');report.finalState=(await c.call('refresh')).session.vault;assert.equal(report.finalState.spendableLamports,'0');check('RPC failure blocks signing; final spendable deposits returned to funder');
