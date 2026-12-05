@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 — 5 December 2026
+
+- Add a fixed-memory Falcon-512 verification path in Lean, compiled directly to sBPF v3 through the existing pinned compiler.
+- Replace direct multiplication in the compiled path with a radix-2 NTT. Keep the exact native implementation as the differential reference.
+- Reuse the native SHAKE, decoder, arithmetic and full-verification fixtures in LiteSVM; add maximum-size messages and account-adapter rejection checks.
+- Record binary size, maximum stack frame, explicit scratch space and per-case compute. Publish the reproducible source, binary and scoped results.
+- Record the composition blocker: two valid 197-byte-message verifications exceed the 1.4-million-CU transaction budget. Compute optimization must precede two-signature custody integration.
+- Preserve the V1 vault, policy diagnostic and signing flows. This release adds no network transaction or custody authorization.
+
 ## 0.7.0 — 4 December 2026
 
 - Connect the existing Lean SHAKE256 and decoders to complete native Falcon-512 verification for the Postbasis padded profile.
