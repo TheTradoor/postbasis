@@ -15,7 +15,7 @@ try {
   }
   assert.equal(new Set(devices.map(d => d.fingerprint)).size, 5);
   assert.deepEqual(browser.errors, []); assert.deepEqual(browser.unexpected, []); assert.equal(browser.sends.length, 0);
-  await writePublic('funding.json', { schema: 1, release, status: 'awaiting-funding', network: 'devnet', genesis: network.genesis, sourceCommit, runUrl, program, devices, browser: browser.version(), createdAt: new Date().toISOString(), ...await sourceEvidence() });
+  await writePublic('funding.json', { schema: 1, release, status: 'awaiting-funding', network: 'devnet', genesis: network.genesis, sourceCommit, runUrl, program, devices, browser: browser.version(), browserProfiles: browser.profiles(), createdAt: new Date().toISOString(), ...await sourceEvidence() });
   console.log('Public funding request ready. No role backups or passwords are included.');
 } catch (error) { throw new Error(browser.scrub(error)); }
 finally { await browser.close(); }

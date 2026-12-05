@@ -5,7 +5,7 @@ import { resolve, relative, isAbsolute, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash, randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { chromium, expect } from '../automation/node_modules/@playwright/test/index.mjs';
+import { chromium, webkit, expect } from '../automation/node_modules/@playwright/test/index.mjs';
 import { createSolanaRpc, getSignatureFromTransaction, getTransactionDecoder } from '@solana/kit';
 import { createDevnetClient, DEVNET_RPC, jsonPublic } from '../../../src/devnet.mjs';
 
@@ -67,7 +67,8 @@ export async function browserHarness() {
     await writePrivate('password.txt', password);
   }
   const contexts = new Map(), faults = new Map(), errors = [], unexpected = [], sends = [], requests = [];
-  let lastRequest = 0, stage = 'bootstrap', browserVersion;
+  let lastRequest = 0, stage = 'bootstrap';
+  const profiles = new Map();
   const mime = { '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.html': 'text/html', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
   const scrub = error => String(error?.message ?? error).replaceAll(password, '[redacted test password]');
   async function pace() {
@@ -80,10 +81,12 @@ export async function browserHarness() {
   async function open(profile) {
     assert.ok(['a', 'b'].includes(profile));
     if (contexts.has(profile)) await contexts.get(profile).close();
-    const context = await chromium.launchPersistentContext(resolve(stateDirectory, 'profile-' + profile), { headless: true, acceptDownloads: true, serviceWorkers: 'block', viewport: { width: 1280, height: 900 } });
+    const mobile = profile === 'b', engine = mobile ? webkit : chromium;
+    const viewport = mobile ? { width: 390, height: 844 } : { width: 1280, height: 900 };
+    const context = await engine.launchPersistentContext(resolve(stateDirectory, 'profile-' + profile), { headless: true, acceptDownloads: true, serviceWorkers: 'block', viewport, isMobile: mobile, hasTouch: mobile, deviceScaleFactor: mobile ? 3 : 1 });
     context.setDefaultTimeout(120000);
     contexts.set(profile, context); faults.set(profile, 'none');
-    browserVersion = context.browser().version();
+    profiles.set(profile, { profile, engine: mobile ? 'webkit' : 'chromium', version: context.browser().version(), mobileEmulation: mobile, viewport, physicalDevice: false });
     await context.route('**/*', async route => {
       const request = route.request(), url = new URL(request.url());
       if (url.origin === new URL(DEVNET_RPC).origin) {
@@ -188,5 +191,5 @@ export async function browserHarness() {
   return { open, close, idle, click, backup, restore, exchange, packet, downloadPacket, scrub,
     privateBackup: name => readFile(resolve(stateDirectory, name + '.json')),
     setStage: name => { stage = name; }, fault: (profile, mode) => { assert.ok(['none', 'outage', 'response-loss'].includes(mode)); faults.set(profile, mode); },
-    errors, unexpected, sends, requests, version: () => browserVersion };
+    errors, unexpected, sends, requests, profiles: () => [...profiles.values()], version: () => [...profiles.values()].map(p => p.engine + ' ' + p.version).join(' / ') };
 }

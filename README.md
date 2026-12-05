@@ -1,5 +1,6 @@
 # TheWatchers
 
+v0.16.0 adds validated public-file sharing, read-only refresh after page return, and desktop/mobile-emulated lifecycle validation. See [the device walkthrough](docs/device-walkthrough.md) and [mobile testing boundaries](docs/mobile-workflows.md).
 Experimental post-quantum authorization and recovery for a Solana SOL vault.
 
 [Website](https://thewatchers.ai) · [Post-Quantum](https://thewatchers.ai/post-quantum) · [Lean devnet app](https://thewatchers.ai/app?engine=lean) · [Source](https://github.com/TheTradoor/postbasis) · [Security model](SECURITY.md)

@@ -14,10 +14,12 @@ test('independent profiles complete the Lean lifecycle on real devnet', async ({
     schema: 1, release, status: 'running', network: 'devnet', engine: 'lean', rpc: 'real-devnet',
     sourceCommit, runUrl, startedAt: new Date().toISOString(), completedAt: null,
     scope: { concurrentProfiles: 2, separateBrowserProcesses: true, persistentProfileDirectories: true, roles: 5, physicalDevices: false, productionBundles: true, syntheticAccountState: false, interceptedFaults: ['accepted-send-response-loss', 'read-outage'], staticOrigin: 'https://watchers.test', rpcEndpoint: client.endpoint },
-    devices: funding.devices, program: funding.program, browser: funding.browser,
+    devices: funding.devices, program: funding.program, browser: funding.browser, browserProfiles: funding.browserProfiles,
     checks: [], transactions: [], submissions: browser.sends, currentStep: null,
     ...await sourceEvidence(),
   };
+  report.scope.mobileEmulation = true;
+  report.scope.syntheticLifecycleEvents = true;
   async function persist() { await writePublic('evidence.json', report); }
   async function step(name, operation) {
     report.currentStep = name; browser.setStage(name); await persist();
@@ -99,6 +101,16 @@ test('independent profiles complete the Lean lifecycle on real devnet', async ({
       await browser.click(b, 'refresh'); await expect(b.locator('#withdraw')).toBeDisabled();
       originalOperator = await browser.backup(a, 'operator-a-initialized');
       originalRecovery = await browser.backup(b, 'recovery-b-initialized');
+    });
+    await step('mobile-emulated resume refreshes real devnet without a submission', async () => {
+      const before = browser.sends.length, fingerprint = await b.locator('#device-fingerprint').innerText();
+      expect(await b.evaluate(() => navigator.maxTouchPoints)).toBeGreaterThan(0);
+      await b.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
+      await expect(b.locator('#connection')).toHaveText('Refresh required');
+      await b.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' }); document.dispatchEvent(new Event('visibilitychange')); });
+      await expect(b.locator('#connection')).toHaveText('Devnet verified', { timeout: 120000 }); await browser.idle(b);
+      await expect(b.locator('#device-fingerprint')).toHaveText(fingerprint);
+      await expect(b.locator('#reviewed')).not.toBeChecked(); expect(browser.sends.length).toBe(before);
     });
     await step('restart loses the worker and rejects wrong password and role', async () => {
       const before = browser.sends.length;

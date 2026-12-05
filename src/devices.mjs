@@ -1,4 +1,6 @@
 import { deviceGuidance } from './device-guidance.mjs';
+import { installDeviceResume } from './device-resume.mjs';
+import { sharePublicExchange } from './public-share.mjs';
 import { approvalWindow, approvalGuidance } from './approval-window.mjs';
 import { MAX_BACKUP_BYTES } from './session-backup.mjs';
 import { MAX_PACKET_BYTES } from './role-protocol.mjs';
@@ -8,6 +10,7 @@ const $=id=>document.getElementById(id), worker=new Worker((typeof __BROWSER_QA_
 if(typeof __BROWSER_QA__!=='undefined'&&__BROWSER_QA__)import('../tests/browser/controls.mjs').then(({install})=>install(worker));
 const leanMode=new URLSearchParams(location.search).get('engine')!=='rust';
 let session={},pending=null,reading=false,sequence=0,outgoing=null,lastBinding=null,configured=false,failed=false,started=0;
+let resume;
 const set=(id,value)=>{$(id).textContent=value;};
 const show=(id,visible)=>{$(id).hidden=!visible;};
 const message=(id,value)=>{set(id,value??'');show(id,!!value);};
@@ -37,17 +40,19 @@ async function readAndRequest(type,file,payload={}){
  if(pending||reading||failed)throw new Error('Wait for the current operation to finish.');
  reading=true;message('device-error',null);message('device-notice',null);message('device-progress','Reading the selected file…');render();
  try{const text=await file.text();reading=false;return await request(type,{...payload,file:text});}
- finally{reading=false;if(!pending)message('device-progress',null);render();}
+ finally{reading=false;if(!pending)message('device-progress',null);render();void resume?.flush();}
 }
 worker.onmessage=({data})=>{
  if(data.id!==pending?.id)return;
  if(data.progress){message('device-progress',data.stage);if(data.unknown){session.unknown=data.unknown;render();}return;}
  const done=pending;pending=null;message('device-progress',null);
  session=data.ok?data.value.session:data.session??session;
+ if(resume?.needed)session={...session,verified:false,canOperate:false,canRecover:false};
  if(done.type==='import'){$('reviewed').checked=false;outgoing=null;show('outgoing-panel',false);}
  render();
  if(data.ok){if(data.value.kind==='packet')output(data.value.packet);done.resolve(data.value);}
  else{message('device-error',data.error);done.reject(new Error(data.error));}
+ queueMicrotask(()=>resume?.flush());
 };
 worker.onerror=()=>{failed=true;message('device-error','The signing worker stopped. Check any pending signature before restoring your saved role backup in another session.');pending?.reject(new Error('Worker stopped'));pending=null;render();};
 async function perform(type,payload={}){try{await request(type,{...ack(),...payload});}catch(error){message('device-error',error.message);}}
@@ -80,7 +85,7 @@ function render(){
  set('authority-status',!binding?'Not paired to a vault.':!session.verified?'Refresh to verify current authority.':session.canOperate?'Current operator authority is on this device.':session.canRecover?'Current recovery authority is on this device.':v?.pending?.fingerprint===session.fingerprint?'This operator is nominated. Recovery is pending.':v?'This key has no current signing authority.':'Paired. Awaiting vault initialization.');
  set('backup-status',session.backupCurrent?'This role’s current key and pairing are backed up.':session.unknown?'Save an updated backup containing the unresolved transaction signature.':'Download an updated backup before signing or exporting identity.');
  $('backup-saved').disabled=busy||!session.backupCurrent;
- const saved=session.backupCurrent&&$('backup-saved').checked,reviewed=$('reviewed').checked,blocked=busy||!!session.unknown;
+ const saved=session.backupCurrent&&$('backup-saved').checked,reviewed=$('reviewed').checked,blocked=busy||!!session.unknown||!!resume?.needed;
  $('export-identity').disabled=blocked||!saved;
  const reviewPacket=packet??session.request;show('exchange-review',!!reviewPacket);
  if(reviewPacket){set('exchange-kind',({'postbasis-identity':'Device identity','postbasis-enrollment':'Vault enrollment','postbasis-enrollment-approval':'Recovery enrollment approval','postbasis-replacement-request':'Replacement possession request','postbasis-replacement-approval':'Replacement approval'})[reviewPacket.format]);summary(reviewPacket);}
@@ -116,6 +121,19 @@ $('replacement-form').onsubmit=event=>{event.preventDefault();perform('requestRe
 $('withdraw-form').onsubmit=event=>{event.preventDefault();try{perform('transfer',{recipient:$('recipient').value.trim(),amount:amount($('amount').value.trim())});}catch(error){message('device-error',error.message);}};
 $('download-exchange').onclick=()=>outgoing&&download(jsonPublic(outgoing),`${outgoing.format}.json`);
 $('copy-exchange').onclick=async()=>{try{await navigator.clipboard.writeText(jsonPublic(outgoing));message('device-notice','Public exchange copied. It contains no secret key.');}catch{message('device-error','Clipboard access is unavailable. Download the public file instead.');}};
+$('share-exchange').hidden=typeof navigator.share!=='function'||typeof navigator.canShare!=='function';
+$('share-exchange').onclick=async()=>{
+ if(!outgoing)return;
+ try{
+  const outcome=await sharePublicExchange(navigator,outgoing);
+  message('device-notice',outcome==='opened'?'Public file handed to the share dialog. Confirm receipt on the other device.':outcome==='cancelled'?'Sharing cancelled. The public file is still available.':'File sharing is unavailable in this browser. Use Download public file or Copy public exchange.');
+ }catch{message('device-error','The public file could not be shared. Download it or copy the public exchange instead.');}
+};
+resume=installDeviceResume({document,window,
+ invalidate(){if(session.role){session={...session,verified:false,canOperate:false,canRecover:false};$('reviewed').checked=false;render();}},
+ ready:()=>configured&&!!session.role&&!pending&&!reading&&!failed,
+ refresh:()=>request('refresh'),onError:error=>message('device-error',error.message),
+});
 window.addEventListener('beforeunload',event=>{if(session.role){event.preventDefault();event.returnValue='';}});
 setInterval(()=>{if(pending)set('device-progress',`${$('device-progress').textContent.replace(/ · \d+s$/,'')} · ${Math.floor((Date.now()-started)/1000)}s`);},1000);
-try{const response=await fetch(leanMode?'/evidence/lean-devnet.json':'/evidence/devnet.json',{cache:'no-store'});if(!response.ok)throw new Error('Deployment configuration unavailable.');const config=await response.json();if(leanMode&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');set('device-engine',leanMode?'LEAN DEVNET / v0.15.0':'EARLIER RUST DEVNET');configured=true;await request('boot',{config});}catch(error){message('device-error',error.message);render();}
+try{const response=await fetch(leanMode?'/evidence/lean-devnet.json':'/evidence/devnet.json',{cache:'no-store'});if(!response.ok)throw new Error('Deployment configuration unavailable.');const config=await response.json();if(leanMode&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');set('device-engine',leanMode?'LEAN DEVNET / v0.16.0':'EARLIER RUST DEVNET');configured=true;await request('boot',{config});}catch(error){message('device-error',error.message);render();}

@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16.0
+
+- Share validated public exchange files where the browser supports it, with explicit download/copy fallbacks.
+- Refresh public authority observations after page return or reconnection without repeating a submission.
+- Add complete desktop/mobile-emulated lifecycle coverage and a Chromium/WebKit real-devnet runner.
+- Preserve historical evidence and document a self-guided devnet trial. Physical-device coverage remains unverified.
+
 ## 0.15.0
 
 - Add an opt-in production-browser lifecycle run against the deployed Lean devnet vault, with two persistent profiles in separate Chromium processes.

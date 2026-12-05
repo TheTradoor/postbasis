@@ -13,5 +13,15 @@
     "release": "0.14.0",
     "commit": "1d5e81bd36df3e4177e3dd46438fcdf112c5d768",
     "sha256": "d134bce66697c7ddbac4fec839fd94c3031739510e7282b86a11b8eac3f9b100"
+  },
+  "browser-ci-v0.15.0": {
+    "release": "0.15.0",
+    "commit": "42614968db3db35ff5b7a3e0627e544dc14eca9a",
+    "sha256": "d0397887a6cf37ff156fd5c2dbd5647f838341678ab30d90f2310700272e4521"
+  },
+  "lean-isolated-browser-devnet-v0.15.0": {
+    "release": "0.15.0",
+    "commit": "42614968db3db35ff5b7a3e0627e544dc14eca9a",
+    "sha256": "dce2704776addfc05ab2f8af8c4079d1679b45b0ddac9c7db96edc6da85af1d1"
   }
 }

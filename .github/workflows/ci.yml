@@ -133,3 +133,36 @@ jobs:
             browser-results/results.xml
           if-no-files-found: error
           retention-days: 14
+
+  mobile-workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/browser/automation/package-lock.json
+      - run: npm ci
+      - run: npm --prefix tests/browser/automation ci
+      - run: node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}
+      - run: npm run release:build
+      - name: Exercise desktop and mobile-emulated persistent profiles
+        run: node tests/browser/automation/node_modules/@playwright/test/cli.js test --config tests/browser/automation/mobile.config.mjs --project=${{ matrix.browser }}-mobile
+      - name: Upload public mobile results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: mobile-${{ matrix.browser }}
+          path: |
+            browser-results/mobile/results.json
+            browser-results/mobile/results.xml
+          if-no-files-found: error
+          retention-days: 14

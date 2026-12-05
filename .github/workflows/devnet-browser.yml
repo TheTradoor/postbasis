@@ -3,7 +3,7 @@ name: Validate isolated browsers on devnet
 on:
   workflow_dispatch:
   push:
-    branches: ['validation/v0.15-devnet-*']
+    branches: ['validation/v0.16-devnet-*']
 
 permissions:
   contents: read
@@ -29,8 +29,8 @@ jobs:
             tests/browser/automation/package-lock.json
       - run: npm ci
       - run: npm --prefix tests/browser/automation ci
-      - name: Install the pinned Chromium engine
-        run: node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Install the pinned Chromium and WebKit engines
+        run: node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps chromium webkit
       - name: Build the production application
         run: npm run release:build
       - name: Generate five disposable roles in two browser profiles

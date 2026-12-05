@@ -10,12 +10,14 @@ const origin='https://watchers.test';
 const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
 
 test('production workers complete recovery across two persistent profiles',async({},info)=>{
- const engine={chromium,firefox,webkit}[info.project.name],rpc=rpcFixture();
+ const engine={chromium,firefox,webkit}[info.project.use.browserName],rpc=rpcFixture();
+ const mobile=info.project.metadata.mobileProfile===true;
  const directory=await mkdtemp(path.join(tmpdir(),'watchers-browser-'));
  const contexts=new Map(),errors=[],unexpected=[];
  async function open(name){
   if(contexts.has(name))await contexts.get(name).close();
-  const context=await engine.launchPersistentContext(path.join(directory,name),{headless:true,acceptDownloads:true,serviceWorkers:'block',viewport:{width:1280,height:900}});
+  const phone=mobile&&name==='b';
+  const context=await engine.launchPersistentContext(path.join(directory,name),{headless:true,acceptDownloads:true,serviceWorkers:'block',viewport:phone?{width:390,height:844}:{width:1280,height:900},isMobile:phone,hasTouch:phone,deviceScaleFactor:phone?3:1});
   context.setDefaultTimeout(45_000);
   contexts.set(name,context);
   // Make file-read races reproducible without changing the production bundle.
@@ -85,6 +87,28 @@ test('production workers complete recovery across two persistent profiles',async
    rpc.advance();await click(a,'refresh');await expect(a.locator('#initialize')).toBeDisabled();expect(rpc.sent).toHaveLength(0);
    await exchange(a,await packet(b,'approve-enrollment'));await click(a,'initialize');await click(a,'deposit');
    await expect(a.locator('#vault-balance')).toHaveText('0.01');operatorBackup=await backup(a);await click(b,'refresh');recoveryBackup=await backup(b);
+  });
+  if(mobile)await test.step('touch viewport and blocked clipboard retain a downloadable public file',async()=>{
+   const before=rpc.sent.length;
+   await packet(b,'export-identity');
+   await b.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('clipboard blocked by test');}}});});
+   await b.locator('#copy-exchange').click();await expect(b.locator('#device-error')).toContainText('Download the public file instead');
+   const identity=await downloadPacket(b);expect(identity.format).toBe('postbasis-identity');expect(identity.role).toBe('recovery');
+   expect(rpc.sent.length).toBe(before);expect(await b.evaluate(()=>navigator.maxTouchPoints)).toBeGreaterThan(0);
+   expect(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  });
+  if(mobile)await test.step('page resume and reconnect refresh authority without repeating a submission',async()=>{
+   const before=rpc.sent.length,fingerprint=await b.locator('#device-fingerprint').textContent();
+   await b.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));});
+   await expect(b.locator('#connection')).toHaveText('Refresh required');
+   rpc.advance(7n);
+   await b.evaluate(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,value:'visible'});document.dispatchEvent(new Event('visibilitychange'));});
+   await expect(b.locator('#connection')).toHaveText('Devnet verified');await idle(b);
+   await expect(b.locator('#device-fingerprint')).toHaveText(fingerprint);await expect(b.locator('#reviewed')).not.toBeChecked();
+   rpc.outage=true;await b.evaluate(()=>window.dispatchEvent(new Event('online')));await idle(b);
+   await expect(b.locator('#connection')).toHaveText('Refresh required');await expect(b.locator('#device-fingerprint')).toHaveText(fingerprint);
+   rpc.outage=false;await b.evaluate(()=>window.dispatchEvent(new Event('online')));await expect(b.locator('#connection')).toHaveText('Devnet verified');await idle(b);
+   expect(rpc.sent.length).toBe(before);
   });
   await test.step('browser restart, wrong password and wrong role never submit',async()=>{
    const before=rpc.sent.length;a=await open('a');await expect(a.locator('#device-start')).toBeVisible();expect(await a.evaluate(()=>localStorage.getItem('ci-isolation'))).toBe('profile-a');

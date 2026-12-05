@@ -19,8 +19,16 @@ export function validateIsolatedDevnet(record, { release, program }) {
   assert.deepEqual(record.devices.map(d => d.name).sort(), ['operator-a', 'operator-c', 'operator-e', 'recovery-b', 'recovery-d']);
   assert.equal(record.devices.length, 5); assert.equal(new Set(record.devices.map(d => d.fingerprint)).size, 5);
   assert.equal(new Set(record.devices.map(d => d.payer)).size, 5);
-  assert.equal(record.checkCount, 14); assert.equal(record.checks.length, 14);
-  assert.equal(new Set(record.checks.map(c => c.name)).size, 14); assert.ok(record.checks.every(c => c.status === 'passed'));
+  const checkCount = release === '0.15.0' ? 14 : 15;
+  if (release !== '0.15.0') {
+    assert.equal(scope.mobileEmulation, true); assert.equal(scope.syntheticLifecycleEvents, true);
+    assert.equal(record.browserProfiles.length, 2);
+    assert.deepEqual(record.browserProfiles.map(p => p.engine), ['chromium', 'webkit']);
+    assert.deepEqual(record.browserProfiles.map(p => p.mobileEmulation), [false, true]);
+    assert.ok(record.browserProfiles.every(p => p.physicalDevice === false && p.version));
+  }
+  assert.equal(record.checkCount, checkCount); assert.equal(record.checks.length, checkCount);
+  assert.equal(new Set(record.checks.map(c => c.name)).size, checkCount); assert.ok(record.checks.every(c => c.status === 'passed'));
   assert.equal(record.transactionCount, 16); assert.equal(record.transactions.length, 16);
   assert.equal(new Set(record.transactions.map(t => t.signature)).size, 16, 'Duplicate transaction receipts');
   assert.ok(record.transactions.every(t => t.ok === true && t.error === null && t.confirmation === 'finalized'));
