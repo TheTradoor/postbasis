@@ -22,6 +22,12 @@ Page generation previously copied a local Rust binary without checking it agains
 
 GitHub reported that the v4 checkout and Node setup actions targeted the deprecated Node 20 runtime. The workflow now uses the official v7 actions, which use Node 24. The application continues to use Node 24 and the existing pinned Rust, Lean and SBF toolchains. See the [checkout release notes](https://github.com/actions/checkout) and [setup-node release notes](https://github.com/actions/setup-node).
 
+### Fresh CI fixtures differed from the recorded release corpus
+
+The Rust job generates random public signing fixtures for each run. Those files replace the committed fixtures used by the saved Lean transfer evidence. The new release gate correctly rejected the package when their hashes differed.
+
+CI keeps the fresh-fixture regression pass, then restores the committed native and interoperability fixtures, regenerates their transport envelopes, and reruns all Rust unit, SVM and transport tests before packaging. This retains randomized signing coverage and validates the exact corpus distributed with the Lean record. The source-hash check remains strict.
+
 ## Automated release gate
 
 Run:
