@@ -59,7 +59,7 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
     }
     checkedAt=time();verified=true;return result();
   }
-  async function freshSlot(){const slot=await client.slot(observedSlot);network={...network,slot};return slot;}
+  async function freshSlot(){const slot=await client.slot(observedSlot);network={...network,slot};checkedAt=time();return slot;}
   async function record(instruction,label){
     if(unknown)throw new Error('Reconcile the original transaction before another submission.');
     try{
@@ -156,6 +156,11 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
       await refresh();if(state)throw new Error('The vault is already initialized.');
       return result('packet',{packet:enrollmentApproval(binding,(await freshSlot())+150n,key)});
     }
+    if(type==='enrollmentProposal'){
+      requireBackup(payload);await refresh();
+      if(role!=='operator'||!binding||state||binding.operator!==hex(key.publicKey)||payer.address!==binding.creator)throw new Error('Only the original operator can resend an uninitialized enrollment.');
+      return result('packet',{packet:{format:'postbasis-enrollment',version:1,descriptor:binding}});
+    }
     if(type==='initialize'){
       requireBackup(payload);requireReview(payload);await refresh();
       if(role!=='operator'||incoming?.format!=='postbasis-enrollment-approval'||state||payer.address!==binding.creator)throw new Error('Initialization requires the original operator payer and a recovery approval.');
@@ -179,6 +184,18 @@ export function createRoleController({client=createDevnetClient(),generatePayer=
       // Keeping this step local avoids consuming the fixed V1 validity window on redundant RPC reads.
       if(incoming?.format!=='postbasis-replacement-request'||incoming.role!==role)throw new Error('Import this device’s replacement request first.');
       return result('packet',{packet:replacementApproval(incoming,key)});
+    }
+    if(type==='renewReplacement'){
+      requireBackup(payload);requireReview(payload);
+      if(!requestPacket)throw new Error('Import the replacement identity and prepare a request on its initiating device first.');
+      await refresh();const slot=await freshSlot(),kind=requestPacket.action.kind;
+      if(!(kind==='beginRecovery'?publicSession().canRecover:publicSession().canOperate))throw new Error('This device no longer holds the required current authority.');
+      // Renew only the expiry, never the reviewed key, operation, nonce or version.
+      // Changed vault state requires a separate, explicitly reviewed new request.
+      const next={...requestPacket,action:{...requestPacket.action,expires:(slot+150n).toString()}};
+      assertActionCurrent(next,state,slot);
+      requestPacket=next;incoming=null;
+      return result('packet',{packet:next});
     }
     if(type==='commitReplacement'){
       requireBackup(payload);requireReview(payload);await refresh();

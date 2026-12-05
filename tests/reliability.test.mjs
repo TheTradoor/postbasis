@@ -121,3 +121,17 @@ test('invalid inspection addresses produce an actionable error without losing th
   await assert.rejects(()=>h.controller.handle('refresh',{vault:'invalid-vault'}),/Enter a valid Solana vault address/);
   assert.equal(h.controller.publicSession().payer,h.payer.address);assert.equal(h.controller.publicSession().keyCount,2);
 });
+
+
+test('concurrent requests are paced and server cooldown cannot exceed the operation deadline',async()=>{
+ const starts=[],policy=createRpcPolicy({minRequestIntervalMs:15,retryDelayMs:0,rateLimitDelayMs:0});
+ await Promise.all([1,2,3].map(()=>policy.call({send:async()=>{starts.push(Date.now());return true;}})));
+ assert.equal(starts.length,3);assert.ok(starts[1]-starts[0]>=14);assert.ok(starts[2]-starts[1]>=14);
+ let calls=0;const error=new SolanaError(SOLANA_ERROR__RPC__TRANSPORT_HTTP_ERROR,{statusCode:429,headers:new Headers({'Retry-After':'1'}),message:'busy'});
+ await assert.rejects(()=>policy.withDeadline(()=>policy.call({send:async()=>{calls++;throw error;}}),30),{name:'TimeoutError'});
+ assert.equal(calls,1,'Retry-After must not be ignored to send again before the operation ends');
+});
+test('rate-limited writes stay single-attempt with pacing enabled',async()=>{
+ let calls=0;const policy=createRpcPolicy({minRequestIntervalMs:1,rateLimitDelayMs:0});
+ await assert.rejects(()=>policy.call({send:async()=>{calls++;throw new SolanaError(SOLANA_ERROR__RPC__TRANSPORT_HTTP_ERROR,{statusCode:429});}},{write:true}));assert.equal(calls,1);
+});

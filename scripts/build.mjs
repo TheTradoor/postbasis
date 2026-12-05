@@ -18,6 +18,7 @@ await build({
     "role-worker": "src/role-worker.mjs",
     "lean-evidence": "src/lean-evidence.mjs",
   },
+  define: { __BROWSER_QA__: "false" },
   bundle: true,
   format: "esm",
   target: "es2022",

@@ -14,7 +14,9 @@ The standalone frontend in this repository runs eight repeating authorization sc
 
 ## Status
 
-v0.12.0 connects [independent devices](https://thewatchers.ai/devices/) to the existing Lean vault. Each worker and backup holds one role, public packets bind the chosen program, and restore checks the selected role. The deployed Lean ELF remains v0.11.0. The [device guide](docs/independent-devices.md), [internal review](docs/release-review-v0.12.0.md) and [16-transaction network record](public/evidence/lean-roles-devnet.json) describe the scope. The network run completed 15 checks across five signer roles and returned the remaining spendable vault deposit. Use `/devices/?engine=rust` for earlier Rust backups.
+v0.13.0 adds explicit approval expiry guidance, safe replacement-request renewal, and paced RPC reads. A fresh approval is no longer blocked by an older network observation; signing still refreshes the chain and enforces the original 150-slot limit. The [browser validation record](public/evidence/lean-browser-devnet.json) contains 16 confirmed devnet transactions and 14 checks across five signer roles, using two browser tabs with separate workers. It records the stale-observation bug and RPC interruption encountered during the run. See the [browser procedure](docs/browser-validation.md) and [release review](docs/release-review-v0.13.0.md). No on-chain binary or wire-format change is included.
+
+v0.12.0 connected [independent devices](https://thewatchers.ai/devices/) to the existing Lean vault. Each worker and backup holds one role, public packets bind the chosen program, and restore checks the selected role. The deployed Lean ELF remains v0.11.0. The [device guide](docs/independent-devices.md), [internal review](docs/release-review-v0.12.0.md) and [16-transaction network record](public/evidence/lean-roles-devnet.json) describe the scope. The network run completed 15 checks across five signer roles and returned the remaining spendable vault deposit. Use `/devices/?engine=rust` for earlier Rust backups.
 
 v0.11.0 adds canonical vault initialization to the complete Lean program. The same binary passes 70 initialization cases, 697 lifecycle cases and 299 transfer regressions. A continuous 17-step trace begins with real Lean initialization and funding. The build includes an explicit, hashed PDA-syscall compiler extension. See the [complete vault guide](docs/lean-initialize.md) and [execution record](public/evidence/lean-initialize.json). Reproduce with `node scripts/check-lean-initialize.mjs`. The separate Lean devnet application uses `/app?engine=lean`; the original Rust program and its backups retain their own application. The separate Lean deployment passed [17 finalized devnet transactions](public/evidence/lean-devnet.json), including intentional rejection tests, and returned the remaining faucet deposit. Its deployed binary hash matches the locally tested ELF.
 
@@ -93,7 +95,7 @@ npm run release:build
 npm run check:release
 ```
 
-This path works in a GitHub checkout or an extracted source ZIP. It verifies all six binary hashes against the execution records before preparing downloads. It does not recompile Rust or Lean or replace their runtime tests. The release check rebuilds an extracted archive, checks local website links and rejects missing or modified binaries. See [the release review](docs/release-review-v0.12.0.md).
+This path works in a GitHub checkout or an extracted source ZIP. It verifies all six binary hashes against the execution records before preparing downloads. It does not recompile Rust or Lean or replace their runtime tests. The release check rebuilds an extracted archive, checks local website links and rejects missing or modified binaries. See [the release review](docs/release-review-v0.13.0.md).
 
 ## Source map
 
@@ -136,4 +138,4 @@ This is an abstract specification, not a proof of the Rust implementation. [Scop
 
 Run `scripts/recovery-devnet.mjs` with a private directory outside the repository and a disposable faucet-funded payer. Twelve separate processes exercise backup, restore, rotation, recovery, old-file authority checks, injected response loss, and reconciliation. The runner stops on an interrupted phase without replaying transactions. See [the reproduction guide](docs/recovery-validation.md) and [the internal review](docs/security-review-v0.4.1.md). The separate `public/evidence/recovery-devnet.json` records the network run; `/recovery/` presents its receipts without sending transactions.
 
-The JavaScript suite contains 101 tests, including 43 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.
+The JavaScript suite contains 115 tests, including 51 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.

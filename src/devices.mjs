@@ -1,8 +1,10 @@
+import { approvalWindow, approvalGuidance } from './approval-window.mjs';
 import { MAX_BACKUP_BYTES } from './session-backup.mjs';
 import { MAX_PACKET_BYTES } from './role-protocol.mjs';
 import { explorer, jsonPublic } from './devnet.mjs';
 import { keyHash, unhex } from './sdk.mjs';
-const $=id=>document.getElementById(id), worker=new Worker('/role-worker.js',{type:'module'});
+const $=id=>document.getElementById(id), worker=new Worker((typeof __BROWSER_QA__!=='undefined'&&__BROWSER_QA__)?'/browser-check/role-worker.js':'/role-worker.js',{type:'module'});
+if(typeof __BROWSER_QA__!=='undefined'&&__BROWSER_QA__)import('../tests/browser/controls.mjs').then(({install})=>install(worker));
 const leanMode=new URLSearchParams(location.search).get('engine')!=='rust';
 let session={},pending=null,sequence=0,outgoing=null,lastBinding=null,configured=false,failed=false,started=0;
 const set=(id,value)=>{$(id).textContent=value;};
@@ -18,7 +20,7 @@ function output(packet){
   'postbasis-identity':['Public device identity','Send this public identity to the device preparing enrollment or a key change.'],
   'postbasis-enrollment':['Enrollment proposal','Save the operator’s updated backup. Send this proposal to the nominated recovery device, then save its updated backup before signing approval.'],
   'postbasis-enrollment-approval':['Signed enrollment approval','Return this approval to the original operator and initialize within its 150-slot window. If it expires, sign a fresh approval on this recovery device.'],
-  'postbasis-replacement-request':['Replacement request','Send this request to the new device. It must save its bound backup and sign a possession proof. Return that proof before expiry.'],
+  'postbasis-replacement-request':['Replacement request','Send this request to the same replacement device. Save its bound backup before signing. If the window expires during setup, renew the request here, then exchange a new proof.'],
   'postbasis-replacement-approval':['Signed replacement proof','Return this public proof to the device that prepared the request. Only that device’s current authority can authorize the key change.'],
  }[packet.format];
  set('outgoing-title',help[0]);set('outgoing-help',help[1]);set('outgoing-json',jsonPublic(packet));
@@ -33,7 +35,7 @@ worker.onmessage=({data})=>{
  if(data.progress){message('device-progress',data.stage);if(data.unknown){session.unknown=data.unknown;render();}return;}
  const done=pending;pending=null;message('device-progress',null);
  session=data.ok?data.value.session:data.session??session;
- if(done.type==='import')$('reviewed').checked=false;
+ if(done.type==='import'){$('reviewed').checked=false;outgoing=null;show('outgoing-panel',false);}
  render();
  if(data.ok){if(data.value.kind==='packet')output(data.value.packet);done.resolve(data.value);}
  else{message('device-error',data.error);done.reject(new Error(data.error));}
@@ -69,10 +71,15 @@ function render(){
  $('backup-saved').disabled=busy||!session.backupCurrent;
  const saved=session.backupCurrent&&$('backup-saved').checked,reviewed=$('reviewed').checked,blocked=busy||!!session.unknown;
  $('export-identity').disabled=blocked||!saved;
- show('exchange-review',!!packet);
- if(packet){set('exchange-kind',({'postbasis-identity':'Device identity','postbasis-enrollment':'Vault enrollment','postbasis-enrollment-approval':'Recovery enrollment approval','postbasis-replacement-request':'Replacement possession request','postbasis-replacement-approval':'Replacement approval'})[packet.format]);summary(packet);}
+ const reviewPacket=packet??session.request;show('exchange-review',!!reviewPacket);
+ if(reviewPacket){set('exchange-kind',({'postbasis-identity':'Device identity','postbasis-enrollment':'Vault enrollment','postbasis-enrollment-approval':'Recovery enrollment approval','postbasis-replacement-request':'Replacement possession request','postbasis-replacement-approval':'Replacement approval'})[reviewPacket.format]);summary(reviewPacket);}
+ const window=approvalWindow(reviewPacket,session.slot);
+ show('approval-window',!!window);if(window)message('approval-window',approvalGuidance(reviewPacket,window));
+ const expired=window?.status==='expired';
  const actions={propose:session.role==='operator'&&!binding&&packet?.format==='postbasis-identity'&&packet.role==='recovery','approve-enrollment':session.role==='recovery'&&packet?.format==='postbasis-enrollment',initialize:session.role==='operator'&&packet?.format==='postbasis-enrollment-approval'&&!v,'approve-replacement':packet?.format==='postbasis-replacement-request','commit-replacement':packet?.format==='postbasis-replacement-approval'};
- for(const [id,visible]of Object.entries(actions)){show(id,visible);$(id).disabled=blocked||!reviewed||(id!=='propose'&&!saved);}
+ for(const [id,visible]of Object.entries(actions)){show(id,visible);$(id).disabled=blocked||!reviewed||(id!=='propose'&&!saved)||(expired&&['initialize','commit-replacement'].includes(id));}
+ show('renew-replacement',!!session.request);$('renew-replacement').disabled=blocked||!saved||!reviewed||!session.verified;
+ show('resend-enrollment',session.role==='operator'&&!!binding&&!v);$('resend-enrollment').disabled=blocked||!saved;
  const replacement=!!v&&packet?.format==='postbasis-identity';show('replacement-form',replacement);
  if(replacement){for(const option of $('replacement-operation').options)option.disabled=option.value==='beginRecovery'?!session.canRecover:!session.canOperate;if($('replacement-operation').selectedOptions[0].disabled)$('replacement-operation').value=session.canRecover?'beginRecovery':packet.role==='recovery'?'rotateRecovery':'rotate';$('replacement-form').querySelector('button').disabled=blocked||!saved||!reviewed||!(session.canOperate||session.canRecover)||!!v.pending;}
  $('exchange-form').querySelector('button').disabled=blocked;$('discard-exchange').disabled=blocked;
@@ -93,11 +100,11 @@ $('backup-saved').onchange=render;$('reviewed').onchange=render;
 $('backup-device').onsubmit=async event=>{event.preventDefault();let password=$('backup-password').value,confirmation=$('backup-confirm').value;$('backup-password').value='';$('backup-confirm').value='';try{if(password!==confirmation)throw new Error('Passwords do not match.');const result=await request('backup',{password});download(result.file,`postbasis-${session.role}-${session.fingerprint.slice(0,12)}.json`);$('backup-saved').checked=false;render();message('device-notice','Save this encrypted role file and keep its password separately.');}catch(error){message('device-error',error.message);}finally{password='';confirmation='';}};
 $('restore-device').onsubmit=async event=>{event.preventDefault();let password=$('restore-password').value;const file=$('restore-file').files[0];$('restore-password').value='';try{if(!file||file.size>MAX_BACKUP_BYTES)throw new Error('Choose a role backup no larger than 512 KiB.');await request('restore',{file:await file.text(),password,expectedRole:$('restore-role').value});$('restore-file').value='';message('device-notice','Role restored and verified. No transaction was sent.');}catch(error){message('device-error',error.message);}finally{password='';}};
 $('exchange-form').onsubmit=async event=>{event.preventDefault();try{const file=$('exchange-file').files[0];if(file?.size>MAX_PACKET_BYTES)throw new Error('Public exchange files must be at most 32 KiB.');const text=file?await file.text():$('exchange-text').value.trim();await request('import',{file:text});$('exchange-file').value='';$('exchange-text').value='';message('device-notice','Public exchange inspected. No signature or transaction was created.');}catch(error){message('device-error',error.message);}};
-for(const [id,type]of [['export-identity','identity'],['propose','propose'],['approve-enrollment','enrollmentApproval'],['initialize','initialize'],['approve-replacement','replacementApproval'],['commit-replacement','commitReplacement'],['discard-exchange','discard'],['deposit','deposit'],['complete-recovery','completeRecovery'],['cancel-recovery','cancelRecovery'],['resolve','resolve']])$(id).onclick=()=>perform(type);
+for(const [id,type]of [['renew-replacement','renewReplacement'],['resend-enrollment','enrollmentProposal'],['export-identity','identity'],['propose','propose'],['approve-enrollment','enrollmentApproval'],['initialize','initialize'],['approve-replacement','replacementApproval'],['commit-replacement','commitReplacement'],['discard-exchange','discard'],['deposit','deposit'],['complete-recovery','completeRecovery'],['cancel-recovery','cancelRecovery'],['resolve','resolve']])$(id).onclick=()=>perform(type);
 $('replacement-form').onsubmit=event=>{event.preventDefault();perform('requestReplacement',{operation:$('replacement-operation').value});};
 $('withdraw-form').onsubmit=event=>{event.preventDefault();try{perform('transfer',{recipient:$('recipient').value.trim(),amount:amount($('amount').value.trim())});}catch(error){message('device-error',error.message);}};
 $('download-exchange').onclick=()=>outgoing&&download(jsonPublic(outgoing),`${outgoing.format}.json`);
 $('copy-exchange').onclick=async()=>{try{await navigator.clipboard.writeText(jsonPublic(outgoing));message('device-notice','Public exchange copied. It contains no secret key.');}catch{message('device-error','Clipboard access is unavailable. Download the public file instead.');}};
 window.addEventListener('beforeunload',event=>{if(session.role){event.preventDefault();event.returnValue='';}});
 setInterval(()=>{if(pending)set('device-progress',`${$('device-progress').textContent.replace(/ · \d+s$/,'')} · ${Math.floor((Date.now()-started)/1000)}s`);},1000);
-try{const response=await fetch(leanMode?'/evidence/lean-devnet.json':'/evidence/devnet.json',{cache:'no-store'});if(!response.ok)throw new Error('Deployment configuration unavailable.');const config=await response.json();if(leanMode&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');set('device-engine',leanMode?'LEAN DEVNET / v0.12.0':'EARLIER RUST DEVNET');configured=true;await request('boot',{config});}catch(error){message('device-error',error.message);render();}
+try{const response=await fetch(leanMode?'/evidence/lean-devnet.json':'/evidence/devnet.json',{cache:'no-store'});if(!response.ok)throw new Error('Deployment configuration unavailable.');const config=await response.json();if(leanMode&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');set('device-engine',leanMode?'LEAN DEVNET / v0.13.0':'EARLIER RUST DEVNET');configured=true;await request('boot',{config});}catch(error){message('device-error',error.message);render();}

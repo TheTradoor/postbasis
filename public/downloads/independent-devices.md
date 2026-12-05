@@ -1,6 +1,10 @@
 # Independent device roles
 
-TheWatchers v0.12.0 makes the complete Lean deployment the default at `/devices/`: one Falcon role key and one disposable Ed25519 fee payer per worker and encrypted backup. The operator and recovery secrets are generated separately. The deployed v0.11.0 Lean binary and V1 signed bytes are unchanged. A transport adapter supplies its public verifier scratch account and System Program accounts. The scratch owner, executable flag and exact 8,704-byte size are checked before authority signing. `/devices/?engine=rust` retains the earlier Rust deployment. Backups and packets are bound to one program and cannot migrate between them.
+In v0.13.0, **Renew replacement request** refreshes only the signing expiry. It preserves the original replacement identity, action, configuration and nonce, verifies current authority, and discards the old imported proof. Send the renewed request to the replacement device, obtain a new possession proof, then return it to the initiating device. If the vault state changed, start a new reviewed operation instead. An unresolved transaction must be reconciled first.
+
+For expired enrollment, the original operator can **Export enrollment again** after restore. Return that unchanged proposal to the recovery device for a fresh enrollment signature. Do not create a different vault. Expiry guidance uses the last observed slot; signing always refreshes the network and checks the original 150-slot limit. See the [v0.13.0 browser procedure](browser-validation.md).
+
+Since v0.12.0, TheWatchers makes the complete Lean deployment the default at `/devices/`: one Falcon role key and one disposable Ed25519 fee payer per worker and encrypted backup. The operator and recovery secrets are generated separately. The deployed v0.11.0 Lean binary and V1 signed bytes are unchanged. A transport adapter supplies its public verifier scratch account and System Program accounts. The scratch owner, executable flag and exact 8,704-byte size are checked before authority signing. `/devices/?engine=rust` retains the earlier Rust deployment. Backups and packets are bound to one program and cannot migrate between them.
 
 Use separate physical devices and separate backup custody. Multiple tabs or Node processes on one machine demonstrate the protocol, not protection against compromise of that machine. This release remains devnet-only and unaudited.
 
@@ -24,7 +28,7 @@ If approval expires, B can sign a fresh approval for the same proposal. Keep the
 
 The existing operator can cancel a recovery request. This flow addresses device loss; it does not guarantee recovery from an attacker who can repeatedly cancel. The 100-slot test delay is not a production recommendation.
 
-An expired request can be replaced with a fresh request using C's existing identity and key. Reimport that identity on B to prepare it again. Once C has saved the same vault binding, another identical pairing does not require a new key or a different backup. A request is not a transaction and has no authority until all required signatures are present and the chain accepts it.
+An expired request can be renewed on B using **Renew replacement request**. It retains C's existing identity and key. C must import the renewed request and sign a fresh proof. Once C has saved the same vault binding, another identical pairing does not require a new key or a different backup. A request is not a transaction and has no authority until all required signatures are present and the chain accepts it.
 
 ## Rotations
 

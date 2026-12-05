@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.13.0
+
+- Renew an expired replacement request for the same key, vault, operation, configuration and nonce. A new possession proof is required; changed authority and unresolved submissions block renewal.
+- Re-export the original enrollment proposal after restore. Expired approvals cannot initialize a vault; a fresh approval uses the original pairing.
+- Distinguish stale network observations from expired approvals. The signing controller still checks a fresh slot and the unchanged 150-slot window.
+- Pace independent-role RPC requests, honor rate-limit cooldowns and keep transaction sends single-attempt.
+- Record browser validation across two concurrent role sessions: 16 confirmed devnet transactions, five signer roles and 14 checks, including rotation, recovery, cancellation, encrypted restore and original-signature reconciliation.
+- Keep local fault-injection controls out of release bundles. Preserve the earlier v0.12.0 process record with its original source commit and content hash.
+- Update the website and reproduction guide. The Lean binary, Falcon implementation and signed V1 protocol are unchanged.
+
+
 ## 0.12.0
 
 - Connect independent operator and recovery devices to the complete Lean vault without changing the deployed binary or V1 signatures.

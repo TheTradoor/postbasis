@@ -107,6 +107,44 @@ test('stale nonce and expired requests are rejected without another transaction'
  await assert.rejects(()=>b.handle('commitReplacement',ack),/expired/);
  assert.equal(c.submissions,2);
 });
+test('expired replacement renewal keeps the reviewed identity and rejects the old proof',async()=>{
+ const {c,b}=await enroll(),next=await fresh(c,'operator');const {packet,approval}=await request(b,next,'beginRecovery');const before=c.submissions;
+ c.advance(151n);await assert.rejects(()=>b.handle('commitReplacement',ack),/expired/);
+ await assert.rejects(()=>b.handle('renewReplacement',{savedBackup:true}),/Compare/);
+ const renewed=(await b.handle('renewReplacement',ack)).packet;
+ assert.equal(c.submissions,before);assert.equal(b.publicSession().incoming,null);
+ assert.deepEqual({...renewed,action:{...renewed.action,expires:packet.action.expires}},packet);
+ assert.ok(BigInt(renewed.action.expires)>BigInt(packet.action.expires));
+ await assert.rejects(()=>imported(b,approval),/does not match/);
+ await imported(next,renewed);const freshProof=(await next.handle('replacementApproval',ack)).packet;
+ await imported(b,freshProof);await b.handle('commitReplacement',ack);assert.ok(c.state.pending);assert.equal(c.submissions,before+1);
+});
+test('renewal refuses changed state, lost authority, pending recovery and an unknown submission',async()=>{
+ const {c,a,b}=await enroll(),next=await fresh(c,'operator');await request(b,next,'beginRecovery');
+ await a.handle('transfer',{...ack,recipient:a.publicSession().payer,amount:'1'});
+ const before=c.submissions;await assert.rejects(()=>b.handle('renewReplacement',ack),/vault changed/);assert.equal(c.submissions,before);
+ await request(b,next,'beginRecovery');c.ambiguous=true;
+ await assert.rejects(()=>b.handle('commitReplacement',ack),/Acknowledgement lost/);
+ await assert.rejects(()=>b.handle('renewReplacement',ack),/pending transaction/);assert.equal(c.submissions,before+1);
+});
+test('renewal cannot change operation, bypass backup or continue during an RPC outage',async()=>{
+ const {c,a}=await enroll(),next=await fresh(c,'recovery');await request(a,next,'rotateRecovery');const before=c.submissions;
+ await assert.rejects(()=>a.handle('renewReplacement',{reviewed:true}),/backup/);
+ c.outage=true;await assert.rejects(()=>a.handle('renewReplacement',ack),/fetch/);assert.equal(a.publicSession().verified,false);
+ c.outage=false;c.advance(151n);const renewed=(await a.handle('renewReplacement',{...ack,operation:'rotate'})).packet;
+ assert.equal(renewed.action.kind,'rotateRecovery');assert.equal(renewed.role,'recovery');assert.equal(c.submissions,before);
+});
+test('an expired enrollment can be resent after restore without changing its vault or sending',async()=>{
+ const c=chain(),a=await fresh(c,'operator'),b=await fresh(c,'recovery');await imported(a,await identity(b));
+ const proposal=(await a.handle('propose',ack)).packet,file=await save(a);await imported(b,proposal);await save(b);
+ const approval=(await b.handle('enrollmentApproval',ack)).packet;await imported(a,approval);c.advance(151n);
+ await assert.rejects(()=>a.handle('initialize',ack),/expired/);assert.equal(c.submissions,0);
+ const restored=await fresh(c);await restored.handle('restore',{file,password});
+ assert.deepEqual((await restored.handle('enrollmentProposal',ack)).packet,proposal);assert.equal(c.submissions,0);
+ await imported(b,proposal);await imported(restored,(await b.handle('enrollmentApproval',ack)).packet);
+ await restored.handle('initialize',ack);assert.equal(c.submissions,1);
+ await assert.rejects(()=>restored.handle('enrollmentProposal',ack),/uninitialized/);
+});
 test('recovery key rotation uses a new recovery device without transferring its secret to the operator',async()=>{
  const {c,a,b}=await enroll(),next=await fresh(c,'recovery');await request(a,next,'rotateRecovery');await a.handle('commitReplacement',ack);
  await b.handle('refresh');await next.handle('refresh');assert.equal(b.publicSession().canRecover,false);assert.equal(next.publicSession().canRecover,true);
