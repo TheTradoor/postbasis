@@ -20,6 +20,6 @@ with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
             if any(part in relative.parts for part in ['target', '.lake', '__pycache__']) or path.name.endswith('-keypair.json'): continue
             archive.write(path, 'postbasis/' + str(relative))
     archive.write(root / 'target/deploy/postbasis_vault.so', 'postbasis/artifacts/postbasis_vault.so')
-    for name in ['postbasis_lean_probe.so', 'postbasis_lean_verifier.so']:
+    for name in ['postbasis_lean_probe.so', 'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so']:
         archive.write(root / 'public/downloads' / name, 'postbasis/artifacts/' + name)
 print(f'Packaged {output.name}: {output.stat().st_size} bytes')
