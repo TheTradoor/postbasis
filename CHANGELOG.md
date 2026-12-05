@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0
+
+- Add next-step instructions for saved backups, public-file exchange, approval renewal, recovery timing, retired keys and unresolved transactions.
+- Exercise production browser bundles in two persistent profiles across Chromium, Firefox and WebKit, using explicitly simulated RPC state and real signatures.
+- Cover the complete role lifecycle, profile restart, wrong-role and wrong-password refusal, stale-proof rejection, cancellation, outage handling and original-signature reconciliation.
+- Preserve historical devnet evidence and its original source provenance. Keep browser automation dependencies separate from the measured application lockfile.
+- Exclude nested dependency directories from source packages and update reproduction documentation.
+
 ## 0.13.0
 
 - Renew an expired replacement request for the same key, vault, operation, configuration and nonce. A new possession proof is required; changed authority and unresolved submissions block renewal.

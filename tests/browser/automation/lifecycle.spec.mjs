@@ -17,6 +17,7 @@ test('production workers complete recovery across two persistent profiles',async
   if(contexts.has(name))await contexts.get(name).close();
   const context=await engine.launchPersistentContext(path.join(directory,name),{headless:true,acceptDownloads:true,serviceWorkers:'block',viewport:{width:1280,height:900}});
   contexts.set(name,context);
+  if(!info.annotations.some(a=>a.type==='browserVersion'))info.annotations.push({type:'browserVersion',description:context.browser()?.version()??'unreported'});
   await context.route('**/*',async route=>{
    const request=route.request(),url=new URL(request.url());
    if(url.origin==='https://api.devnet.solana.com')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(await rpc.handle(request.postDataJSON())),headers:{'access-control-allow-origin':'*'}});
