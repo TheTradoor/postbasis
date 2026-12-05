@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0
+
+- Add a Lean transfer adapter that reuses the V1 account layout, action format, Falcon verifier and executable policy.
+- Authenticate the active operator from account state, obtain Clock and Rent through runtime syscalls, and validate V1 PDA signer seeds through a fixed System Program CPI.
+- Apply transfers and nonce increments only after all checks pass. Cover replay, pending recovery, changed messages, aliases, account permissions, exact rent boundaries, destination overflow and transaction-wide rollback.
+- Run 299 local transfer cases, including 276 comparisons with the unchanged Rust V1 program. The corpus contains 20 accepted and 279 rejected cases; 14 SDK-signed cases cover additional operators and integer boundaries.
+- Measure 517,634 CU for the existing transfer fixture and 531,595 CU for the most expensive accepted case in this run. Enforce a 700,000-CU regression ceiling. These are fixture measurements, not worst-case bounds.
+- Publish the 19,488-byte Lean binary, source hashes, account transitions and reproduction instructions. The compiler reports zero heap allocation and a maximum individual frame of 1,808 bytes.
+- Retain the deployed Rust program. Lean initialization, rotation and recovery, a separate devnet deployment and independent review remain open.
+
+
 ## 0.8.1 — 5 December 2026
 
 - Decode public keys in seven-byte groups and signature octets in bounded byte windows, preserving coefficient, negative-zero and padding rules.

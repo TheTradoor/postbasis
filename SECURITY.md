@@ -83,3 +83,9 @@ See [the device guide](docs/independent-devices.md) and [internal review](docs/s
 ## Lean diagnostic boundary (v0.6.0)
 
 The executable Lean kernel accepts explicit verification premises and operates on a projected policy state. Its sBPF diagnostic accepts caller-supplied facts and time, writes a separate result account, and cannot authorize a vault. An accepting diagnostic result is not proof of a valid signature. Proofs cover the stated Lean functions; finite differential and runtime tests do not establish equivalence to the deployed Rust vault. See [the complete boundary](docs/lean-policy.md).
+
+## Lean transfer boundary (v0.9.0)
+
+A separate, undeployed Lean adapter authenticates and executes transfers against V1 accounts in the local VM. It reads the current operator, Clock and Rent itself, reconstructs the signed action, evaluates the existing policy, and applies lamport and nonce changes. PDA validation uses a fixed System Program CPI and runtime signer-seed checks. All cryptographic workspace is public account data; previous scratch verdicts are ignored.
+
+The adapter has no initialization, rotation or recovery entrypoint. Tests use accounts initialized by the unchanged Rust program and explicitly identified synthetic boundary states. The deployed program was not upgraded, and its existing devnet receipts do not validate this Lean binary. Independent review and complete lifecycle integration must precede a separate network deployment. See [the transfer guide](docs/lean-transfer.md) for account requirements, rejection behavior, measured resources and remaining gates.

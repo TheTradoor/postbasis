@@ -11,3 +11,4 @@ lean/.lake/
 lean/fixtures/crypto/
 lean/fixtures/verifier/
 lean/fixtures/buffer/
+lean/fixtures/transfer/
