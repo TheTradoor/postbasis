@@ -51,6 +51,8 @@ test('production workers complete recovery across two persistent profiles',async
  async function replace(initiator,candidate,operation,{expire=false}={}){
   await exchange(initiator,await packet(candidate,'export-identity'));
   await initiator.locator('#replacement-operation').selectOption(operation);
+  const publicState=await initiator.evaluate(()=>({backup:document.querySelector('#backup-saved').checked,reviewed:document.querySelector('#reviewed').checked,backupStatus:document.querySelector('#backup-status').textContent,authority:document.querySelector('#authority-status').textContent,connection:document.querySelector('#connection').textContent,pending:document.querySelector('#vault-recovery').textContent,progress:document.querySelector('#device-progress').hidden,next:document.querySelector('#device-next-title').textContent,error:document.querySelector('#device-error').textContent}));
+  await expect(initiator.locator('#replacement-form button'),JSON.stringify(publicState)).toBeEnabled();
   await initiator.locator('#replacement-form button').click();await idle(initiator);await expect(initiator.locator('#device-error')).toBeHidden();
   await expect(initiator.locator('#outgoing-title')).toHaveText('Replacement request');let request=await downloadPacket(initiator);
   await exchange(candidate,request);await backup(candidate);
