@@ -116,6 +116,20 @@ def extract_source(path, destination):
 
 
 pages, references = check_website(ROOT / 'dist')
+browser_bundles = {}
+for name in ['browser-ci', 'lean-isolated-browser-devnet']:
+    evidence_path = ROOT / f'public/evidence/{name}.json'
+    if evidence_path.exists():
+        evidence = json.loads(evidence_path.read_text())
+        if evidence.get('release') == VERSION:
+            for bundle, expected in evidence['bundleHashes'].items():
+                require(bundle in ['devices.js', 'role-worker.js'], 'unexpected browser bundle in evidence')
+                require(hashlib.sha256((ROOT / 'dist' / bundle).read_bytes()).hexdigest() == expected,
+                        f'{name}: shipped browser bundle differs from evidence: {bundle}')
+                if bundle in browser_bundles:
+                    require(browser_bundles[bundle] == expected, 'browser evidence records disagree')
+                browser_bundles[bundle] = expected
+evidence_rejections = 0
 with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     extracted = extract_source(ARCHIVE, Path(temporary))
     # Reuse already installed, lockfile-pinned dependencies. No network access or
@@ -144,6 +158,9 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     run(['npm', 'run', 'release:build'], extracted)
     rebuilt_pages, rebuilt_references = check_website(extracted / 'dist')
     require((pages, references) == (rebuilt_pages, rebuilt_references), 'rebuilt website reference coverage differs')
+    for bundle, expected in browser_bundles.items():
+        require(hashlib.sha256((extracted / 'dist' / bundle).read_bytes()).hexdigest() == expected,
+                f'rebuilt browser bundle differs from tested production bundle: {bundle}')
     with ZipFile(extracted / f'public/downloads/postbasis-v{VERSION}-source.zip') as rebuilt:
         for name in ['postbasis_vault.so', 'postbasis_lean_probe.so',
                      'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so', 'postbasis_lean_lifecycle.so', 'postbasis_lean_vault.so']:
@@ -166,7 +183,23 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
             mutate(changed)
             ci_path.write_text(json.dumps(changed))
             run(['node', 'scripts/roles-page.mjs'], extracted, expected)
+            evidence_rejections += 1
         ci_path.write_bytes(ci_original)
+
+    isolated_path = extracted / 'public/evidence/lean-isolated-browser-devnet.json'
+    if isolated_path.exists():
+        isolated_original = isolated_path.read_bytes()
+        for mutate, expected in [
+            (lambda item: item.update(status='interrupted'), 'Isolated devnet run has not passed'),
+            (lambda item: item['transactions'].__setitem__(1, item['transactions'][0]), 'Duplicate transaction receipts'),
+            (lambda item: item.update(deviceTemplateSha256='0' * 64), 'Isolated devnet device template changed'),
+        ]:
+            changed = json.loads(isolated_original)
+            mutate(changed)
+            isolated_path.write_text(json.dumps(changed))
+            run(['node', 'scripts/roles-page.mjs'], extracted, expected)
+            evidence_rejections += 1
+        isolated_path.write_bytes(isolated_original)
 
     binary = extracted / 'public/downloads/postbasis_lean_vault.so'
     original = binary.read_bytes()
@@ -189,4 +222,5 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     run(['node', 'scripts/release-artifacts.mjs'], extracted, 'evidence has not passed')
 
 print(f'PASS release archive rebuild; {pages} pages, {references} local references, '
-      'six identical binaries and five artifact rejection checks.')
+      f'six identical binaries, {len(browser_bundles)} identical browser bundles, '
+      f'five artifact rejection checks and {evidence_rejections} evidence rejection checks.')

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0
+
+- Add an opt-in production-browser lifecycle run against the deployed Lean devnet vault, with two persistent profiles in separate Chromium processes.
+- Exercise actual-slot expiry and recovery timing, both key rotations, cancellation, encrypted restore during a read outage, and reconciliation of a real submission whose acknowledgement was dropped.
+- Restrict disposable faucet funding to five fresh payers and journal the original funding signature before sending.
+- Record finalized receipts, source and bundle hashes, the observed binary and final authority state; reject incomplete or mismatched evidence before publication.
+- Preserve earlier browser records under their original release numbers and update the website with the completed validation record.
+
 ## 0.14.0
 
 - Lock the UI before asynchronous file reads and wait for completed import before accepting review acknowledgement.

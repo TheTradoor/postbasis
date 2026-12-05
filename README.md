@@ -14,6 +14,8 @@ The standalone frontend in this repository runs eight repeating authorization sc
 
 ## Status
 
+v0.15.0 adds an opt-in real-devnet browser suite with two persistent profiles in separate Chromium processes. It covers the complete five-role lifecycle, actual-slot approval expiry and recovery delay, encrypted restoration during a read outage, and original-signature reconciliation after a lost acknowledgement. The public success record requires all checkpoints and finalized receipts to pass. See the [isolated browser procedure](docs/isolated-browser-devnet.md) and [release review](docs/release-review-v0.15.0.md).
+
 v0.14.0 adds state-aware recovery instructions and an automated lifecycle suite using two persistent browser profiles. The production UI, worker, signatures and transport run against a simulated JSON-RPC endpoint in Chromium, Firefox and WebKit CI jobs. Browser CI is separate from the historical real-devnet records below. See the [browser CI guide](docs/browser-ci.md) and [release review](docs/release-review-v0.14.0.md).
 
 v0.13.0 adds explicit approval expiry guidance, safe replacement-request renewal, and paced RPC reads. A fresh approval is no longer blocked by an older network observation; signing still refreshes the chain and enforces the original 150-slot limit. The [browser validation record](public/evidence/lean-browser-devnet.json) contains 16 confirmed devnet transactions and 14 checks across five signer roles, using two browser tabs with separate workers. It records the stale-observation bug and RPC interruption encountered during the run. See the [browser procedure](docs/browser-validation.md) and [release review](docs/release-review-v0.13.0.md). No on-chain binary or wire-format change is included.

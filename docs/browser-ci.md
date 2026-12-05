@@ -1,6 +1,6 @@
 # Browser regression suite
 
-The v0.14 suite opens two persistent browser profiles, each in its own temporary directory. It runs the distributed `devices.js` and `role-worker.js` without a test worker, controller stub, or compile-time fault switch. Chromium, Firefox and WebKit run as separate CI jobs.
+The browser suite, introduced in v0.14, opens two persistent browser profiles, each in its own temporary directory. It runs the distributed `devices.js` and `role-worker.js` without a test worker, controller stub, or compile-time fault switch. Chromium, Firefox and WebKit run as separate CI jobs.
 
 ## What runs
 
