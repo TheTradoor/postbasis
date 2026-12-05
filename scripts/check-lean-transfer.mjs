@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 
@@ -12,8 +12,20 @@ function run(command,args,cwd='.') {
 }
 const version=run(lake,['env','lean','--version'],'lean').trim();
 assert.match(version,/version 4\.36\.0/);
-const rustElf=await readFile('public/downloads/postbasis_vault.so');
+const referencePath='public/downloads/postbasis_vault.so';
+let rustElf,restoreReference=false;
+try { rustElf=await readFile(referencePath); }
+catch(error) {
+  if(error.code!=='ENOENT')throw error;
+  // GitHub and source archives retain the same pinned V1 binary in artifacts.
+  rustElf=await readFile('artifacts/postbasis_vault.so');
+  restoreReference=true;
+}
 assert.equal(hash(rustElf),'117c79377917cc96b532442b93e1f955b024376e4e12deaf2489cd6e9111137c');
+if(restoreReference) {
+  await mkdir('public/downloads',{recursive:true});
+  await writeFile(referencePath,rustElf);
+}
 const source=await readFile('lean/Postbasis/Transfer.lean','utf8');
 assert.doesNotMatch(source,/\b(?:sorry|admit)\b|^\s*(?:axiom|opaque)\s/m);
 const build=run(lake,['build','Postbasis.Transfer'],'lean');
