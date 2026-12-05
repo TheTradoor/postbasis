@@ -1,16 +1,16 @@
-# Postbasis
+# TheWatchers
 
 Experimental post-quantum authorization and recovery for a Solana SOL vault.
 
-[Website](https://postbasis.bollish-eth.chatgpt.site) · [Source](https://github.com/TheTradoor/postbasis) · [Security model](SECURITY.md)
+[Website](https://thewatchers.ai) · [Post-Quantum](https://thewatchers.ai/post-quantum) · [Devnet app](https://thewatchers.ai/app) · [Source](https://github.com/TheTradoor/postbasis) · [Security model](SECURITY.md)
 
-Postbasis contains an independent vault program, a JavaScript reference model, public instruction-data helpers, a browser signing lab, and executable security checks. It uses standard SHAKE256 Falcon-512 signatures. It does not introduce a new signature algorithm.
+TheWatchers post-quantum engineering contains an independent vault program, a JavaScript reference model, public instruction-data helpers, a browser signing lab, and executable security checks. It uses standard SHAKE256 Falcon-512 signatures. It does not introduce a new signature algorithm.
 
-The project is branded as Postbasis. See [CHANGELOG.md](CHANGELOG.md) for release changes.
+The public product identity is TheWatchers. Research, post-quantum engineering, the devnet application, and documentation are available at [thewatchers.ai](https://thewatchers.ai). This repository retains the existing protocol implementation and release history. Legacy package names, wire-format identifiers, and artifact filenames remain unchanged for compatibility. See [CHANGELOG.md](CHANGELOG.md) for release changes.
 
-## Live observatory
+## Standalone research frontend
 
-The homepage runs eight repeating authorization scenarios in a dedicated browser worker. Its signal map, pixel timing chart, and key orbits use real local results and public state. It measures reference-model execution, not Solana network activity. Signing and key generation are excluded from timings; policy-only rejections can complete before signature verification. The session export contains the latest 64 public measurements and cumulative counts, without secret keys.
+The standalone frontend in this repository runs eight repeating authorization scenarios in a dedicated browser worker. Its signal map, pixel timing chart, and key orbits use real local results and public state. It measures reference-model execution, not Solana network activity. Signing and key generation are excluded from timings; policy-only rejections can complete before signature verification. The session export contains the latest 64 public measurements and cumulative counts, without secret keys.
 
 ## Status
 
@@ -107,7 +107,7 @@ Published test fixtures contain public keys and signed synthetic actions. The fi
 
 ## Dependencies and credit
 
-Falcon signing uses [Noble post-quantum 0.7.1](https://github.com/paulmillr/noble-post-quantum). Solana verification uses [Blueshift solana-falcon512 0.2.1](https://github.com/blueshift-gg/solana-falcon512). Tests use [LiteSVM](https://github.com/LiteSVM/litesvm). Their authors are not affiliated with Postbasis. The original work here is the vault authorization protocol, its key lifecycle, canonical action format, integration code, and regression tests.
+Falcon signing uses [Noble post-quantum 0.7.1](https://github.com/paulmillr/noble-post-quantum). Solana verification uses [Blueshift solana-falcon512 0.2.1](https://github.com/blueshift-gg/solana-falcon512). Tests use [LiteSVM](https://github.com/LiteSVM/litesvm). Their authors are not affiliated with TheWatchers. The original work here is the vault authorization protocol, its key lifecycle, canonical action format, integration code, and regression tests.
 
 ## License
 
