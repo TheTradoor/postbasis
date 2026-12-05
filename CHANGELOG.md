@@ -2,6 +2,7 @@
 
 ## 0.9.0
 
+- Update checkout and Node setup actions to v7 after GitHub reported deprecated Node 20 action runtimes.
 - Verify all four downloadable binaries against their execution records before website generation, packaging or builds. Restore included artifacts when rebuilding an extracted source archive; reject present but mismatched binaries instead of silently falling back.
 - Check the source ZIP by rebuilding it in a separate directory, validating local links and testing missing, modified and inconsistent binary artifacts.
 
