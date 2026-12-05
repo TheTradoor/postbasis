@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
+import {dirname,join} from 'node:path';
 import {falcon512padded as falcon} from '@noble/post-quantum/falcon.js';
+import {bufferBoundaryCases} from './lean-buffer-boundaries.mjs';
+import {bufferFlowCases} from './lean-buffer-flows.mjs';
 
 const lake=process.env.LAKE??'lake', cargo=process.env.CARGO??'cargo';
 function run(cmd,args,options={}) {
@@ -73,6 +76,37 @@ for(let i=0;i<fixtures.length;i++) {
   }
 }
 await mkdir('lean/fixtures/buffer',{recursive:true});
+const decoderCases=bufferBoundaryCases();
+await writeFile('lean/fixtures/buffer/decoder-input.txt',decoderCases.map(c=>`${c.kind} ${c.input}`).join('\n')+'\n');
+const decoderNative=run(lake,['exe','crypto-vectors','fixtures/buffer/decoder-input.txt'],{cwd:'lean'}).replace(/\n$/,'').split('\n');
+assert.equal(decoderNative.length,decoderCases.length);
+const host=run(process.env.RUSTC??'rustc',['-vV']).match(/^host: (.+)$/m)?.[1];
+assert.ok(host);
+const metadata=JSON.parse(run(cargo,['metadata','--locked','--format-version','1','--filter-platform',host]));
+const dependency=metadata.packages.find(p=>p.name==='solana-falcon512'&&p.version==='0.2.1');
+assert.ok(dependency);
+const codecPath=join(dirname(dependency.manifest_path),'src','codec.rs');
+const codecSha256=digest(await readFile(codecPath));
+assert.equal(codecSha256,'5a3acc5b2003967694fa32b3cd8b3650c64b83b51f5c7d37c635ea7de59d86d6');
+run(cargo,['build','--locked','-p','postbasis-vault','--example','crypto_codec_oracle','--features','crypto-oracle'],
+  {env:{...process.env,POSTBASIS_FALCON_CODEC:codecPath}});
+const decoderRust=run(join(metadata.target_directory,'debug','examples','crypto_codec_oracle'),['lean/fixtures/buffer/decoder-input.txt']).trimEnd().split('\n');
+assert.equal(decoderRust.length,decoderCases.length);
+for(const [i,c] of decoderCases.entries()) {
+  assert.equal(decoderNative[i],c.expected,c.id);
+  if(decoderRust[i]==='err')assert.match(c.expected,/^err /,c.id);
+  else assert.equal(decoderRust[i],c.expected,c.id);
+  add(c.id,c.kind==='pk'?3:4,bytes(c.input),0,c.expected,c.kind);
+}
+const flowSource=await readFile('tests/fixtures/native.json');
+const flows=bufferFlowCases(JSON.parse(flowSource));
+await writeFile('lean/fixtures/buffer/flow-input.txt',flows.cases.map(c=>c.line).join('\n')+'\n');
+const flowNative=run(lake,['exe','crypto-vectors','fixtures/buffer/flow-input.txt'],{cwd:'lean'}).trimEnd().split('\n');
+assert.equal(flowNative.length,flows.cases.length);
+for(const [i,c] of flows.cases.entries()) {
+  assert.match(flowNative[i],new RegExp(`^ok ${c.accepted} `),c.id);
+  add(c.id,0,Buffer.concat([words([c.key.length,c.signature.length,c.message.length]),c.key,c.signature,c.message]),4096,flowNative[i],'verify');
+}
 // Exercise the adapter's upper input/output limits, beyond the older corpus.
 const longMessage=createHash('shake256',{outputLength:4096}).update('Postbasis buffer boundary').digest();
 const seed=createHash('shake256',{outputLength:48}).update('Postbasis public buffer fixture key').digest();
@@ -101,7 +135,7 @@ add('valid-one-byte-over-message-limit',0,Buffer.concat([words([897,666,overMess
 add('shake-one-byte-over-input-limit',2,overMessage,4096,'err message-limit','limits');
 add('point-one-byte-over-message-limit',5,Buffer.concat([Buffer.alloc(40),overMessage]),4096,'err message-limit','limits');
 rows.unshift(...rows.splice(-6));
-const fixturesText=JSON.stringify({schema:1,cases:rows});
+const fixturesText=JSON.stringify({schema:1,cases:rows,flowPairs:flows.pairs});
 await writeFile('lean/fixtures/buffer/cases.json',fixturesText);
 await mkdir('public/downloads',{recursive:true});
 const compiler=run(lake,['exe','lean-svm','build','Postbasis.Crypto.BufferVerify','Postbasis.Crypto.Buffer.entrypoint','-o','../public/downloads/postbasis_lean_verifier.so','--certify'],{cwd:'lean'});
@@ -110,6 +144,15 @@ for(const label of ['lower cert','opt cert','refinement'])assert.match(compiler,
 run(cargo,['test','--locked','-p','postbasis-vault','--test','lean_verifier','--','--nocapture'],{stdio:'inherit'});
 const record=JSON.parse(await readFile('public/evidence/lean-buffer.json','utf8'));
 record.composition=JSON.parse(await readFile('public/evidence/lean-buffer-pair.json','utf8'));
+assert.equal(record.composition.fitsTransactionBudget,true,'Repeated-fixture composition must fit');
+record.compositionMatrix=JSON.parse(await readFile('public/evidence/lean-buffer-composition.json','utf8'));
+assert.equal(record.compositionMatrix.pairs,68);
+assert.equal(record.compositionMatrix.status,'passed');
+assert.ok(record.compositionMatrix.minimumHeadroom>=200000);
+record.additionalDecoderCases=decoderCases.length;
+record.decoderOracle={package:'solana-falcon512',version:'0.2.1',codecSha256,
+  cases:decoderCases.length,fixtureSha256:digest(await readFile('lean/fixtures/buffer/decoder-input.txt'))};
+record.protocolMessageCases={cases:flows.cases.length,pairs:flows.pairs,source:'tests/fixtures/native.json',sourceSha256:digest(flowSource)};
 record.verificationOutcomes={};
 for(const [label,select] of Object.entries({
   valid:r=>r.accepted===true,
@@ -130,6 +173,18 @@ record.heapBytes=Number(compiler.match(/heap alloc\s*:\s*(\d+)/)[1]);
 record.fixturesSha256=digest(fixturesText);
 record.elfSha256=digest(await readFile('public/downloads/postbasis_lean_verifier.so'));
 record.sourceHashes={};
-for(const path of ['lean/Postbasis/Crypto/BufferNTT.lean','lean/Postbasis/Crypto/BufferShake.lean','lean/Postbasis/Crypto/BufferVerify.lean','lean/Postbasis/Crypto/FalconVerify.lean','lean/Postbasis/Crypto/FalconCodec.lean','lean/Postbasis/Crypto/Shake256.lean','scripts/check-lean-buffer.mjs','scripts/lean-crypto-fixtures.mjs','scripts/lean-verifier-fixtures.mjs','protocol/tests/lean_verifier.rs','lean/lake-manifest.json','Cargo.lock','package-lock.json'])record.sourceHashes[path]=digest(await readFile(path));
+for(const path of ['lean/Postbasis/Crypto/BufferNTT.lean','lean/Postbasis/Crypto/BufferShake.lean','lean/Postbasis/Crypto/BufferVerify.lean','lean/Postbasis/Crypto/FalconVerify.lean','lean/Postbasis/Crypto/FalconCodec.lean','lean/Postbasis/Crypto/Shake256.lean','scripts/check-lean-buffer.mjs','scripts/lean-buffer-boundaries.mjs','scripts/lean-buffer-flows.mjs','scripts/lean-crypto-fixtures.mjs','scripts/lean-verifier-fixtures.mjs','protocol/tests/lean_verifier.rs','protocol/examples/crypto_codec_oracle.rs','lean/lake-manifest.json','Cargo.lock','package-lock.json'])record.sourceHashes[path]=digest(await readFile(path));
+const baseline=JSON.parse(await readFile('public/evidence/lean-buffer-profile-v080.json','utf8'));
+const profile=JSON.parse(await readFile('public/evidence/lean-buffer-profile.json','utf8'));
+assert.equal(profile.fixture,baseline.fixture);
+Object.assign(profile,{release:record.release,checkedAt:record.checkedAt,elfSha256:record.elfSha256});
+await writeFile('public/evidence/lean-buffer-profile.json',JSON.stringify(profile,null,2)+'\n');
+const stages=Object.entries(profile.measurements).map(([name,m])=>{
+  const before=baseline.measurements[name].computeUnits,after=m.computeUnits;
+  return {name,before,after,saved:before-after,reductionPercent:Number((100*(before-after)/before).toFixed(2))};
+});
+record.optimization={baselineRelease:baseline.release,baselineCommit:baseline.sourceCommit,
+  baselineElfSha256:baseline.elfSha256,fixture:profile.fixture,stages,
+  scope:'Matched public 197-byte-message fixture. Separate diagnostic modes include their own adapter overhead and are not additive. No vault costs or worst-case compute guarantee.'};
 await writeFile('public/evidence/lean-buffer.json',JSON.stringify(record,null,2)+'\n');
 console.log(`PASS ${record.passed} local sBPF verifier checks.`);
