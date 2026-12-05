@@ -8,5 +8,10 @@
     "release": "0.13.0",
     "commit": "0a74a238479ef72a91f7897fd9ddd06af5c5d220",
     "sha256": "db60f97ed2585c015eba1aa737b7e41f9f2deb22249be010ceb5fa49f3ec4a8e"
+  },
+  "browser-ci-v0.14.0": {
+    "release": "0.14.0",
+    "commit": "1d5e81bd36df3e4177e3dd46438fcdf112c5d768",
+    "sha256": "d134bce66697c7ddbac4fec839fd94c3031739510e7282b86a11b8eac3f9b100"
   }
 }

@@ -1,0 +1,64 @@
+name: Validate isolated browsers on devnet
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['validation/v0.15-devnet-*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: isolated-devnet-validation
+  cancel-in-progress: false
+
+jobs:
+  devnet-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      WATCHERS_DEVNET_STATE: /tmp/watchers-devnet-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/browser/automation/package-lock.json
+      - run: npm ci
+      - run: npm --prefix tests/browser/automation ci
+      - name: Install the pinned Chromium engine
+        run: node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps chromium
+      - name: Build the production application
+        run: npm run release:build
+      - name: Generate five disposable roles in two browser profiles
+        run: node tests/browser/live/bootstrap.mjs
+      - name: Publish only the public funding addresses
+        uses: actions/upload-artifact@v6
+        with:
+          name: devnet-funding-request
+          path: browser-results/devnet/funding.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Wait for faucet-funded payers
+        run: node tests/browser/live/wait-funding.mjs
+      - name: Exercise production workers on real devnet
+        run: node tests/browser/automation/node_modules/@playwright/test/cli.js test --config tests/browser/live/config.mjs
+      - name: Upload public evidence only
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: isolated-devnet-evidence
+          path: |
+            browser-results/devnet/funding.json
+            browser-results/devnet/funding-receipts.json
+            browser-results/devnet/evidence.json
+            browser-results/devnet/results.json
+            browser-results/devnet/results.xml
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Remove disposable profiles and encrypted backups
+        if: always()
+        run: rm -rf -- "$WATCHERS_DEVNET_STATE"
