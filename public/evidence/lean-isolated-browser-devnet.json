@@ -1,0 +1,694 @@
+{
+  "schema": 1,
+  "release": "0.16.0",
+  "status": "passed",
+  "network": "devnet",
+  "engine": "lean",
+  "rpc": "real-devnet",
+  "sourceCommit": "ebeafabc4df3127ff8e8da609e50656d583e12fe",
+  "runUrl": "https://github.com/TheTradoor/postbasis/actions/runs/47568554354",
+  "startedAt": "2026-12-05T21:03:59.669Z",
+  "completedAt": "2026-12-05T21:11:14.809Z",
+  "scope": {
+    "concurrentProfiles": 2,
+    "separateBrowserProcesses": true,
+    "persistentProfileDirectories": true,
+    "roles": 5,
+    "physicalDevices": false,
+    "productionBundles": true,
+    "syntheticAccountState": false,
+    "interceptedFaults": [
+      "accepted-send-response-loss",
+      "read-outage"
+    ],
+    "staticOrigin": "https://watchers.test",
+    "rpcEndpoint": "https://api.devnet.solana.com",
+    "mobileEmulation": true,
+    "syntheticLifecycleEvents": true
+  },
+  "devices": [
+    {
+      "name": "operator-a",
+      "role": "operator",
+      "profile": "a",
+      "fundingLamports": "80000000",
+      "payer": "7oqrPbDhkk3NCK6PAacH6Zt6JQ8h41j3jCgkfks3qGzr",
+      "fingerprint": "12f39b02d0374233412d00f5a89bf906aa79779804b5740514d9361c554aa47c"
+    },
+    {
+      "name": "recovery-b",
+      "role": "recovery",
+      "profile": "b",
+      "fundingLamports": "20000000",
+      "payer": "FAs4xVUb5npMaRSRJoQYNqjtGX2M79AFxm3B9HYSYu3v",
+      "fingerprint": "67cbfb7aafbbe702f4869073ab322ebd70848d579205c3b5cf4721855ed62cad"
+    },
+    {
+      "name": "operator-c",
+      "role": "operator",
+      "profile": "a",
+      "fundingLamports": "20000000",
+      "payer": "FxeYvvBmzK4S8N5J34WKTuP4ZmKmHxPPyroMBdmxdMWw",
+      "fingerprint": "31788fa4de5f38333fe612438a813de9072e09b94907f85b2b7b97aa49a733eb"
+    },
+    {
+      "name": "recovery-d",
+      "role": "recovery",
+      "profile": "b",
+      "fundingLamports": "20000000",
+      "payer": "5q34Py6BTYxVBFS9X1rRnRmZjDpKbo3U8dtFJL6QDd1W",
+      "fingerprint": "a065e47a221533c9d1eb42f2f292cd27f8f7d6e610fed45172b8bdbb681f34b6"
+    },
+    {
+      "name": "operator-e",
+      "role": "operator",
+      "profile": "a",
+      "fundingLamports": "20000000",
+      "payer": "BbNSkRtGfZJns2YhMtQn7X7bsCJqesLNyeLdZTqMBYpW",
+      "fingerprint": "e51685ff72da67422df5ce5b6922ce9af46560e1106a32d9150a335a5949d76a"
+    }
+  ],
+  "program": {
+    "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+    "programData": "E4tLSwaC5UBNy11JgLSVs3krCnoAKkvoHu3CCAwFFwSa",
+    "deploymentSlot": "529782067",
+    "upgradeAuthority": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+    "binaryBytes": 32816,
+    "binarySha256": "98216beb8b93c73e762cb11660f72b6546c20d9ede06cd97b17bd44e94c73f66",
+    "checkedAt": "2026-12-05T21:01:46.110Z"
+  },
+  "browser": "chromium 159.0.8154.6 / webkit 27.2",
+  "browserProfiles": [
+    {
+      "profile": "a",
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "mobileEmulation": false,
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "physicalDevice": false
+    },
+    {
+      "profile": "b",
+      "engine": "webkit",
+      "version": "27.2",
+      "mobileEmulation": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "physicalDevice": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "separate profiles restore distinct funded roles",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:03:59.676Z",
+      "completedAt": "2026-12-05T21:04:13.628Z"
+    },
+    {
+      "name": "expired enrollment is renewed for the same vault and keys",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:04:13.630Z",
+      "completedAt": "2026-12-05T21:05:17.918Z"
+    },
+    {
+      "name": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:05:17.920Z",
+      "completedAt": "2026-12-05T21:05:50.056Z"
+    },
+    {
+      "name": "mobile-emulated resume refreshes real devnet without a submission",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:05:50.057Z",
+      "completedAt": "2026-12-05T21:05:54.584Z"
+    },
+    {
+      "name": "restart loses the worker and rejects wrong password and role",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:05:54.586Z",
+      "completedAt": "2026-12-05T21:06:01.572Z"
+    },
+    {
+      "name": "replacement expiry renews the same request and rejects stale proof",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:06:01.573Z",
+      "completedAt": "2026-12-05T21:07:13.668Z"
+    },
+    {
+      "name": "pending replacement survives restart and completes after the real delay",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:07:13.669Z",
+      "completedAt": "2026-12-05T21:07:53.050Z"
+    },
+    {
+      "name": "the retired original operator cannot withdraw",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:07:53.051Z",
+      "completedAt": "2026-12-05T21:08:01.375Z"
+    },
+    {
+      "name": "ordinary operator and recovery-key rotations retire both old keys",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:08:01.379Z",
+      "completedAt": "2026-12-05T21:09:04.397Z"
+    },
+    {
+      "name": "the active operator cancels pending recovery and regains withdrawals",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:09:04.399Z",
+      "completedAt": "2026-12-05T21:09:59.113Z"
+    },
+    {
+      "name": "a lost acknowledgement preserves the actual submitted signature",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:09:59.115Z",
+      "completedAt": "2026-12-05T21:10:08.782Z"
+    },
+    {
+      "name": "restore during a read outage reconciles once without resubmission",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:10:08.784Z",
+      "completedAt": "2026-12-05T21:10:28.998Z"
+    },
+    {
+      "name": "the remaining balance is withdrawn and the retired recovery key stays retired",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:10:29.000Z",
+      "completedAt": "2026-12-05T21:10:50.413Z"
+    },
+    {
+      "name": "independent finalized receipts and final vault state agree",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:10:50.414Z",
+      "completedAt": "2026-12-05T21:11:14.777Z"
+    },
+    {
+      "name": "mobile layout, storage boundaries and application errors remain clean",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:11:14.780Z",
+      "completedAt": "2026-12-05T21:11:14.808Z"
+    }
+  ],
+  "transactions": [
+    {
+      "device": "operator-a",
+      "step": "fund-disposable-device",
+      "signature": "3FHM7xDNNayDWkQu3kTFiCEy87Krs8tj2c5NFVQXHP5JqUGfkAMM1e9tctfpi4RJHeMRtHaiYFX7z1z1GuRG5H4F",
+      "explorer": "https://explorer.solana.com/tx/3FHM7xDNNayDWkQu3kTFiCEy87Krs8tj2c5NFVQXHP5JqUGfkAMM1e9tctfpi4RJHeMRtHaiYFX7z1z1GuRG5H4F?cluster=devnet",
+      "slot": "529872100",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796504596",
+      "observedAt": "2026-12-05T21:10:51.334Z"
+    },
+    {
+      "device": "recovery-b",
+      "step": "fund-disposable-device",
+      "signature": "2wHgkgRqzTZKwk1MJ9sqWD42CV2wPj9V7pWBFTNCqZWWXB9Nq5AWYTCiLPNUMP1xRa6uQfRe9vxfWDDoWo3rwJXH",
+      "explorer": "https://explorer.solana.com/tx/2wHgkgRqzTZKwk1MJ9sqWD42CV2wPj9V7pWBFTNCqZWWXB9Nq5AWYTCiLPNUMP1xRa6uQfRe9vxfWDDoWo3rwJXH?cluster=devnet",
+      "slot": "529872125",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796504602",
+      "observedAt": "2026-12-05T21:10:52.636Z"
+    },
+    {
+      "device": "operator-c",
+      "step": "fund-disposable-device",
+      "signature": "43njHGksizUxDUmFB18YLiHuEhyJNrwbAjrMtPy7f8Ug3cWJHstt6C97AsULG5bsFmvj7DzanYPREKbFnCWEDJjJ",
+      "explorer": "https://explorer.solana.com/tx/43njHGksizUxDUmFB18YLiHuEhyJNrwbAjrMtPy7f8Ug3cWJHstt6C97AsULG5bsFmvj7DzanYPREKbFnCWEDJjJ?cluster=devnet",
+      "slot": "529872151",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796504608",
+      "observedAt": "2026-12-05T21:10:53.937Z"
+    },
+    {
+      "device": "recovery-d",
+      "step": "fund-disposable-device",
+      "signature": "3dK6VPc5wQXPWxRo6FAXEGDphF8ErURm2YzY15JJFoyPuNFHjPsD4mogXYpxKA5SZTt733ydxE8RTfz4qvVwdyBj",
+      "explorer": "https://explorer.solana.com/tx/3dK6VPc5wQXPWxRo6FAXEGDphF8ErURm2YzY15JJFoyPuNFHjPsD4mogXYpxKA5SZTt733ydxE8RTfz4qvVwdyBj?cluster=devnet",
+      "slot": "529872176",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796504614",
+      "observedAt": "2026-12-05T21:10:55.239Z"
+    },
+    {
+      "device": "operator-e",
+      "step": "fund-disposable-device",
+      "signature": "3Vsf8pChyAZz5958GVjaYPa5HERTptV3S51TsVdFzRWLddNNYetaGz9SqP8Q5bjEw693Rthg6RjmRYMpVSdu8oLj",
+      "explorer": "https://explorer.solana.com/tx/3Vsf8pChyAZz5958GVjaYPa5HERTptV3S51TsVdFzRWLddNNYetaGz9SqP8Q5bjEw693Rthg6RjmRYMpVSdu8oLj?cluster=devnet",
+      "slot": "529872196",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796504619",
+      "observedAt": "2026-12-05T21:10:56.540Z"
+    },
+    {
+      "device": "a",
+      "step": "expired enrollment is renewed for the same vault and keys",
+      "signature": "3GAd6ibAaGDkvf8z9AopajHnraahXvQAnAVkGXUCzFmGjx9w2jogwKTZLm51UYnMfoQG855Chyasn9kYVmty21Vh",
+      "explorer": "https://explorer.solana.com/tx/3GAd6ibAaGDkvf8z9AopajHnraahXvQAnAVkGXUCzFmGjx9w2jogwKTZLm51UYnMfoQG855Chyasn9kYVmty21Vh?cluster=devnet",
+      "slot": "529872575",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1043411",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1043355 of 1252094 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504710",
+      "observedAt": "2026-12-05T21:10:57.855Z"
+    },
+    {
+      "device": "a",
+      "step": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "signature": "37uXgDcNrh66bhD7enna3kqChfUk5J3XPYgKgNiP169CJtqsDQCMGZedmMaAbBJhi77GFi2J2iSAYkXMdAiwKaiH",
+      "explorer": "https://explorer.solana.com/tx/37uXgDcNrh66bhD7enna3kqChfUk5J3XPYgKgNiP169CJtqsDQCMGZedmMaAbBJhi77GFi2J2iSAYkXMdAiwKaiH?cluster=devnet",
+      "slot": "529872630",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796504724",
+      "observedAt": "2026-12-05T21:10:59.141Z"
+    },
+    {
+      "device": "a",
+      "step": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "signature": "5L9mMuM6rr5ygqUDnUT2ZuzdiA1r1U3ex1EQF3j5vnSzPRpGHkhhgkoyuu7CDtgxgjsifePdEjwwpCYKuHPhm9bU",
+      "explorer": "https://explorer.solana.com/tx/5L9mMuM6rr5ygqUDnUT2ZuzdiA1r1U3ex1EQF3j5vnSzPRpGHkhhgkoyuu7CDtgxgjsifePdEjwwpCYKuHPhm9bU?cluster=devnet",
+      "slot": "529872687",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "531383",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 531327 of 637660 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504737",
+      "observedAt": "2026-12-05T21:11:00.444Z"
+    },
+    {
+      "device": "b",
+      "step": "replacement expiry renews the same request and rejects stale proof",
+      "signature": "ZTi61GmXNpiGfSWa7yPJVANVvMrs4iT37CwsAzdg7F7TiSHQ2DjN6h6v5TTB6rT8mw7316EKtbLWFzBVZxFfe8A",
+      "explorer": "https://explorer.solana.com/tx/ZTi61GmXNpiGfSWa7yPJVANVvMrs4iT37CwsAzdg7F7TiSHQ2DjN6h6v5TTB6rT8mw7316EKtbLWFzBVZxFfe8A?cluster=devnet",
+      "slot": "529873040",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1035682",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1035626 of 1242819 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504822",
+      "observedAt": "2026-12-05T21:11:01.752Z"
+    },
+    {
+      "device": "b",
+      "step": "pending replacement survives restart and completes after the real delay",
+      "signature": "3amacjHgjqBC7HZtKRLVBU5QmS1iVvg6MHMAhnY6w8YxUhjMsuSCpuX2DqunzTkitwCmpiNuq4icLbtgrhvFJGD5",
+      "explorer": "https://explorer.solana.com/tx/3amacjHgjqBC7HZtKRLVBU5QmS1iVvg6MHMAhnY6w8YxUhjMsuSCpuX2DqunzTkitwCmpiNuq4icLbtgrhvFJGD5?cluster=devnet",
+      "slot": "529873204",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1756",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1700 of 20000 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504861",
+      "observedAt": "2026-12-05T21:11:03.044Z"
+    },
+    {
+      "device": "a",
+      "step": "ordinary operator and recovery-key rotations retire both old keys",
+      "signature": "3rr5gi1jL6G3koLT7vZQ6k3ycp3ns266JCmCRnsyk3rAGzJP9pbHBU7SmmbY1EMeSXq8QWiKG8rWNKVScQsapFzx",
+      "explorer": "https://explorer.solana.com/tx/3rr5gi1jL6G3koLT7vZQ6k3ycp3ns266JCmCRnsyk3rAGzJP9pbHBU7SmmbY1EMeSXq8QWiKG8rWNKVScQsapFzx?cluster=devnet",
+      "slot": "529873373",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1048826",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1048770 of 1258592 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504901",
+      "observedAt": "2026-12-05T21:11:04.355Z"
+    },
+    {
+      "device": "b",
+      "step": "ordinary operator and recovery-key rotations retire both old keys",
+      "signature": "67cQ64jJbziqXep2DNt6wk7foq6RtYTtVzp7YMoVfUPgfeyDNm4HJ6fcNX5JqpMg2KnHLZ7nkDaZ7jo3VynyBxU2",
+      "explorer": "https://explorer.solana.com/tx/67cQ64jJbziqXep2DNt6wk7foq6RtYTtVzp7YMoVfUPgfeyDNm4HJ6fcNX5JqpMg2KnHLZ7nkDaZ7jo3VynyBxU2?cluster=devnet",
+      "slot": "529873502",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1061341",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1061285 of 1273610 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504932",
+      "observedAt": "2026-12-05T21:11:05.652Z"
+    },
+    {
+      "device": "a",
+      "step": "the active operator cancels pending recovery and regains withdrawals",
+      "signature": "4PvXqq7DQg6ZHhi7PWaG5RZW5DeTwYyPMM4pw5uztRnPGqqb33EfQD3h4USW5pjfViNcLBG2AkPjxiYZG6eThbRK",
+      "explorer": "https://explorer.solana.com/tx/4PvXqq7DQg6ZHhi7PWaG5RZW5DeTwYyPMM4pw5uztRnPGqqb33EfQD3h4USW5pjfViNcLBG2AkPjxiYZG6eThbRK?cluster=devnet",
+      "slot": "529873640",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1059972",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1059916 of 1271967 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504965",
+      "observedAt": "2026-12-05T21:11:06.954Z"
+    },
+    {
+      "device": "b",
+      "step": "the active operator cancels pending recovery and regains withdrawals",
+      "signature": "3PDVFvTdibM6uQVRCaRjDArQRtVhYaaKPmmerXY45vxtB5nFBcdfatYhMUJ3dyioDDyzkpAZ6eUjCnSNuBfHcfzN",
+      "explorer": "https://explorer.solana.com/tx/3PDVFvTdibM6uQVRCaRjDArQRtVhYaaKPmmerXY45vxtB5nFBcdfatYhMUJ3dyioDDyzkpAZ6eUjCnSNuBfHcfzN?cluster=devnet",
+      "slot": "529873749",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "517754",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 517698 of 621305 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796504992",
+      "observedAt": "2026-12-05T21:11:08.246Z"
+    },
+    {
+      "device": "b",
+      "step": "a lost acknowledgement preserves the actual submitted signature",
+      "signature": "5SbUQEThava6T1KURdzKZGw7ewDcgYXqqouCcTMRJzDVA3QBgqYiDZmxh4VPqHcV5CMCymjaG5Kkf3muTzwDRiu2",
+      "explorer": "https://explorer.solana.com/tx/5SbUQEThava6T1KURdzKZGw7ewDcgYXqqouCcTMRJzDVA3QBgqYiDZmxh4VPqHcV5CMCymjaG5Kkf3muTzwDRiu2?cluster=devnet",
+      "slot": "529873807",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "531561",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 531505 of 637874 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796505005",
+      "observedAt": "2026-12-05T21:11:09.548Z"
+    },
+    {
+      "device": "b",
+      "step": "the remaining balance is withdrawn and the retired recovery key stays retired",
+      "signature": "2HKuiJkCyGxtXsAGvpNmLejMZMAYvqvffANdCW1vfAdD6rUSK7dtup1EX9QxJad1mY7h38usvJm5DJvi7LFnyrh8",
+      "explorer": "https://explorer.solana.com/tx/2HKuiJkCyGxtXsAGvpNmLejMZMAYvqvffANdCW1vfAdD6rUSK7dtup1EX9QxJad1mY7h38usvJm5DJvi7LFnyrh8?cluster=devnet",
+      "slot": "529873931",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "530783",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 530727 of 636940 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796505035",
+      "observedAt": "2026-12-05T21:11:10.848Z"
+    }
+  ],
+  "submissions": [
+    {
+      "profile": "a",
+      "step": "expired enrollment is renewed for the same vault and keys",
+      "signature": "3GAd6ibAaGDkvf8z9AopajHnraahXvQAnAVkGXUCzFmGjx9w2jogwKTZLm51UYnMfoQG855Chyasn9kYVmty21Vh",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:05:10.672Z"
+    },
+    {
+      "profile": "a",
+      "step": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "signature": "37uXgDcNrh66bhD7enna3kqChfUk5J3XPYgKgNiP169CJtqsDQCMGZedmMaAbBJhi77GFi2J2iSAYkXMdAiwKaiH",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:05:23.964Z"
+    },
+    {
+      "profile": "a",
+      "step": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "signature": "5L9mMuM6rr5ygqUDnUT2ZuzdiA1r1U3ex1EQF3j5vnSzPRpGHkhhgkoyuu7CDtgxgjsifePdEjwwpCYKuHPhm9bU",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:05:37.744Z"
+    },
+    {
+      "profile": "b",
+      "step": "replacement expiry renews the same request and rejects stale proof",
+      "signature": "ZTi61GmXNpiGfSWa7yPJVANVvMrs4iT37CwsAzdg7F7TiSHQ2DjN6h6v5TTB6rT8mw7316EKtbLWFzBVZxFfe8A",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:07:01.857Z"
+    },
+    {
+      "profile": "b",
+      "step": "pending replacement survives restart and completes after the real delay",
+      "signature": "3amacjHgjqBC7HZtKRLVBU5QmS1iVvg6MHMAhnY6w8YxUhjMsuSCpuX2DqunzTkitwCmpiNuq4icLbtgrhvFJGD5",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:07:39.818Z"
+    },
+    {
+      "profile": "a",
+      "step": "ordinary operator and recovery-key rotations retire both old keys",
+      "signature": "3rr5gi1jL6G3koLT7vZQ6k3ycp3ns266JCmCRnsyk3rAGzJP9pbHBU7SmmbY1EMeSXq8QWiKG8rWNKVScQsapFzx",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:08:21.389Z"
+    },
+    {
+      "profile": "b",
+      "step": "ordinary operator and recovery-key rotations retire both old keys",
+      "signature": "67cQ64jJbziqXep2DNt6wk7foq6RtYTtVzp7YMoVfUPgfeyDNm4HJ6fcNX5JqpMg2KnHLZ7nkDaZ7jo3VynyBxU2",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:08:52.002Z"
+    },
+    {
+      "profile": "a",
+      "step": "the active operator cancels pending recovery and regains withdrawals",
+      "signature": "4PvXqq7DQg6ZHhi7PWaG5RZW5DeTwYyPMM4pw5uztRnPGqqb33EfQD3h4USW5pjfViNcLBG2AkPjxiYZG6eThbRK",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:09:25.487Z"
+    },
+    {
+      "profile": "b",
+      "step": "the active operator cancels pending recovery and regains withdrawals",
+      "signature": "3PDVFvTdibM6uQVRCaRjDArQRtVhYaaKPmmerXY45vxtB5nFBcdfatYhMUJ3dyioDDyzkpAZ6eUjCnSNuBfHcfzN",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:09:51.853Z"
+    },
+    {
+      "profile": "b",
+      "step": "a lost acknowledgement preserves the actual submitted signature",
+      "signature": "5SbUQEThava6T1KURdzKZGw7ewDcgYXqqouCcTMRJzDVA3QBgqYiDZmxh4VPqHcV5CMCymjaG5Kkf3muTzwDRiu2",
+      "acknowledged": true,
+      "responseLost": true,
+      "submittedAt": "2026-12-05T21:10:05.606Z"
+    },
+    {
+      "profile": "b",
+      "step": "the remaining balance is withdrawn and the retired recovery key stays retired",
+      "signature": "2HKuiJkCyGxtXsAGvpNmLejMZMAYvqvffANdCW1vfAdD6rUSK7dtup1EX9QxJad1mY7h38usvJm5DJvi7LFnyrh8",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:10:35.581Z"
+    }
+  ],
+  "currentStep": null,
+  "sourceHashes": {
+    "package-lock.json": "b757ea0f8a5ce7b264a9205eadd1c39187d36887549d4a156a00e6e1c8c42fe5",
+    "package.json": "a76343ffea0f76980aa5834ad8bc9821029458637e15049542c8902fdf0d4dbd",
+    "public/devices.css": "292563a15ac838e83532d5268753a625945d809994e4c9e7c9917c1e10c455c9",
+    "scripts/build.mjs": "4100d731b75d3f3590c016a39c0224d0f731447cc5ad989867bec3713d7a0afb",
+    "scripts/fund-browser-devnet.mjs": "fac6c08cb21258321d7ce7e88be061d2bd96fce292ff8b4ac312b17ed1dcd051",
+    "src/approval-window.mjs": "c954f48be7cf30301e62d542b9fcbe6f3e7e6c6265ab2e79f28151db9339e389",
+    "src/ascii.mjs": "a8aae3b14cd3d0a6288c0aeb74bb3ec5f76827637f67f2da4ad198e2166763cc",
+    "src/authority-field.mjs": "515af6f2b93144df99785d76d4381e4bb1d88188c53110d7858c0332aa31494b",
+    "src/device-guidance.mjs": "84ab6c4cba3037a565d616ba391bd7e7a76469c83d62373d52bb771cddb1901d",
+    "src/device-resume.mjs": "7c66a1bf57437b7b889ef00cff9bd349dc8891128cb2abdc04a67b15102f8526",
+    "src/devices.mjs": "5fc447a362cb32c21ed62afcd18f3edd65cd773ad13f4bde6d3345055b027a6b",
+    "src/devnet.mjs": "0963eb63610b3b5559121002b358162b326c8870a6739efb6be6713ee60a3f3b",
+    "src/lab-worker.mjs": "60fbbaafc0b03d90e0d69d096999724c193f01105729ea740da87500ac474342",
+    "src/lab.mjs": "deaae5fe11d47b20f5fd32df84760738ec5a814c60428d599201ded1b62716c3",
+    "src/lean-evidence.mjs": "8ae669fc9b50e0697603057fa620b2f5a269f2295c16420f10ac07d473cb99a8",
+    "src/lean-transport.mjs": "d784d7dd6900e7a0472a85c3885d282399a9300f55847b19bea41e7592090264",
+    "src/protocol.mjs": "0d59ec2f0d4104b35c8a23ee66f81943b675a8cc26e528c4484a9c96e96d01be",
+    "src/public-share.mjs": "f84462e131562cef46b9155095a67d2a8f0e812a18a8277c81c0f1ea87889a7a",
+    "src/recovery-monitor.mjs": "678db3638be96dd83990fee6ab3a716ae76b79cc0c5f0fcb9b9d933cf92a0567",
+    "src/recovery-replay.mjs": "7dab3004e7a40f1ee7547e4a20ef2714aca7110a1dcce5254864a13e6ffb1308",
+    "src/role-controller.mjs": "b7458918cdaceeaf0e0a2454a2a70a47475edb9cb76ca38d86fe9ba0d715c5b9",
+    "src/role-protocol.mjs": "64a8b8274f40b51afaa6b3006b59a42a4afb931c4547a626439e0e34982101af",
+    "src/role-worker-policy.mjs": "0323b570a4dab08c31004b77b35dfec31cbfab33e85e5b770692868906a67f4a",
+    "src/role-worker.mjs": "ce74e412fe09d63ee8ca0aa26eee0f0cfceb733bab35b337249dce8542eaefb9",
+    "src/rpc-policy.mjs": "2eb5308eb35d7e1b12fa6b88eaa5a91e5b1b3a3b429ce4c7b08c873c31988df5",
+    "src/scenarios.mjs": "49a472a93daac0386789395cd7996dad7878ba747526ff84f270a02bb6b64d14",
+    "src/sculpture.mjs": "32cf520a91ac9232a4541b15c84403b4551ec3aa67bfa0d964cbe72e13ba9168",
+    "src/sdk.mjs": "6d3c5fb64c44d8648067b64ccaa197abc33c99c32c5abdc881d9d70f3d0dfd89",
+    "src/session-backup.mjs": "725058e906990f6566fbfbdff0cdb925b46c9c0cfa9d95f8678f4ace762ea262",
+    "src/signal-model.mjs": "cf0c433e47a7632a48d4500e4ad338064f4c4de01f9aa13c087551848b00b27b",
+    "src/signal-worker.mjs": "5926a81ed88f7153be53b67926b014ff3610934150f95b2f0045cadccc54b1f4",
+    "src/signal.mjs": "811e5ed59608d108436362c5ed114ec2a738e1fc97c7e9f9b63c6b4b61b8c1ca",
+    "src/site.mjs": "7f9d7a0a3d9ef01a5a9c4d191670cfd5cc5d12d1a395cd0e007affbb7877feda",
+    "src/vault-controller.mjs": "4f0d9dbefeb6b56577cca92fc0432145e47329b33b9197d8a526f74b02a474d4",
+    "src/vault-worker.mjs": "4ae945fe6e7fa21a58566cf0f646ac4a481baf3151cf3b7f5b9d56de9db2b7ac",
+    "src/vault.mjs": "f1a8e41f3c6f6c4b9244496384017e3289d1d6dd8181bb3d2efccd66398e09c1",
+    "tests/browser/automation/package-lock.json": "ad747d98652b273f62d9a47aeabd4b088308694d2bd67f98367b7e548d8ef0a8",
+    "tests/browser/automation/package.json": "eb6f39ab098004cdc196f80b1befa13999ee209528f3f3b4a3ebc3c18b3836c0",
+    "tests/browser/live/bootstrap.mjs": "af72e3c930b073911ab0ef91767d81cf21e5ea568be66bc424a8f96d4e7c05e5",
+    "tests/browser/live/config.mjs": "d5a90c7459482caabd66d6a5fa37892d90bf26547ac93f55dc4512863db8dfa8",
+    "tests/browser/live/harness.mjs": "72d3a35e52a1713ce1b726b5a3454e3e6e6d20904267882391ad9ce22f156b41",
+    "tests/browser/live/lifecycle.spec.mjs": "37fe46f1870886e7edd4e3307ad041e107cd471cc6ed182d40c09929fb00f329",
+    "tests/browser/live/wait-funding.mjs": "8d5379fc6fb3e68884534c3fb975c5b29e60f14ac36679e2f96af1a8d21b3d2b"
+  },
+  "bundleHashes": {
+    "devices.js": "3fff328ae2b5ddf3226337f4ef219dc7adbc94a633343ea6acb34a8090a8fcc4",
+    "role-worker.js": "29f3760a69b1285949ac135118086ab8a9c82c5de4f82d6cc79709a011201e34"
+  },
+  "deviceTemplateSha256": "ddc7451768a49fb5fa2a193fb4ad04fc9bab177a87082a9962132fad18589e2a",
+  "vault": "a34RLAZNNQsTco57RPbG9YtwMfczWeokkQAHyAa95Pn",
+  "expiredEnrollment": {
+    "vault": "a34RLAZNNQsTco57RPbG9YtwMfczWeokkQAHyAa95Pn",
+    "oldExpiry": "529872506",
+    "renewedExpiry": "529872695"
+  },
+  "expiredReplacement": {
+    "vault": "a34RLAZNNQsTco57RPbG9YtwMfczWeokkQAHyAa95Pn",
+    "publicKey": "099e057a396ec0874f24af88622d88648c856149ec259615ab776f2dcd5a3569b6de60549b9e43b5b180f55585baf884196168b626628f043eb90dc643926d6937c9fb04abc65ba920f1c5f3407482242de02112966ae8ffa345814e4006a607e060ea0e55d551ad4dbf3779a42386abb9a6158e2a99c84caaccefd357628a69b92f81ce93f9269865e891dc1b951a576af84dc861b008436926aebd25cda6fa0b2610f52050001e7135c56ba7f7cf2885a4845b58ceb5a5cd0e04ef28d944d9d9f88c226c07661b907cdd3a0d381f42a4eed59ba910620bcfd723f85730af10ba0235e0d39117da244d34eb8993260c61601455d23d25222245d5dc8012b971006ae67787e4a1e202e0f4478d1e6b7863419b1cf5f5a5d79bb69d38aa450707429c6d41c2af2808b867c2aea6458eee7a35a8e5686e926d31b6144fb3d5c4ea00575ca8b9c77a904fe62a85842239a8c30d4dd94644a80594691fb35aa4bf129879b7a78fdd3b8d9876b20a1c9ec1257615a2286f9aec97190c2b64552700509ddd7c42efb084697461d28caa6e94c88b68af058a6da6528509d29397c3ba014ffb758a0886a89d95e8ad9b9eadea6b73956b17d44016b94e014d4dc568e4a7425fcaca09f6850716609282246012a0f83c4bc3050c4218891593d0f437ac66cbbd673f6cfdf90846207704a5ef7a4796dab860d877b215d9473d13a62fd80d86b040a8a21a714fd44404a76ab5118a3266dfea2c03251f47766a692984770810a62a209d52105a01a354b0e0f13f58813f347c8309c9d0580953811f51de9359d867805a3296d030186ac5a49bc868d9764e403b0cf888b855de2e8c25f0650b803e2e770952cc017b9d4ec055d5407561b62026e7427e60fdd93d802659ae7ad70581354856b1670bc407565ed00657e17cbb3ce432a6d642968c2ed27998e74bf01340db8f9697800b79e8ad378292b647a3cdc132a2eba82016ea549e3fe521e4819c5576a87a0b9b16288c14ae8f56bc49b86544154a163d8b0540d264b15c8b521769d50af14a799c4c8691f41092d65bb45a7ef7018e43fa9fe997f42729ce731e5070ca1c8636b597f1178b8f0621e5c98b0b96b455dc4aa35c2aba163884a387764fd5e7cbc7048fbd660f80b3629a14ca4479cf2c9330f12fd91263a2066c65ab389bcf54d06adbbb8c426bd220aad020137ed9520ac92ada02668731ec6c9b38297155669e8e60713683fc2927b7a2c96852a1f19f76e83052e057",
+    "oldExpiry": "529872953",
+    "renewedExpiry": "529873155",
+    "nonce": "1"
+  },
+  "responseLossSignature": "5SbUQEThava6T1KURdzKZGw7ewDcgYXqqouCcTMRJzDVA3QBgqYiDZmxh4VPqHcV5CMCymjaG5Kkf3muTzwDRiu2",
+  "finalState": {
+    "spendableLamports": "0",
+    "rentReserve": "7603975",
+    "version": 4,
+    "nonce": "9",
+    "pending": null,
+    "operator": "e51685ff72da67422df5ce5b6922ce9af46560e1106a32d9150a335a5949d76a",
+    "recovery": "a065e47a221533c9d1eb42f2f292cd27f8f7d6e610fed45172b8bdbb681f34b6",
+    "contextSlot": "529874079",
+    "commitment": "finalized"
+  },
+  "transactionCount": 16,
+  "checkCount": 15,
+  "rpcObservations": {
+    "requests": 724,
+    "injectedReadFailures": 12,
+    "interruptions": []
+  }
+}

@@ -1,6 +1,5 @@
 # TheWatchers
 
-v0.16.0 adds validated public-file sharing, read-only refresh after page return, and desktop/mobile-emulated lifecycle validation. See [the device walkthrough](docs/device-walkthrough.md) and [mobile testing boundaries](docs/mobile-workflows.md).
 Experimental post-quantum authorization and recovery for a Solana SOL vault.
 
 [Website](https://thewatchers.ai) · [Post-Quantum](https://thewatchers.ai/post-quantum) · [Lean devnet app](https://thewatchers.ai/app?engine=lean) · [Source](https://github.com/TheTradoor/postbasis) · [Security model](SECURITY.md)
@@ -14,6 +13,8 @@ The public product identity is TheWatchers. Research, post-quantum engineering, 
 The standalone frontend in this repository runs eight repeating authorization scenarios in a dedicated browser worker. Its signal map, pixel timing chart, and key orbits use real local results and public state. It measures reference-model execution, not Solana network activity. Signing and key generation are excluded from timings; policy-only rejections can complete before signature verification. The session export contains the latest 64 public measurements and cumulative counts, without secret keys.
 
 ## Status
+
+v0.16.0 adds validated public-file sharing, read-only refresh after page return, and desktop/mobile-emulated lifecycle validation. See [the device walkthrough](docs/device-walkthrough.md) and [mobile testing boundaries](docs/mobile-workflows.md).
 
 v0.15.0 adds an opt-in real-devnet browser suite with two persistent profiles in separate Chromium processes. It covers the complete five-role lifecycle, actual-slot approval expiry and recovery delay, encrypted restoration during a read outage, and original-signature reconciliation after a lost acknowledgement. The public success record requires all checkpoints and finalized receipts to pass. See the [isolated browser procedure](docs/isolated-browser-devnet.md) and [release review](docs/release-review-v0.15.0.md).
 

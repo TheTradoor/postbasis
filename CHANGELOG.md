@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.16.0
+## 0.16.0
 
 - Share validated public exchange files where the browser supports it, with explicit download/copy fallbacks.
 - Refresh public authority observations after page return or reconnection without repeating a submission.

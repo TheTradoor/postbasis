@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "release": "0.16.0",
+  "status": "interrupted",
+  "network": "devnet",
+  "engine": "lean",
+  "rpc": "real-devnet",
+  "sourceCommit": "32bc945cd52a5ad048d57a8031d4ce54d26a9de3",
+  "runUrl": "https://github.com/TheTradoor/postbasis/actions/runs/47568242819",
+  "startedAt": "2026-12-05T20:59:06.693Z",
+  "completedAt": null,
+  "scope": {
+    "concurrentProfiles": 2,
+    "separateBrowserProcesses": true,
+    "persistentProfileDirectories": true,
+    "roles": 5,
+    "physicalDevices": false,
+    "productionBundles": true,
+    "syntheticAccountState": false,
+    "interceptedFaults": [
+      "accepted-send-response-loss",
+      "read-outage"
+    ],
+    "staticOrigin": "https://watchers.test",
+    "rpcEndpoint": "https://api.devnet.solana.com",
+    "mobileEmulation": true,
+    "syntheticLifecycleEvents": true
+  },
+  "devices": [
+    {
+      "name": "operator-a",
+      "role": "operator",
+      "profile": "a",
+      "fundingLamports": "80000000",
+      "payer": "FQWj3gQU3Tt4zpEYmWGJXuoqpEYrpRUEAM5gY311yYbc",
+      "fingerprint": "934b2c7d57693fefba72e71d61170f8e31cc95490ae44cc01e980461ec3e05b1"
+    },
+    {
+      "name": "recovery-b",
+      "role": "recovery",
+      "profile": "b",
+      "fundingLamports": "20000000",
+      "payer": "J1diQB1b76cMNkaaEEadu3MbbU4RED7gcgu3pBVLkEns",
+      "fingerprint": "e669e572b1fe22b45c31546f9b6b2a8e56c1d831b0a0993b52abef05aec769ce"
+    },
+    {
+      "name": "operator-c",
+      "role": "operator",
+      "profile": "a",
+      "fundingLamports": "20000000",
+      "payer": "49XXV8cfwV2yUERpkbKpJvrV4QEebMRAwVUCx2h4fize",
+      "fingerprint": "5b4ec0050f39d78fc02c3874adfd710f5fda8c9167168d83c92b07602b464fcf"
+    },
+    {
+      "name": "recovery-d",
+      "role": "recovery",
+      "profile": "b",
+      "fundingLamports": "20000000",
+      "payer": "BBhSvtJDaa7iGkvUVrAQjsYgPv7dyDZo5HvQHTnCEGfx",
+      "fingerprint": "c66882d7945ab3b59267bcd38f359d999790b159011129355ebd50fb785b3c70"
+    },
+    {
+      "name": "operator-e",
+      "role": "operator",
+      "profile": "a",
+      "fundingLamports": "20000000",
+      "payer": "6eUKUmopdYjZQACxVyUqWdBP11wDhfF9wdaJmyxd8pzW",
+      "fingerprint": "fc7fc8190c7b24522705b3ced8c743d0875b4017d06105456666bac55ba71e74"
+    }
+  ],
+  "program": {
+    "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+    "programData": "E4tLSwaC5UBNy11JgLSVs3krCnoAKkvoHu3CCAwFFwSa",
+    "deploymentSlot": "529782067",
+    "upgradeAuthority": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+    "binaryBytes": 32816,
+    "binarySha256": "98216beb8b93c73e762cb11660f72b6546c20d9ede06cd97b17bd44e94c73f66",
+    "checkedAt": "2026-12-05T20:56:38.006Z"
+  },
+  "browser": "chromium 159.0.8154.6 / webkit 27.2",
+  "browserProfiles": [
+    {
+      "profile": "a",
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "mobileEmulation": false,
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "physicalDevice": false
+    },
+    {
+      "profile": "b",
+      "engine": "webkit",
+      "version": "27.2",
+      "mobileEmulation": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "physicalDevice": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "separate profiles restore distinct funded roles",
+      "status": "passed",
+      "startedAt": "2026-12-05T20:59:06.700Z",
+      "completedAt": "2026-12-05T20:59:20.508Z"
+    },
+    {
+      "name": "expired enrollment is renewed for the same vault and keys",
+      "status": "passed",
+      "startedAt": "2026-12-05T20:59:20.510Z",
+      "completedAt": "2026-12-05T21:00:24.128Z"
+    },
+    {
+      "name": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "status": "passed",
+      "startedAt": "2026-12-05T21:00:24.131Z",
+      "completedAt": "2026-12-05T21:00:56.265Z"
+    },
+    {
+      "name": "mobile-emulated resume refreshes real devnet without a submission",
+      "status": "failed",
+      "at": "2026-12-05T21:00:56.276Z"
+    }
+  ],
+  "transactions": [],
+  "submissions": [
+    {
+      "profile": "a",
+      "step": "expired enrollment is renewed for the same vault and keys",
+      "signature": "5NCkz9xSP4SHqAHPSeYoTwMP64GBEaEvLLmfonbp5qFn8pSnZTrYERgngv5VmCr4j1NzPrBmoscLVSdUdk7YxDwL",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:00:16.889Z"
+    },
+    {
+      "profile": "a",
+      "step": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "signature": "3UFcKQopKM8xms6MEKE78ibP86PVpcDRit4x3UFVEfiGaWMar6piHChFS3ckvDS3rTxfxSi8r1QkC7mnvYTEVreP",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:00:30.183Z"
+    },
+    {
+      "profile": "a",
+      "step": "deposit and ordinary withdrawal use the deployed Lean vault",
+      "signature": "629QozzDfEJ2NNe8VSjYv7uKuFEJS51h8WmQxCEZkpEdan78osbaRvHSzHHdZ8V8En1s98mnYcxAJFpXFp9SnQVT",
+      "acknowledged": true,
+      "responseLost": false,
+      "submittedAt": "2026-12-05T21:00:43.727Z"
+    }
+  ],
+  "currentStep": "mobile-emulated resume refreshes real devnet without a submission",
+  "sourceHashes": {
+    "package-lock.json": "b757ea0f8a5ce7b264a9205eadd1c39187d36887549d4a156a00e6e1c8c42fe5",
+    "package.json": "a76343ffea0f76980aa5834ad8bc9821029458637e15049542c8902fdf0d4dbd",
+    "public/devices.css": "292563a15ac838e83532d5268753a625945d809994e4c9e7c9917c1e10c455c9",
+    "scripts/build.mjs": "4100d731b75d3f3590c016a39c0224d0f731447cc5ad989867bec3713d7a0afb",
+    "scripts/fund-browser-devnet.mjs": "fac6c08cb21258321d7ce7e88be061d2bd96fce292ff8b4ac312b17ed1dcd051",
+    "src/approval-window.mjs": "c954f48be7cf30301e62d542b9fcbe6f3e7e6c6265ab2e79f28151db9339e389",
+    "src/ascii.mjs": "a8aae3b14cd3d0a6288c0aeb74bb3ec5f76827637f67f2da4ad198e2166763cc",
+    "src/authority-field.mjs": "515af6f2b93144df99785d76d4381e4bb1d88188c53110d7858c0332aa31494b",
+    "src/device-guidance.mjs": "84ab6c4cba3037a565d616ba391bd7e7a76469c83d62373d52bb771cddb1901d",
+    "src/device-resume.mjs": "7c66a1bf57437b7b889ef00cff9bd349dc8891128cb2abdc04a67b15102f8526",
+    "src/devices.mjs": "5fc447a362cb32c21ed62afcd18f3edd65cd773ad13f4bde6d3345055b027a6b",
+    "src/devnet.mjs": "0963eb63610b3b5559121002b358162b326c8870a6739efb6be6713ee60a3f3b",
+    "src/lab-worker.mjs": "60fbbaafc0b03d90e0d69d096999724c193f01105729ea740da87500ac474342",
+    "src/lab.mjs": "deaae5fe11d47b20f5fd32df84760738ec5a814c60428d599201ded1b62716c3",
+    "src/lean-evidence.mjs": "8ae669fc9b50e0697603057fa620b2f5a269f2295c16420f10ac07d473cb99a8",
+    "src/lean-transport.mjs": "d784d7dd6900e7a0472a85c3885d282399a9300f55847b19bea41e7592090264",
+    "src/protocol.mjs": "0d59ec2f0d4104b35c8a23ee66f81943b675a8cc26e528c4484a9c96e96d01be",
+    "src/public-share.mjs": "f84462e131562cef46b9155095a67d2a8f0e812a18a8277c81c0f1ea87889a7a",
+    "src/recovery-monitor.mjs": "678db3638be96dd83990fee6ab3a716ae76b79cc0c5f0fcb9b9d933cf92a0567",
+    "src/recovery-replay.mjs": "7dab3004e7a40f1ee7547e4a20ef2714aca7110a1dcce5254864a13e6ffb1308",
+    "src/role-controller.mjs": "b7458918cdaceeaf0e0a2454a2a70a47475edb9cb76ca38d86fe9ba0d715c5b9",
+    "src/role-protocol.mjs": "64a8b8274f40b51afaa6b3006b59a42a4afb931c4547a626439e0e34982101af",
+    "src/role-worker-policy.mjs": "0323b570a4dab08c31004b77b35dfec31cbfab33e85e5b770692868906a67f4a",
+    "src/role-worker.mjs": "ce74e412fe09d63ee8ca0aa26eee0f0cfceb733bab35b337249dce8542eaefb9",
+    "src/rpc-policy.mjs": "2eb5308eb35d7e1b12fa6b88eaa5a91e5b1b3a3b429ce4c7b08c873c31988df5",
+    "src/scenarios.mjs": "49a472a93daac0386789395cd7996dad7878ba747526ff84f270a02bb6b64d14",
+    "src/sculpture.mjs": "32cf520a91ac9232a4541b15c84403b4551ec3aa67bfa0d964cbe72e13ba9168",
+    "src/sdk.mjs": "6d3c5fb64c44d8648067b64ccaa197abc33c99c32c5abdc881d9d70f3d0dfd89",
+    "src/session-backup.mjs": "725058e906990f6566fbfbdff0cdb925b46c9c0cfa9d95f8678f4ace762ea262",
+    "src/signal-model.mjs": "cf0c433e47a7632a48d4500e4ad338064f4c4de01f9aa13c087551848b00b27b",
+    "src/signal-worker.mjs": "5926a81ed88f7153be53b67926b014ff3610934150f95b2f0045cadccc54b1f4",
+    "src/signal.mjs": "811e5ed59608d108436362c5ed114ec2a738e1fc97c7e9f9b63c6b4b61b8c1ca",
+    "src/site.mjs": "7f9d7a0a3d9ef01a5a9c4d191670cfd5cc5d12d1a395cd0e007affbb7877feda",
+    "src/vault-controller.mjs": "4f0d9dbefeb6b56577cca92fc0432145e47329b33b9197d8a526f74b02a474d4",
+    "src/vault-worker.mjs": "4ae945fe6e7fa21a58566cf0f646ac4a481baf3151cf3b7f5b9d56de9db2b7ac",
+    "src/vault.mjs": "f1a8e41f3c6f6c4b9244496384017e3289d1d6dd8181bb3d2efccd66398e09c1",
+    "tests/browser/automation/package-lock.json": "ad747d98652b273f62d9a47aeabd4b088308694d2bd67f98367b7e548d8ef0a8",
+    "tests/browser/automation/package.json": "eb6f39ab098004cdc196f80b1befa13999ee209528f3f3b4a3ebc3c18b3836c0",
+    "tests/browser/live/bootstrap.mjs": "af72e3c930b073911ab0ef91767d81cf21e5ea568be66bc424a8f96d4e7c05e5",
+    "tests/browser/live/config.mjs": "d5a90c7459482caabd66d6a5fa37892d90bf26547ac93f55dc4512863db8dfa8",
+    "tests/browser/live/harness.mjs": "72d3a35e52a1713ce1b726b5a3454e3e6e6d20904267882391ad9ce22f156b41",
+    "tests/browser/live/lifecycle.spec.mjs": "4926042c7539ce10ca64b30a55fee116339e4f3944caad30fc773d9c1b810cf4",
+    "tests/browser/live/wait-funding.mjs": "8d5379fc6fb3e68884534c3fb975c5b29e60f14ac36679e2f96af1a8d21b3d2b"
+  },
+  "bundleHashes": {
+    "devices.js": "3fff328ae2b5ddf3226337f4ef219dc7adbc94a633343ea6acb34a8090a8fcc4",
+    "role-worker.js": "29f3760a69b1285949ac135118086ab8a9c82c5de4f82d6cc79709a011201e34"
+  },
+  "deviceTemplateSha256": "ddc7451768a49fb5fa2a193fb4ad04fc9bab177a87082a9962132fad18589e2a",
+  "vault": "AWUjmaCNDw7hktstMmaSh5auN2mB6HsNj2f1NNmKBJcH",
+  "expiredEnrollment": {
+    "vault": "AWUjmaCNDw7hktstMmaSh5auN2mB6HsNj2f1NNmKBJcH",
+    "oldExpiry": "529871287",
+    "renewedExpiry": "529871473"
+  },
+  "error": "\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m",
+  "rpcObservations": {
+    "requests": 161,
+    "injectedReadFailures": 0,
+    "interruptions": []
+  }
+}
