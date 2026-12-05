@@ -1,6 +1,6 @@
 # Lean Falcon verification in the local Solana runtime
 
-Postbasis v0.8 adds a fixed-memory implementation of the existing padded Falcon-512 verifier. Lean compiles directly to sBPF v3 through the same pinned compiler used by the policy diagnostic. The program performs wire decoding, SHAKE256, rejection sampling, negacyclic multiplication and the squared-norm check. It does not call the Rust verifier or a cryptographic syscall.
+Postbasis v0.8 introduced a fixed-memory implementation of the existing padded Falcon-512 verifier. Lean compiles directly to sBPF v3 through the same pinned compiler used by the policy diagnostic. The program performs wire decoding, SHAKE256, rejection sampling, negacyclic multiplication and the squared-norm check. It does not call the Rust verifier or a cryptographic syscall.
 
 This is a local diagnostic. A read-only fixture account supplies the public key, signature and message; a separate program-owned account holds scratch space and results. These inputs do not establish the current authority of a vault. The diagnostic performs no transfer, CPI, account creation or key generation. The deployed Rust vault remains unchanged.
 
@@ -23,6 +23,14 @@ The decoder produces canonical residues modulo 12,289. Multiplication uses a rad
 Signed signature coefficients have magnitude at most 2,047. The decoder accumulates their squared norm before the signature buffer is transformed. Hash-to-point then streams the 512 residues used to compute the centered first component. Its magnitude is at most 6,144. Consequently, the full sum is at most `512 × (6144² + 2047²) = 21,472,739,840`, well below UInt64 capacity. The acceptance threshold remains 34,034,726.
 
 There are no dynamic arrays or heap allocations in the compiled path. SHAKE absorption and squeezing retain the rate position across 136-byte boundaries. Standard SHAKE padding and the nonce-before-message order are preserved. The existing native reference remains separate and uses exact integers and direct polynomial multiplication.
+
+## v0.8.1 decoder and transform changes
+
+The public-key decoder reads four 14-bit coefficients from each seven-byte group. It validates the exact 897-byte wire length before reading, checks all coefficients against q, and bounds the final group to bytes 890 through 896. The signature decoder reads the sign and seven low bits as one eight-bit window. An aligned window uses one byte; a crossing window uses two. The existing length check precedes both reads. At absolute bit offset 5320, the decoder reads byte 665 without reading byte 666. Unary magnitude limits, negative-zero rejection and squared norms are unchanged. Padding is checked with a mask on the partially consumed byte, followed by complete zero bytes.
+
+The forward transform now uses decimation in frequency (DIF), producing bit-reversed evaluations. Both operands use that order for pointwise multiplication. Inverse decimation in time (DIT) consumes the same order and returns natural-order coefficients. This removes all three explicit bit-reversal passes. The roots, inverse scaling, twist, coefficient bounds and native direct-multiplication reference are unchanged. Intermediate residues still remain canonical modulo q.
+
+The added 1,697 decoder cases cover every public-key coefficient position, both invalid coefficient boundaries, signature windows at every bit alignment near the beginning and end of the payload, residual padding bits, and final windows at absolute offsets 5319 through 5327. Complete accepted outputs and rejection outcomes are checked against the unchanged native reference and the hash-pinned Rust codec before execution in the VM.
 
 ## Adapter and rejection behavior
 
@@ -62,16 +70,30 @@ The machine-readable record is `public/evidence/lean-buffer.json`. It contains s
 
 The pinned compiler rejects UInt64 complement and nested product types at some loop boundaries. The implementation uses XOR with the all-ones UInt64 value and flat loop-state structures. No compiler fork or weakened certificate checks are used.
 
-## Composition limit
+## Measured compute and composition
 
-The measured diagnostic passes 4,897 fixture and adapter checks. The compiled binary is 16,880 bytes, uses no heap, and has a maximum compiler-reported frame of 88 bytes. Full-verification cases consume up to 1,288,700 transaction CU in this corpus. The 4,096-byte input limit avoids the failed 8,192-byte maximum-size experiment; it is still not an adversarial worst-case compute proof.
+The diagnostic passes 6,611 fixture and adapter checks. All 4,897 v0.8 cases remain in the corpus with the same verdict or error outcomes. The additional cases comprise 1,697 decoder boundaries and 17 protocol-message cases. The compiled binary grows from 16,880 to 18,288 bytes, uses no heap, and retains a maximum individual compiler-reported frame of 88 bytes. Full-verification cases consume up to 991,976 transaction CU in this corpus. The 4,096-byte message limit remains unchanged and does not prove an adversarial worst-case compute bound.
 
-A separate test executes two valid 197-byte-message verifications in one transaction with a 1,400,000-CU limit. The first invocation consumes 813,371 CU; the second exhausts the remaining budget. The transaction rolls back. See `public/evidence/lean-buffer-pair.json` for the runtime logs. The single-instruction figure includes another 150 CU for the compute-budget instruction.
+The following comparison uses the same `valid-0-197` fixture and LiteSVM 0.18.2. Each component is a separate diagnostic instruction including its own adapter overhead, so rows are not additive. The saved baseline is `public/evidence/lean-buffer-profile-v080.json`; the current profile is `public/evidence/lean-buffer-profile.json`.
 
-This is a blocking integration finding. The present implementation cannot simply be called twice for authorization and candidate-possession verification within that transaction limit. Compute optimization is the next gate, followed by measurements of the complete policy/account path. This test repeats the same valid public fixture; it is not a rotation or possession-binding test.
+| Diagnostic | v0.8.0 CU | v0.8.1 CU | Reduction |
+| --- | ---: | ---: | ---: |
+| Full verification | 813,521 | 516,985 | 36.45% |
+| Hash-to-point | 147,857 | 147,857 | 0% |
+| Polynomial product | 383,368 | 300,568 | 21.6% |
+| Public-key decoding | 157,024 | 11,619 | 92.6% |
+| Signature decoding | 133,398 | 65,067 | 51.22% |
+
+In v0.8.0, repeating this valid 197-byte-message verification twice exhausted the 1,400,000-CU transaction limit and rolled back. The unchanged repeated-fixture setup now succeeds at 1,033,820 CU. See `public/evidence/lean-buffer-pair.json` for the runtime logs.
+
+A separate suite tests all 64 ordered pairs of eight public 197-byte-message fixtures, including 56 pairs using distinct keys, with separate result and fixture accounts. Four additional pairs reuse existing SDK transport fixtures for initialization, operator rotation, recovery initiation and recovery-key rotation. Initialization verifies two 216-byte messages; the three replacement flows verify a 197-byte action plus a 198-byte possession message. Both verdicts and complete norms are checked. The input accounts, owners and balances must remain intact.
+
+Across these 68 pairs, the maximum is 1,061,056 CU, leaving 338,944 CU under the tested transaction limit. CI fails if any tested pair exceeds 1,200,000 CU. This reserve is an engineering regression threshold, not a measured allowance for all future account operations. `public/evidence/lean-buffer-composition.json` records every pair and its message lengths.
+
+The 17 protocol-message cases use public bytes from `tests/fixtures/native.json`, whose hash is included in the record. Alongside the eight valid signatures, nine mutations check a missing possession-domain prefix, a changed nonce and the wrong candidate key. These establish signature behavior on those bytes; the diagnostic still does not obtain or validate current authority, configuration, clock or account state. It must not authorize custody.
 
 ## Remaining work
 
 Independent review remains necessary for cryptography, memory bounds and compiler behavior. Finite differential tests and compiler certificates are not a proof of Falcon security or complete source-to-runtime correctness. The existing policy theorems do not prove this verifier.
 
-After the compute gate is resolved, the integration must bind verification to canonical action bytes, the current role and configuration, the runtime slot, candidate possession proofs and real account ownership. That adapter must be tested with the policy kernel before any replacement of the Rust vault is proposed. Network deployment, custody integration and mainnet readiness are outside this release.
+The tested composition gate now passes. The integration must next bind verification to canonical action bytes, the current role and configuration, the runtime slot, candidate possession proofs and real account ownership. That adapter must be tested with the policy kernel before any replacement of the Rust vault is proposed. Network deployment, custody integration and mainnet readiness are outside this release.

@@ -67,9 +67,9 @@ The policy kernel and its 17 theorems, local sBPF policy diagnostic, V1 Rust vau
 
 ## Remaining boundary
 
-The verifier is native research code. There is no sBPF cryptographic verifier, on-chain compute benchmark, full cryptographic correctness proof, independent audit or mainnet-custody claim. The existing policy theorems do not prove this verifier. Native process timing in the evidence is a local observation, not an isolated verifier benchmark or Solana CU estimate.
+This module is the native research reference. A separate buffer implementation now executes in the local Solana runtime; its measurements are documented in the buffer-verifier guide. Neither implementation has a full cryptographic correctness proof, independent audit or mainnet-custody claim. The existing policy theorems do not prove this verifier. Native process timing in the evidence is a local observation, not an isolated verifier benchmark or Solana CU estimate.
 
-The next milestone is a bounded memory representation and an efficient polynomial implementation suitable for the pinned Lean-to-sBPF compiler, checked against this native reference. Complete-verifier stack, scratch memory, instruction size and compute must be measured before an account adapter or custody integration is considered.
+The bounded-memory companion retains this reference for differential checks. v0.8.1 optimizes its decoders and transform ordering, with complete-verifier stack, scratch, binary-size and compute measurements. Runtime authority binding and the complete account/policy path remain unimplemented in the diagnostic.
 
 ## References
 
@@ -78,6 +78,6 @@ The next milestone is a bounded memory representation and an efficient polynomia
 - [Locked Rust verifier source](https://docs.rs/crate/solana-falcon512/0.2.1/source/src/)
 - [Noble post-quantum 0.7.1](https://github.com/paulmillr/noble-post-quantum/tree/0.7.1)
 
-## v0.8.0 implementation update
+## v0.8.1 implementation update
 
 The native reference remains intact. A separate fixed-memory implementation now compiles to sBPF and is checked in the local runtime against these public fixtures. See [the buffer-verifier guide](lean-buffer-verifier.md) for measurements and limitations. Custody integration and independent review remain open.
