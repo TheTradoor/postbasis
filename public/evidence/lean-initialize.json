@@ -1,0 +1,1305 @@
+{
+  "cases": 70,
+  "differentialCases": 61,
+  "maximumAcceptedComputeUnits": 1086169,
+  "results": [
+    {
+      "accepted": true,
+      "computeUnits": 806471,
+      "error": null,
+      "id": "canonical",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "canonical",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 789194,
+      "error": null,
+      "id": "minimum-delay",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1045090,
+      "error": null,
+      "id": "minimum-delay",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1042,
+      "error": "InstructionError(0, Custom(14))",
+      "id": "invalid-delay",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 271,
+      "error": "InstructionError(0, Custom(14))",
+      "id": "invalid-delay",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 806088,
+      "error": null,
+      "id": "maximum-delay",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1068463,
+      "error": null,
+      "id": "maximum-delay",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 786744,
+      "error": null,
+      "id": "expiry-equality",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1043501,
+      "error": null,
+      "id": "expiry-equality",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1236,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "expired",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 461,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "expired",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1240,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "expiry-too-far",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 466,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "expiry-too-far",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 786470,
+      "error": null,
+      "id": "saturated-expiry",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1042515,
+      "error": null,
+      "id": "saturated-expiry",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1072,
+      "error": "InstructionError(0, Custom(7))",
+      "id": "duplicate-roles",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 311,
+      "error": "InstructionError(0, Custom(7))",
+      "id": "duplicate-roles",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "signed-noncanonical-pda",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "signed-noncanonical-pda",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 786410,
+      "error": null,
+      "id": "bump-254",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1042675,
+      "error": null,
+      "id": "bump-254",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 807650,
+      "error": null,
+      "id": "bump-253",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1070087,
+      "error": null,
+      "id": "bump-253",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 824140,
+      "error": null,
+      "id": "bump-242",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1086169,
+      "error": null,
+      "id": "bump-242",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 785036,
+      "error": null,
+      "id": "bump-255",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1041306,
+      "error": null,
+      "id": "bump-255",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 789632,
+      "error": null,
+      "id": "bump-252",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1046517,
+      "error": null,
+      "id": "bump-252",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 817980,
+      "error": null,
+      "id": "bump-246",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1079623,
+      "error": null,
+      "id": "bump-246",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 812000,
+      "error": null,
+      "id": "bump-250",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1073685,
+      "error": null,
+      "id": "bump-250",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 809687,
+      "error": null,
+      "id": "prefunded-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "prefunded-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 809687,
+      "error": null,
+      "id": "prefunded-1000",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "prefunded-1000",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 809687,
+      "error": null,
+      "id": "prefunded-15001239",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "prefunded-15001239",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 807958,
+      "error": null,
+      "id": "prefunded-15001240",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1068161,
+      "error": null,
+      "id": "prefunded-15001240",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 807958,
+      "error": null,
+      "id": "prefunded-115001240",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1068161,
+      "error": null,
+      "id": "prefunded-115001240",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 994,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "mutation-0",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 153,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "mutation-0",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-33",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-33",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-65",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-65",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-72",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-72",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-73",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-73",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-74",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-74",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-968",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-968",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-969",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-969",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-970",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-970",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-971",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-971",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-1866",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "mutation-1866",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1240,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "mutation-1867",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 466,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "mutation-1867",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1240,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "mutation-1874",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 466,
+      "error": "InstructionError(0, Custom(5))",
+      "id": "mutation-1874",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 92884,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-1875",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 17068,
+      "error": "InstructionError(0, Custom(202))",
+      "id": "mutation-1875",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 404993,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-1876",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 534843,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-1876",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 404962,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-1915",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 534576,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-1915",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 110949,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-2540",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 80862,
+      "error": "InstructionError(0, Custom(206))",
+      "id": "mutation-2540",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 491254,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-2541",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 546310,
+      "error": "InstructionError(0, Custom(202))",
+      "id": "mutation-2541",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 803976,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-2542",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1065503,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-2542",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 803945,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-2581",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1065229,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-2581",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 509932,
+      "error": "InstructionError(0, Custom(6))",
+      "id": "mutation-3206",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 611527,
+      "error": "InstructionError(0, Custom(206))",
+      "id": "mutation-3206",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 982,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-0",
+      "implementation": "Rust V1",
+      "transactionBytes": 253
+    },
+    {
+      "accepted": false,
+      "computeUnits": 71,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-0",
+      "implementation": "Lean",
+      "transactionBytes": 286
+    },
+    {
+      "accepted": false,
+      "computeUnits": 985,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 254
+    },
+    {
+      "accepted": false,
+      "computeUnits": 157,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-1",
+      "implementation": "Lean",
+      "transactionBytes": 287
+    },
+    {
+      "accepted": false,
+      "computeUnits": 985,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-73",
+      "implementation": "Rust V1",
+      "transactionBytes": 326
+    },
+    {
+      "accepted": false,
+      "computeUnits": 157,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-73",
+      "implementation": "Lean",
+      "transactionBytes": 359
+    },
+    {
+      "accepted": false,
+      "computeUnits": 985,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-970",
+      "implementation": "Rust V1",
+      "transactionBytes": 1223
+    },
+    {
+      "accepted": false,
+      "computeUnits": 157,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-970",
+      "implementation": "Lean",
+      "transactionBytes": 1256
+    },
+    {
+      "accepted": false,
+      "computeUnits": 985,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-1875",
+      "implementation": "Rust V1",
+      "transactionBytes": 2128
+    },
+    {
+      "accepted": false,
+      "computeUnits": 157,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-1875",
+      "implementation": "Lean",
+      "transactionBytes": 2161
+    },
+    {
+      "accepted": false,
+      "computeUnits": 985,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-2541",
+      "implementation": "Rust V1",
+      "transactionBytes": 2794
+    },
+    {
+      "accepted": false,
+      "computeUnits": 157,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-2541",
+      "implementation": "Lean",
+      "transactionBytes": 2827
+    },
+    {
+      "accepted": false,
+      "computeUnits": 985,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-3206",
+      "implementation": "Rust V1",
+      "transactionBytes": 3459
+    },
+    {
+      "accepted": false,
+      "computeUnits": 157,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-3206",
+      "implementation": "Lean",
+      "transactionBytes": 3492
+    },
+    {
+      "accepted": false,
+      "computeUnits": 985,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-3208",
+      "implementation": "Rust V1",
+      "transactionBytes": 3461
+    },
+    {
+      "accepted": false,
+      "computeUnits": 157,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "length-3208",
+      "implementation": "Lean",
+      "transactionBytes": 3494
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1017,
+      "error": "InstructionError(0, Custom(1))",
+      "id": "vault-owner",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 205,
+      "error": "InstructionError(0, Custom(1))",
+      "id": "vault-owner",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1039,
+      "error": "InstructionError(0, Custom(1))",
+      "id": "vault-data",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 210,
+      "error": "InstructionError(0, Custom(1))",
+      "id": "vault-data",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 806148,
+      "error": "InstructionError(0, Custom(1))",
+      "id": "payer-insufficient",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1066903,
+      "error": "InstructionError(0, Custom(1))",
+      "id": "payer-insufficient",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 995,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "readonly-vault",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 170,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "readonly-vault",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "wrong-vault",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "wrong-vault",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1006,
+      "error": "InstructionError(0, Custom(1))",
+      "id": "wrong-system",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 229,
+      "error": "InstructionError(0, IncorrectProgramId)",
+      "id": "wrong-system",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 807457,
+      "error": "InstructionError(1, InvalidInstructionData)",
+      "id": "rollback-after-init",
+      "implementation": "Rust V1",
+      "transactionBytes": 3468
+    },
+    {
+      "accepted": false,
+      "computeUnits": 1069509,
+      "error": "InstructionError(1, InvalidInstructionData)",
+      "id": "rollback-after-init",
+      "implementation": "Lean",
+      "transactionBytes": 3502
+    },
+    {
+      "accepted": false,
+      "computeUnits": 255,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "scratch-owner",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 264,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "scratch-short",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 264,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "scratch-long",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 178,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "scratch-readonly",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 67,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "duplicate-payer",
+      "implementation": "Lean",
+      "transactionBytes": 3461
+    },
+    {
+      "accepted": false,
+      "computeUnits": 67,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "duplicate-vault",
+      "implementation": "Lean",
+      "transactionBytes": 3461
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "system-writable",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 106,
+      "error": "InstructionError(0, InvalidInstructionData)",
+      "id": "missing-account",
+      "implementation": "Lean",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 21,
+      "error": "InstructionError(0, InvalidAccountData)",
+      "id": "extra-account",
+      "implementation": "Lean",
+      "transactionBytes": 3526
+    }
+  ],
+  "schema": 1,
+  "sequence": [
+    {
+      "computeUnits": 806471,
+      "id": "initialize",
+      "lean": false
+    },
+    {
+      "computeUnits": 401659,
+      "id": "initial-transfer",
+      "lean": false
+    },
+    {
+      "computeUnits": 800222,
+      "id": "rotate-operator",
+      "lean": false
+    },
+    {
+      "computeUnits": 401187,
+      "id": "retired-operator",
+      "lean": false
+    },
+    {
+      "computeUnits": 401261,
+      "id": "new-operator-transfer",
+      "lean": false
+    },
+    {
+      "computeUnits": 790037,
+      "id": "rotate-recovery",
+      "lean": false
+    },
+    {
+      "computeUnits": 390753,
+      "id": "retired-recovery",
+      "lean": false
+    },
+    {
+      "computeUnits": 780361,
+      "id": "request-recovery",
+      "lean": false
+    },
+    {
+      "computeUnits": 401110,
+      "id": "pending-transfer",
+      "lean": false
+    },
+    {
+      "computeUnits": 400989,
+      "id": "pending-rotation",
+      "lean": false
+    },
+    {
+      "computeUnits": 401044,
+      "id": "wrong-role-cancel",
+      "lean": false
+    },
+    {
+      "computeUnits": 401288,
+      "id": "cancel-recovery",
+      "lean": false
+    },
+    {
+      "computeUnits": 800300,
+      "id": "request-again",
+      "lean": false
+    },
+    {
+      "computeUnits": 2217,
+      "id": "early-completion",
+      "lean": false
+    },
+    {
+      "computeUnits": 2274,
+      "id": "complete-at-deadline",
+      "lean": false
+    },
+    {
+      "computeUnits": 401337,
+      "id": "replaced-operator",
+      "lean": false
+    },
+    {
+      "computeUnits": 401533,
+      "id": "recovered-transfer",
+      "lean": false
+    },
+    {
+      "computeUnits": 2213,
+      "id": "already-completed",
+      "lean": false
+    },
+    {
+      "computeUnits": 1069356,
+      "id": "initialize",
+      "lean": true
+    },
+    {
+      "computeUnits": 531269,
+      "id": "initial-transfer",
+      "lean": true
+    },
+    {
+      "computeUnits": 1061003,
+      "id": "rotate-operator",
+      "lean": true
+    },
+    {
+      "computeUnits": 531172,
+      "id": "retired-operator",
+      "lean": true
+    },
+    {
+      "computeUnits": 530400,
+      "id": "new-operator-transfer",
+      "lean": true
+    },
+    {
+      "computeUnits": 1046721,
+      "id": "rotate-recovery",
+      "lean": true
+    },
+    {
+      "computeUnits": 517142,
+      "id": "retired-recovery",
+      "lean": true
+    },
+    {
+      "computeUnits": 1034423,
+      "id": "request-recovery",
+      "lean": true
+    },
+    {
+      "computeUnits": 531083,
+      "id": "pending-transfer",
+      "lean": true
+    },
+    {
+      "computeUnits": 531116,
+      "id": "pending-rotation",
+      "lean": true
+    },
+    {
+      "computeUnits": 531113,
+      "id": "wrong-role-cancel",
+      "lean": true
+    },
+    {
+      "computeUnits": 531524,
+      "id": "cancel-recovery",
+      "lean": true
+    },
+    {
+      "computeUnits": 1060906,
+      "id": "request-again",
+      "lean": true
+    },
+    {
+      "computeUnits": 1629,
+      "id": "early-completion",
+      "lean": true
+    },
+    {
+      "computeUnits": 1700,
+      "id": "complete-at-deadline",
+      "lean": true
+    },
+    {
+      "computeUnits": 531777,
+      "id": "replaced-operator",
+      "lean": true
+    },
+    {
+      "computeUnits": 530925,
+      "id": "recovered-transfer",
+      "lean": true
+    },
+    {
+      "computeUnits": 1626,
+      "id": "already-completed",
+      "lean": true
+    }
+  ],
+  "sequenceSteps": 17,
+  "status": "passed",
+  "release": "0.11.0",
+  "checkedAt": "2026-12-05T14:52:03.885Z",
+  "runtime": "LiteSVM 0.18.2",
+  "transactionFormat": "Solana V1",
+  "computeLimit": 1400000,
+  "regressionCeiling": 1200000,
+  "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "compilerCommit": "02e09746138ef5d6840ce387085aa7ad2eb96b80",
+  "compilerExtension": {
+    "patch": "lean/toolchain/pda-syscall.patch",
+    "patchSha256": "e31920d689c82b311c8a2a5e43e1ebfcaa3773f8d2f7dc590feb27306bb7b575",
+    "modelSha256": "1237801f722beea83a0c66a0f59786a06c9a246c263efd7fe9bffd6eb5423e4d",
+    "modelComparisons": 17
+  },
+  "compilerOutput": "[lean-svm] Compiled Postbasis.Vault.entrypoint (sBPF v3)\n  instructions : 4060 (helpers: 37)\n  .text size   : 32480 bytes\n  .rodata size : 0 bytes\n  stack frame  : 1816 bytes (spills: 171)\n  heap alloc   : 0 bytes (zero-allocation)\n  ELF .so size : 32816 bytes\n  lower cert   : CERTIFIED (certifyLoweredProg = true)\n  opt cert     : CERTIFIED (validateOptProgram = true, 671 verified pass steps)\n  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 32816 B, 0 unverified peephole rewrites)\n  output       : ../public/downloads/postbasis_lean_vault.so",
+  "elfSha256": "98216beb8b93c73e762cb11660f72b6546c20d9ede06cd97b17bd44e94c73f66",
+  "elfBytes": 32816,
+  "heapBytes": 0,
+  "scratchBytes": 8704,
+  "maxStackFrameBytes": 1816,
+  "lifecycleRegression": {
+    "cases": 697,
+    "differentialCases": 617,
+    "maximumAcceptedComputeUnits": 1062025,
+    "record": "lean-vault-lifecycle.json"
+  },
+  "transferRegression": {
+    "cases": 299,
+    "differentialCases": 276,
+    "maximumAcceptedComputeUnits": 531675,
+    "record": "lean-vault-transfer.json"
+  },
+  "scope": "Complete Lean V1 vault execution in a local Solana VM. Canonical initialization, both real Falcon possession signatures, dust/prefunded accounts, full account/balance comparison with Rust, and a continuous 17-step lifecycle after real initialization and funding. The compiler uses a reviewable local PDA-syscall extension; the upstream revision alone does not describe this toolchain.",
+  "limitations": "Finite tests and compiler certificates are not an independent audit or a proof of all program behavior. The PDA model assumes valid mapped, non-overlapping memory; runtime memory validation and compute metering remain Agave responsibilities. Rent thresholds other than 1 or 2 fail closed.",
+  "sourceHashes": {
+    "lean/Postbasis/Initialize.lean": "426c15ad63f554cf2513e37dd5a46b5fb5159f4946b3c36d9c91041ce26a3157",
+    "lean/Postbasis/Vault.lean": "acaf9d9d6770563a7d4fa5f8e5f3200755c894c8583547002f73797231c7bc02",
+    "lean/Postbasis/PdaBindingProofs.lean": "722c1fc7b5a0eb3250a1a019727d19b48c61353c145ef95bd43d6ce415714a92",
+    "lean/toolchain/PdaRuntime.lean": "1237801f722beea83a0c66a0f59786a06c9a246c263efd7fe9bffd6eb5423e4d",
+    "lean/toolchain/pda-syscall.patch": "e31920d689c82b311c8a2a5e43e1ebfcaa3773f8d2f7dc590feb27306bb7b575",
+    "lean/Postbasis/Lifecycle.lean": "0bfa3a3ec8e67d9e29cbfbf4c6dc39d054f40e82cff23ab6ef83bb51d63dd053",
+    "lean/Postbasis/Transfer.lean": "0014b6c5dbed2d04986c068f11f155cf037502d59201f9e413d8c8ce16c2445a",
+    "lean/Postbasis/VaultAccount.lean": "ec4592bc8f4e2dd8421221c3c7ea4cd9c2de2535d9d52cceb549f02065c59fc8",
+    "lean/Postbasis/Policy.lean": "f4becb1620dbacf5f330a7c96417fc1a67858cf5b0e6795af7ea971d1fd6552f",
+    "lean/Postbasis/Crypto/BufferVerify.lean": "3c48e6c9fe08406e306b4f8663fd4fd0553b30573c0b61a260b2b45c0fe0e489",
+    "lean/Postbasis/Crypto/BufferNTT.lean": "aa8f332aa1ba28d3ecf0d5b70617e65a6c21edfca95cf99873b1136013a2c71e",
+    "lean/Postbasis/Crypto/BufferShake.lean": "fd25102f8682bbfe82e05ff1890cd38ae6ddcfe6ede873e9b085e92be51a29e9",
+    "scripts/prepare-lean-pda.mjs": "4ba92e554fd96a585d28b4f55b768940f7e74cfeae4878e1e89f7039b5596bd8",
+    "scripts/check-lean-initialize.mjs": "aa7d253fc65b19df6070d68e21abb3b6d242fe179287ac6c442774751497573e",
+    "scripts/lean-initialize-fixtures.mjs": "241f5d5aaf0359412be3df905d58956c375d2d3debbaf6052a54429549f14e38",
+    "scripts/lean-lifecycle-fixtures.mjs": "ba353db42d1d132e36a19025a87cd0e570e4f411f948b6191c73809f41ec2cfe",
+    "scripts/lean-transfer-fixtures.mjs": "aee70e33f4260501a658dc540913fb629836712bceef02f7bfa3f06b26db9e71",
+    "protocol/tests/lean_initialize.rs": "0dbed1336e9670045808eaff11b7d7470136feeab106829077b9711b9b13acc6",
+    "protocol/tests/lean_lifecycle.rs": "44f1cf70c1e5ce3c7f78acccc82e4bde9cb37ad1cd9da3d59bb72cc14b7fb1cd",
+    "protocol/tests/lean_transfer.rs": "6126336e179e3e78b776417fa76ac2f8d206f09f3453c93af4b8db62a17009bd",
+    "src/sdk.mjs": "6d3c5fb64c44d8648067b64ccaa197abc33c99c32c5abdc881d9d70f3d0dfd89",
+    "src/protocol.mjs": "0d59ec2f0d4104b35c8a23ee66f81943b675a8cc26e528c4484a9c96e96d01be",
+    "lean/fixtures/initialize/cases.json": "e65ce7e46f500b52db28d6c9fdcb6eed2509f9abcfe6113d528b48253c21c595",
+    "lean/fixtures/initialize/PdaVectors.lean": "8c8a1837c1103820dda53dd18c268f07e4914458d320bf4bfb072b355bc0a1e3",
+    "lean/fixtures/lifecycle/cases.json": "d7ec2e42c7742b750085e457dfdbfeea0c4e70e879397f08fe2d0705b9b98df6",
+    "lean/fixtures/transfer/boundaries.json": "04869ee1c66ed3edbfc8efc30d1da1ad27512d31f84312b2a62e28606c118fe6",
+    "lean/lake-manifest.json": "3eec00a60c1d9a4a4532ccb34a070f37a1d15543bc467edfec830d91c65c2e0c",
+    "Cargo.lock": "bc41128f75e8ed11d13852368a00ac43c3b2211df0a6356da1af85ea72a19332",
+    "package-lock.json": "313f917baecc863b4bec6482a8eea17f12001a76d786e9cf547de5cdf4db53ab"
+  }
+}

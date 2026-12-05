@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
-import { resolve, dirname } from 'node:path';
+import { readFile, writeFile, mkdir, stat, realpath } from 'node:fs/promises';
+import { resolve, dirname, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createKeyPairSignerFromBytes } from '@solana/kit';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { createDevnetClient, DEVNET_RPC, addressBytes, publicAddress, initializeInstruction, executeInstruction, completionInstruction, depositInstruction, jsonPublic, explorer } from '../src/devnet.mjs';
+import {withLeanTransport} from '../src/lean-transport.mjs';
 import { keygen, keyHash, actionFor, hex, unhex } from '../src/sdk.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -15,7 +16,8 @@ while (args.length) {
   if (!name?.startsWith('--') || !value) throw new Error('Options require --name value');
   options[name.slice(2)] = value;
 }
-const client = createDevnetClient(options.rpc ?? DEVNET_RPC);
+let client = createDevnetClient(options.rpc ?? DEVNET_RPC);
+if(options.scratch){if(!options.program)throw new Error('--scratch requires --program');client=withLeanTransport(client,{program:{program:options.program},scratch:options.scratch});}
 const output = resolve(options.out ?? `${root}/public/evidence/devnet.json`);
 const save = async value => { await mkdir(dirname(output), { recursive: true }); await writeFile(output, jsonPublic(value) + '\n'); };
 const publicSnapshot = s => ({ address: s.address, slot: s.contextSlot, stateHash: s.stateHash, version: s.version, nonce: s.nonce,
@@ -39,10 +41,19 @@ if (command === 'probe') {
   const binary = await readFile(resolve(options.binary ?? `${root}/target/deploy/postbasis_vault.so`));
   const binarySha256 = hex(sha256(binary));
   if (program.binarySha256 !== binarySha256) throw new Error('Deployed program bytes do not match the local binary');
+  if(options.scratch){const a=(await client.getAccount(options.scratch)).value;if(!a||a.owner!==program.program||a.executable||Buffer.from(a.data[0],'base64').length!==8704)throw new Error('Invalid Lean scratch account');}
   if (await client.balance(payer.address) < 40_000_000n) throw new Error('Payer needs at least 0.04 faucet SOL on devnet');
   const keys = [keygen(), keygen(), keygen(), keygen(), keygen()];
   const [initial, recovery, rotated, recovered, newRecovery] = keys;
-  const report = { schema: 1, release: '0.2.0', status: 'running', network: 'devnet', rpc: client.endpoint,
+  let privateDir;
+  if(options.scratch){
+    if(!options['private-state'])throw new Error('Lean validation requires --private-state outside the repository');
+    privateDir=resolve(options['private-state']);await mkdir(privateDir,{recursive:true,mode:0o700});
+    const rel=relative(await realpath(root),await realpath(privateDir));
+    if(!(rel.startsWith('../')||isAbsolute(rel))||((await stat(privateDir)).mode&0o077))throw new Error('Private state directory must be outside the repository with mode 700');
+    await writeFile(resolve(privateDir,'validation-keys.json'),jsonPublic({network:'devnet',program:program.program,payer:payer.address,keys:keys.map(k=>({publicKey:hex(k.publicKey),secretKey:hex(k.secretKey)}))}),{mode:0o600,flag:'wx'});
+  }
+  const report = { schema: 1, release: options.scratch?'0.11.0':'0.2.0', ...(options.scratch?{engine:'lean',scratch:options.scratch}:{}), status: 'running', network: 'devnet', rpc: client.endpoint,
     genesis: network.genesis, clusterVersion: network.version, startedAt: new Date().toISOString(), program,
     payer: payer.address, vault: null, recoveryDelaySlots: '100', transactions: [],
     scope: 'Faucet-funded Solana devnet lifecycle. Not mainnet, an audit, or a production custody guarantee.' };
@@ -58,6 +69,7 @@ if (command === 'probe') {
     if (!receipt.ok && (before.stateHash !== after.stateHash || before.totalLamports !== after.totalLamports)) throw new Error(`${label}: rejected action changed vault state or balance`);
     if (check) check(state, before, receipt);
     console.log(`${receipt.ok ? 'ACCEPTED' : 'REJECTED'} ${label}: ${receipt.signature}`);
+    if(options.scratch)await new Promise(resolve=>setTimeout(resolve,1500));
     return receipt;
   }
   async function signed(kind, key, fields = {}, replacement) {
@@ -69,7 +81,7 @@ if (command === 'probe') {
   try {
     const init = initializeInstruction({ program: program.program, creator: payer.address, cluster: addressBytes(network.genesis),
       salt: crypto.getRandomValues(new Uint8Array(32)), delay: 100n, expires: await client.slot() + 150n, operator: initial, recovery });
-    vault = init.vault; report.vault = vault; report.vaultExplorer = explorer(vault, 'address'); await save(report);
+    vault = init.vault; if(privateDir)await writeFile(resolve(privateDir,'validation-vault.json'),jsonPublic({program:program.program,vault,initialized:false}),{mode:0o600}); report.vault = vault; report.vaultExplorer = explorer(vault, 'address'); await save(report);
     await step('Initialize with both possession proofs', init.instruction, undefined, s => {
       assert(s.version === 1 && s.nonce === 0n && s.operatorFingerprint === keyHash(initial.publicKey) && s.recoveryFingerprint === keyHash(recovery.publicKey), 'Initialization state mismatch');
     });

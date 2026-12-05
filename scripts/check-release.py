@@ -108,9 +108,9 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     require(not list((extracted / 'public/downloads').glob('*.so'))
             and not list((extracted / 'public/downloads').glob('*.zip')),
             'archive unexpectedly embeds generated binaries or nested source packages')
-    for generator in ['lean-transfer-fixtures.mjs', 'lean-lifecycle-fixtures.mjs']:
+    for generator in ['lean-transfer-fixtures.mjs', 'lean-lifecycle-fixtures.mjs', 'lean-initialize-fixtures.mjs']:
         run(['node', 'scripts/' + generator], extracted)
-    for record_name in ['lean-transfer', 'lean-lifecycle']:
+    for record_name in ['lean-transfer', 'lean-lifecycle', 'lean-initialize']:
         record = json.loads((extracted / ('public/evidence/' + record_name + '.json')).read_text())
         for name, expected in record['sourceHashes'].items():
             require(hashlib.sha256((extracted / name).read_bytes()).hexdigest() == expected,
@@ -120,14 +120,14 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     require((pages, references) == (rebuilt_pages, rebuilt_references), 'rebuilt website reference coverage differs')
     with ZipFile(extracted / f'public/downloads/postbasis-v{VERSION}-source.zip') as rebuilt:
         for name in ['postbasis_vault.so', 'postbasis_lean_probe.so',
-                     'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so', 'postbasis_lean_lifecycle.so']:
+                     'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so', 'postbasis_lean_lifecycle.so', 'postbasis_lean_vault.so']:
             expected = (ROOT / 'public/downloads' / name).read_bytes()
             require((extracted / 'dist/downloads' / name).read_bytes() == expected,
                     f'rebuilt website binary differs: {name}')
             require(rebuilt.read('postbasis/artifacts/' + name) == expected,
                     f'rebuilt archive binary differs: {name}')
 
-    binary = extracted / 'public/downloads/postbasis_lean_lifecycle.so'
+    binary = extracted / 'public/downloads/postbasis_lean_vault.so'
     original = binary.read_bytes()
     altered = bytearray(original)
     altered[-1] ^= 1
@@ -138,14 +138,14 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     binary.write_bytes(original[:-1])
     run(['node', 'scripts/release-artifacts.mjs'], extracted, 'binary size differs from evidence')
     binary.unlink()
-    (extracted / 'artifacts/postbasis_lean_lifecycle.so').unlink()
+    (extracted / 'artifacts/postbasis_lean_vault.so').unlink()
     run(['node', 'scripts/release-artifacts.mjs'], extracted, 'release binary is missing')
     binary.write_bytes(original)
-    record_path = extracted / 'public/evidence/lean-lifecycle.json'
+    record_path = extracted / 'public/evidence/lean-initialize.json'
     record = json.loads(record_path.read_text())
     record['status'] = 'failed'
     record_path.write_text(json.dumps(record))
     run(['node', 'scripts/release-artifacts.mjs'], extracted, 'evidence has not passed')
 
 print(f'PASS release archive rebuild; {pages} pages, {references} local references, '
-      'five identical binaries and five artifact rejection checks.')
+      'six identical binaries and five artifact rejection checks.')

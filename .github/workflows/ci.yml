@@ -96,3 +96,5 @@ jobs:
         run: node scripts/check-lean-transfer.mjs
       - name: Check authenticated Lean lifecycle and shared transfer regression
         run: node scripts/check-lean-lifecycle.mjs
+      - name: Check complete Lean initialization, compiler extension and regressions
+        run: node scripts/check-lean-initialize.mjs

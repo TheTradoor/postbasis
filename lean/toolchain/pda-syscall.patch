@@ -1,0 +1,77 @@
+diff --git a/LeanSVM/Compiler/CompileProofs.lean b/LeanSVM/Compiler/CompileProofs.lean
+index e65b001..3e68880 100644
+--- a/LeanSVM/Compiler/CompileProofs.lean
++++ b/LeanSVM/Compiler/CompileProofs.lean
+@@ -19,6 +19,7 @@
+        `[propext, Classical.choice, Quot.sound]`.
+ -/
+ import LeanSVM.Runtime
++import LeanSVM.PdaRuntime
+ import LeanSVM.Compiler.ProgramRefinement
+ 
+ namespace LeanSVM.Compiler.CompileProofs
+@@ -140,6 +141,10 @@ def solanaSyscallSem : IRSyscallSem SvmMeta where
+       match sysSetReturnData args.1 args.2.1 s with
+       | .ok () s' => some (0, s'.mem, s'.toMeta)
+       | .err _ _  => none
++    | "sol_try_find_program_address" =>
++      match sysTryFindProgramAddress args.1 args.2.1 args.2.2.1 args.2.2.2.1 args.2.2.2.2 s with
++      | .ok rc s' => some (rc, s'.mem, s'.toMeta)
++      | .err _ _ => none
+     | "sol_invoke_signed_c" =>
+       match sysInvokeSignedC args.1 args.2.1 args.2.2.1 args.2.2.2.1 args.2.2.2.2 s with
+       | .ok rc s' => some (rc, s'.mem, s'.toMeta)
+diff --git a/LeanSVM/Compiler/Lower.lean b/LeanSVM/Compiler/Lower.lean
+index c7295b9..0c2831e 100644
+--- a/LeanSVM/Compiler/Lower.lean
++++ b/LeanSVM/Compiler/Lower.lean
+@@ -15,6 +15,7 @@ import Lean
+ import Lean.Compiler.LCNF.Basic
+ import Lean.Compiler.LCNF.PhaseExt
+ import LeanSVM.Runtime
++import LeanSVM.PdaRuntime
+ import LeanSVM.Compiler.IR
+ import Std.Data.HashMap
+ 
+@@ -798,7 +799,7 @@ def hardwareIntrinsicRuntimeArity? : Name → Option Nat
+   | ``LeanSVM.sysLogComputeUnits => some 0
+   | ``LeanSVM.sysMemcpy | ``LeanSVM.sysMemset | ``LeanSVM.sysSha256 => some 3
+   | ``LeanSVM.sysMemcmp => some 4
+-  | ``LeanSVM.sysLog64 | ``LeanSVM.sysInvokeSignedC => some 5
++  | ``LeanSVM.sysLog64 | ``LeanSVM.sysInvokeSignedC | ``LeanSVM.sysTryFindProgramAddress => some 5
+   | _ => none
+ 
+ /-- Lower saturating unsigned narrowing (`UInt{32,16,8}.ofNatTruncate`):
+@@ -1011,6 +1012,15 @@ private def tryLowerPrimitiveBody (baseName : Name) (isRedArg : Bool) (vals nonE
+     let r1 ← valToReg (vals.getD 1 .erased)
+     emit (.syscall none "sol_set_return_data" #[r0, r1])
+     return some (.ctorVal 0 #[.erased, .erased])
++  | ``LeanSVM.sysTryFindProgramAddress =>
++    let r0 ← valToReg (vals.getD 0 .erased)
++    let r1 ← valToReg (vals.getD 1 .erased)
++    let r2 ← valToReg (vals.getD 2 .erased)
++    let r3 ← valToReg (vals.getD 3 .erased)
++    let r4 ← valToReg (vals.getD 4 .erased)
++    let res ← freshVReg
++    emit (.syscall (some res) "sol_try_find_program_address" #[r0, r1, r2, r3, r4])
++    return some (.ctorVal 0 #[.reg res, .erased])
+   | ``LeanSVM.sysInvokeSignedC =>
+     let r0 ← valToReg (vals.getD 0 .erased)
+     let r1 ← valToReg (vals.getD 1 .erased)
+@@ -1256,6 +1266,7 @@ private partial def codeMayFail (env : Environment) (c : Code .pure)
+         let (baseName, _) := stripRedArg n
+         if baseName == ``LeanSVM.SvmStep.err || baseName == ``LeanSVM.SolanaM.fail ||
+            baseName == ``LeanSVM.SolanaM.require || baseName == ``LeanSVM.sysInvokeSignedC ||
++           baseName == ``LeanSVM.sysTryFindProgramAddress ||
+            baseName == ``Nat.add || baseName == ``Nat.mul then
+           true
+         else if baseName == ``LeanSVM.SvmStep.ok || isCtor env baseName then
+@@ -1344,7 +1355,7 @@ private partial def containsSyscall (c : Code .pure) : Bool :=
+     let hit := match d.value with
+       | .const n _ _ _ =>
+         let (baseName, _) := stripRedArg n
+-        baseName == ``LeanSVM.sysGetClock || baseName == ``LeanSVM.sysSha256 || baseName == ``LeanSVM.sysInvokeSignedC
++        baseName == ``LeanSVM.sysGetClock || baseName == ``LeanSVM.sysSha256 || baseName == ``LeanSVM.sysInvokeSignedC || baseName == ``LeanSVM.sysTryFindProgramAddress
+       | _ => false
+     hit || containsSyscall k
+   | .jp d k => containsSyscall d.value || containsSyscall k

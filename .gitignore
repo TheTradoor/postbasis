@@ -16,3 +16,5 @@ lean/fixtures/lifecycle/
 
 # Source packages are reproducible release output; retain earlier tracked releases.
 /public/downloads/*-source.zip
+
+/lean/fixtures/initialize/

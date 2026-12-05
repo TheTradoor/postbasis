@@ -1,8 +1,10 @@
+import {withLeanTransport} from './lean-transport.mjs';
 import { generateKeyPairSigner, isAddress } from '@solana/kit';
 import { createDevnetClient, addressBytes, initializeInstruction, executeInstruction, completionInstruction, depositInstruction, DEVNET_GENESIS, publicAddress } from './devnet.mjs';
 import { encryptSessionBackup, decryptSessionBackup, serializeSession, validateRestoredSession } from './session-backup.mjs';
 import { keygen, keyHash, actionFor, hex, deriveVault } from './sdk.mjs';
 export function createVaultController({client = createDevnetClient(), generatePayer = () => generateKeyPairSigner(true), generateKey = keygen, progress = () => {}} = {}) {
+const baseClient=client;
 let config, payer, ownedVault, initialKeys, salt, unknown = null, lastAction = null;
 let observedSlot = 0n, backedUpKeys = 0, backupCreatedAt = null, backedUpUnknown = null, preparation = null, restoration = null;
 let sessionVault = null, keyCoverage = null;
@@ -84,7 +86,7 @@ async function record(instruction,label) {
 async function handle(type,payload) {
   if (unknown && !['boot','refresh','resolve','backup'].includes(type)) throw new Error('Resolve the pending transaction before starting another action.');
   if (!['boot','refresh','resolve','backup','cancelPrepared'].includes(type)) lastAction=null;
-  if (type==='boot') { config=payload.config; return snapshot(config.vault); }
+  if (type==='boot') { config=payload.config; client=config.engine==='lean'?withLeanTransport(baseClient,config):baseClient; return snapshot(config.vault); }
   if (type==='refresh') return snapshot(payload.vault??ownedVault??config.vault);
   if (type==='backup') {
     if(!payer)throw new Error('Start or restore a session before creating a backup.');

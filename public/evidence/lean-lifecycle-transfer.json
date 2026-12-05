@@ -5540,8 +5540,8 @@
   ],
   "schema": 1,
   "status": "passed",
-  "release": "0.10.0",
-  "checkedAt": "2026-12-05T14:12:11.165Z",
+  "release": "0.11.0",
+  "checkedAt": "2026-12-05T14:51:37.976Z",
   "elfSha256": "d8d0bb82e12975c729a7281619e05612337f5bdcd190869a8ba1939b1b6c1f71",
   "scope": "The existing 299-case transfer regression executed against the combined lifecycle ELF, using the same fixtures and assertions."
 }

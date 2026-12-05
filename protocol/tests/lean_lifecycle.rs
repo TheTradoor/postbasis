@@ -128,7 +128,7 @@ impl Harness {
         let mut lean = rust.clone();
         lean.add_program_from_file(
             program,
-            root().join("public/downloads/postbasis_lean_lifecycle.so"),
+            root().join(std::env::var("POSTBASIS_LIFECYCLE_ELF").unwrap_or_else(|_|"public/downloads/postbasis_lean_lifecycle.so".into())),
         )
         .unwrap();
         Self {
@@ -590,7 +590,7 @@ fn authenticated_lifecycle_matches_rust_and_sdk() {
         "sequenceSteps":h.f["sequence"].as_array().unwrap().len(),"signedBoundaryFixtures":cases.len(),
         "maximumAcceptedComputeUnits":maximum,"results":rows});
     fs::write(
-        root().join("public/evidence/lean-lifecycle.json"),
+        root().join(std::env::var("POSTBASIS_LIFECYCLE_RECORD").unwrap_or_else(|_|"public/evidence/lean-lifecycle.json".into())),
         serde_json::to_string_pretty(&record).unwrap() + "\n",
     )
     .unwrap();

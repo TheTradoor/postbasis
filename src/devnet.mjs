@@ -142,6 +142,12 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
     return { program, programData, deploymentSlot: u64(data, 4), upgradeAuthority: data[12] ? publicAddress(data.slice(13, 45)) : null,
       binaryBytes: data.length - 45, binarySha256: hex(sha256(data.slice(45))), checkedAt: new Date().toISOString() };
   }
+  function transactionReceipt(signature, transaction, confirmation) {
+    return { signature, explorer: explorer(signature), slot: transaction.slot, confirmation,
+      ok: transaction.meta.err === null, error: transaction.meta.err, feeLamports: transaction.meta.fee,
+      computeUnits: transaction.meta.computeUnitsConsumed ?? null, logs: transaction.meta.logMessages ?? [],
+      blockTime: transaction.blockTime, observedAt: new Date().toISOString() };
+  }
   async function confirm(signature, lastValidBlockHeight) {
     try {
     const deadline = Date.now() + Math.min(timeoutMs, policy.remaining());
@@ -150,10 +156,7 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
       const status = value[0];
       if (status && ['confirmed', 'finalized'].includes(status.confirmationStatus)) {
         const transaction = await call(rpc.getTransaction(signature, { encoding: 'json', commitment: 'confirmed', maxSupportedTransactionVersion: 1 }));
-        if (transaction?.meta) return { signature, explorer: explorer(signature), slot: transaction.slot, confirmation: status.confirmationStatus,
-          ok: transaction.meta.err === null, error: transaction.meta.err, feeLamports: transaction.meta.fee,
-          computeUnits: transaction.meta.computeUnitsConsumed ?? null, logs: transaction.meta.logMessages ?? [],
-          blockTime: transaction.blockTime, observedAt: new Date().toISOString() };
+        if (transaction?.meta) return transactionReceipt(signature, transaction, status.confirmationStatus);
       }
       if (!status && lastValidBlockHeight !== undefined && await call(rpc.getBlockHeight({ commitment: 'confirmed' })) > lastValidBlockHeight) {
         const error = new Error('Blockhash expired without a confirmed receipt. Check the signature and vault before retrying.');
@@ -177,7 +180,9 @@ export function createDevnetClient(endpoint = DEVNET_RPC, { rpc: injectedRpc, po
     const height=await call(rpc.getBlockHeight({commitment:'finalized'}));
     if(height<=BigInt(lastValidBlockHeight)) return {status:'confirmed',receipt:await confirm(signature,BigInt(lastValidBlockHeight))};
     const transaction=await call(rpc.getTransaction(signature,{encoding:'json',commitment:'finalized',maxSupportedTransactionVersion:1}));
-    if(transaction) return {status:'confirmed',receipt:await confirm(signature,BigInt(lastValidBlockHeight))};
+    if(transaction?.meta) return {status:'confirmed',receipt:transactionReceipt(signature,transaction,'finalized')};
+    if(transaction) throw Object.assign(new Error('Finalized transaction metadata is unavailable. Keep the original signature pending.'),
+      {signature,outcome:'unknown',lastValidBlockHeight:BigInt(lastValidBlockHeight)});
     return {status:'expired-unobserved',signature,finalizedBlockHeight:height,contextSlot:await call(rpc.getSlot({commitment:'finalized'})),checkedAt:new Date().toISOString()};
   }
   async function submit(instruction, payer, { expectedErrorCode, onPrepared = () => {} } = {}) {

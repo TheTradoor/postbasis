@@ -85,3 +85,29 @@ test('expired submissions are reconciled only after finalized expiry and a missi
   assert.equal(result.status,'expired-unobserved');assert.equal(result.contextSlot,200n);
   assert.deepEqual(calls,['finalized','finalized','finalized']);
 });
+
+for(const failed of [false,true])test(`finalized receipt survives a missing status-cache entry, failure=${failed}`,async()=>{
+  let statusReads=0,sends=0;
+  const failure=failed?{InstructionError:[0,{Custom:6}]}:null;
+  const client=createDevnetClient(undefined,{rpc:{
+    getGenesisHash:()=>({send:async()=>DEVNET_GENESIS}),
+    getSignatureStatuses:()=>({send:async()=>{statusReads++;return{value:[null]};}}),
+    getBlockHeight:()=>({send:async()=>101n}),
+    getTransaction:(_,config)=>({send:async()=>{assert.equal(config.commitment,'finalized');return{slot:88n,blockTime:0n,meta:{err:failure,fee:5000n,computeUnitsConsumed:123n,logMessages:['recorded']}};}}),
+    sendTransaction:()=>{sends++;},
+  }});
+  const result=await client.reconcile('original-signature',100n);
+  assert.equal(result.status,'confirmed');assert.equal(result.receipt.confirmation,'finalized');
+  assert.equal(result.receipt.signature,'original-signature');assert.equal(result.receipt.ok,!failed);
+  assert.deepEqual(result.receipt.error,failure);assert.equal(result.receipt.computeUnits,123n);
+  assert.equal(statusReads,1);assert.equal(sends,0);
+});
+test('a finalized transaction without execution metadata remains pending',async()=>{
+  const client=createDevnetClient(undefined,{rpc:{
+    getGenesisHash:()=>({send:async()=>DEVNET_GENESIS}),
+    getSignatureStatuses:()=>({send:async()=>({value:[null]})}),
+    getBlockHeight:()=>({send:async()=>101n}),
+    getTransaction:()=>({send:async()=>({slot:88n,meta:null})}),
+  }});
+  await assert.rejects(()=>client.reconcile('original-signature',100n),e=>e.outcome==='unknown'&&e.signature==='original-signature'&&e.lastValidBlockHeight===100n);
+});
