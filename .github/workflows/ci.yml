@@ -41,6 +41,7 @@ jobs:
           node scripts/pages.mjs
           python3 scripts/package-source.py
           npm run build
+          npm run check:release
 
   authority-model:
     runs-on: ubuntu-latest
