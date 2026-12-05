@@ -77,3 +77,7 @@ The next milestone is a bounded memory representation and an efficient polynomia
 - [FIPS 202](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf)
 - [Locked Rust verifier source](https://docs.rs/crate/solana-falcon512/0.2.1/source/src/)
 - [Noble post-quantum 0.7.1](https://github.com/paulmillr/noble-post-quantum/tree/0.7.1)
+
+## v0.8.0 implementation update
+
+The native reference remains intact. A separate fixed-memory implementation now compiles to sBPF and is checked in the local runtime against these public fixtures. See [the buffer-verifier guide](lean-buffer-verifier.md) for measurements and limitations. Custody integration and independent review remain open.
