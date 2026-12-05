@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "release": "0.7.0",
+  "release": "0.8.0",
   "status": "passed",
-  "checkedAt": "2026-12-04T16:13:18.148Z",
+  "checkedAt": "2026-12-05T02:48:29.612Z",
   "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "compilerCommit": "02e09746138ef5d6840ce387085aa7ad2eb96b80",
   "sourceHashes": {
@@ -11,7 +11,7 @@
     "lean/Postbasis/Probe.lean": "8aead6dfb6bfa96da377097a68594e01701f5d7bda9321f503f96816e80b921a",
     "lean/Postbasis.lean": "cc8e2f80e0cf52c1c0d312cb8f1987943f9196db0f6eb45dc45b93acf87fab04",
     "lean/Vectors.lean": "3bce7b830e6f3c4364196e720a177ae4a0fa4f0f4b29d42d225f1b326d724545",
-    "lean/lakefile.toml": "81997e6003267909d599b7a801379cfd9f751cee8ea9bd57849792ef2eec4130",
+    "lean/lakefile.toml": "755f61f1fd557659a7b7a4b36e889a24a7e5e3d92b0bfd8a6b5090fa4badc252",
     "lean/lake-manifest.json": "3eec00a60c1d9a4a4532ccb34a070f37a1d15543bc467edfec830d91c65c2e0c",
     "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
   },

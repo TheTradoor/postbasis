@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "release": "0.7.0",
+  "release": "0.8.0",
   "status": "passed",
-  "checkedAt": "2026-12-04T16:13:10.742Z",
+  "checkedAt": "2026-12-05T02:49:15.685Z",
   "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "passed": 2698,
   "counts": {
@@ -14,7 +14,7 @@
   "nobleValidSignatures": 16,
   "accepted": 393,
   "rejected": 2305,
-  "nativeProcessMs": 401,
+  "nativeProcessMs": 440,
   "sourceHashes": {
     "lean/Postbasis/Crypto/Shake256.lean": "3c7a6dccaed664ceab7fac721f777a8afc05aad6fc0a72e24f2f3efb130a94e7",
     "lean/Postbasis/Crypto/FalconCodec.lean": "fe29f73b913d88187f085787dbbd002c8d414ceaa135b691756e891f1c2f3c00",
@@ -25,7 +25,7 @@
     "protocol/examples/crypto_codec_oracle.rs": "1579809af868161f33332e5422feebbf9cdb2b9a89f7c4ebda02576ee2ec0d96",
     "protocol/Cargo.toml": "743d12081cbf02ed4e9cf606a8e62d5029142a80e7fac25513b77ea6ef9f33e6",
     "Cargo.lock": "bc41128f75e8ed11d13852368a00ac43c3b2211df0a6356da1af85ea72a19332",
-    "package-lock.json": "8711ef957130789a0c4e352078f44eca812a6d666f316f11ed2d4e8f7b57d0ea"
+    "package-lock.json": "8abb2b141477d2baa3b52f6beded130ff6d9655db036c5f0a822449967184f9e"
   },
   "fixtureSha256": "e8aa1d4425e286217ab1991e1a511800a7464e38c1e5bfc8cbd14a195dd87c98",
   "oracle": {
