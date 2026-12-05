@@ -1,0 +1,225 @@
+{
+  "release": "0.14.0",
+  "status": "passed",
+  "completedAt": "2026-12-05T19:35:49.934Z",
+  "sourceCommit": "dbef3a69c5f8b4bee31572ba6f7eda8303b4fdb0",
+  "runUrl": "https://github.com/TheTradoor/postbasis/actions/runs/47560028305",
+  "rpc": "simulated",
+  "profiles": 2,
+  "physicalDevices": false,
+  "playwright": "1.65.2",
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "159.0.8154.6",
+      "status": "passed",
+      "durationMs": 237482,
+      "checkpoints": [
+        {
+          "name": "separate persistent storage and one key per worker",
+          "durationMs": 16395
+        },
+        {
+          "name": "enrollment, expired approval renewal and deposit",
+          "durationMs": 35084
+        },
+        {
+          "name": "browser restart, wrong password and wrong role never submit",
+          "durationMs": 8116
+        },
+        {
+          "name": "delayed recovery, expiry, stale proof and completion",
+          "durationMs": 45448
+        },
+        {
+          "name": "retired authority cannot withdraw",
+          "durationMs": 6318
+        },
+        {
+          "name": "ordinary operator rotation and recovery-key rotation",
+          "durationMs": 53663
+        },
+        {
+          "name": "pending recovery cancellation restores withdrawals",
+          "durationMs": 40988
+        },
+        {
+          "name": "response loss, encrypted restore and exactly-once reconciliation",
+          "durationMs": 17025
+        },
+        {
+          "name": "RPC outage preserves the restored role and blocks submission",
+          "durationMs": 14381
+        },
+        {
+          "name": "mobile layout and no application errors",
+          "durationMs": 15
+        }
+      ]
+    },
+    {
+      "name": "firefox",
+      "version": "159.0",
+      "status": "passed",
+      "durationMs": 240075,
+      "checkpoints": [
+        {
+          "name": "separate persistent storage and one key per worker",
+          "durationMs": 17029
+        },
+        {
+          "name": "enrollment, expired approval renewal and deposit",
+          "durationMs": 34774
+        },
+        {
+          "name": "browser restart, wrong password and wrong role never submit",
+          "durationMs": 8830
+        },
+        {
+          "name": "delayed recovery, expiry, stale proof and completion",
+          "durationMs": 45117
+        },
+        {
+          "name": "retired authority cannot withdraw",
+          "durationMs": 7436
+        },
+        {
+          "name": "ordinary operator rotation and recovery-key rotation",
+          "durationMs": 53145
+        },
+        {
+          "name": "pending recovery cancellation restores withdrawals",
+          "durationMs": 42504
+        },
+        {
+          "name": "response loss, encrypted restore and exactly-once reconciliation",
+          "durationMs": 17315
+        },
+        {
+          "name": "RPC outage preserves the restored role and blocks submission",
+          "durationMs": 13669
+        },
+        {
+          "name": "mobile layout and no application errors",
+          "durationMs": 39
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "status": "passed",
+      "durationMs": 241777,
+      "checkpoints": [
+        {
+          "name": "separate persistent storage and one key per worker",
+          "durationMs": 16700
+        },
+        {
+          "name": "enrollment, expired approval renewal and deposit",
+          "durationMs": 34374
+        },
+        {
+          "name": "browser restart, wrong password and wrong role never submit",
+          "durationMs": 9069
+        },
+        {
+          "name": "delayed recovery, expiry, stale proof and completion",
+          "durationMs": 46697
+        },
+        {
+          "name": "retired authority cannot withdraw",
+          "durationMs": 6980
+        },
+        {
+          "name": "ordinary operator rotation and recovery-key rotation",
+          "durationMs": 53681
+        },
+        {
+          "name": "pending recovery cancellation restores withdrawals",
+          "durationMs": 42560
+        },
+        {
+          "name": "response loss, encrypted restore and exactly-once reconciliation",
+          "durationMs": 17036
+        },
+        {
+          "name": "RPC outage preserves the restored role and blocks submission",
+          "durationMs": 14480
+        },
+        {
+          "name": "mobile layout and no application errors",
+          "durationMs": 48
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "separate persistent storage and one key per worker",
+    "enrollment, expired approval renewal and deposit",
+    "browser restart, wrong password and wrong role never submit",
+    "delayed recovery, expiry, stale proof and completion",
+    "retired authority cannot withdraw",
+    "ordinary operator rotation and recovery-key rotation",
+    "pending recovery cancellation restores withdrawals",
+    "response loss, encrypted restore and exactly-once reconciliation",
+    "RPC outage preserves the restored role and blocks submission",
+    "mobile layout and no application errors"
+  ],
+  "scope": "Production UI, worker, signatures, wire serialization, account decoding and encrypted file exchange. The RPC fixture applies the JavaScript reference model; it does not execute SBF or broadcast transactions.",
+  "corrections": [
+    {
+      "runUrl": "https://github.com/TheTradoor/postbasis/actions/runs/47558132530",
+      "detail": "Firefox and WebKit completed; report export used an incorrect path. Corrected report paths and bounded individual browser waits."
+    },
+    {
+      "runUrl": "https://github.com/TheTradoor/postbasis/actions/runs/47558945591",
+      "detail": "Chromium exposed an asynchronous file-read race: the old review could be checked before import completed, then cleared. File reads now lock the UI immediately, and tests await the completed import notice with an injected file-read delay."
+    }
+  ],
+  "sourceHashes": {
+    "package-lock.json": "01fd418e76a34d6420d8bb31a675d58221010905533d7b312acb8d1bd9becf02",
+    "package.json": "5812853949a2a4469e950a00b74dc9842fdb96a2e39974841dbfc44ac72f199a",
+    "public/devices.css": "292563a15ac838e83532d5268753a625945d809994e4c9e7c9917c1e10c455c9",
+    "scripts/build.mjs": "4100d731b75d3f3590c016a39c0224d0f731447cc5ad989867bec3713d7a0afb",
+    "src/approval-window.mjs": "c954f48be7cf30301e62d542b9fcbe6f3e7e6c6265ab2e79f28151db9339e389",
+    "src/ascii.mjs": "a8aae3b14cd3d0a6288c0aeb74bb3ec5f76827637f67f2da4ad198e2166763cc",
+    "src/authority-field.mjs": "515af6f2b93144df99785d76d4381e4bb1d88188c53110d7858c0332aa31494b",
+    "src/device-guidance.mjs": "84ab6c4cba3037a565d616ba391bd7e7a76469c83d62373d52bb771cddb1901d",
+    "src/devices.mjs": "020724e0aa663f4da94704fe2a0cdbae114d85320947531fb5958459b46b8773",
+    "src/devnet.mjs": "0963eb63610b3b5559121002b358162b326c8870a6739efb6be6713ee60a3f3b",
+    "src/lab-worker.mjs": "60fbbaafc0b03d90e0d69d096999724c193f01105729ea740da87500ac474342",
+    "src/lab.mjs": "deaae5fe11d47b20f5fd32df84760738ec5a814c60428d599201ded1b62716c3",
+    "src/lean-evidence.mjs": "8ae669fc9b50e0697603057fa620b2f5a269f2295c16420f10ac07d473cb99a8",
+    "src/lean-transport.mjs": "d784d7dd6900e7a0472a85c3885d282399a9300f55847b19bea41e7592090264",
+    "src/protocol.mjs": "0d59ec2f0d4104b35c8a23ee66f81943b675a8cc26e528c4484a9c96e96d01be",
+    "src/recovery-monitor.mjs": "678db3638be96dd83990fee6ab3a716ae76b79cc0c5f0fcb9b9d933cf92a0567",
+    "src/recovery-replay.mjs": "7dab3004e7a40f1ee7547e4a20ef2714aca7110a1dcce5254864a13e6ffb1308",
+    "src/role-controller.mjs": "b7458918cdaceeaf0e0a2454a2a70a47475edb9cb76ca38d86fe9ba0d715c5b9",
+    "src/role-protocol.mjs": "64a8b8274f40b51afaa6b3006b59a42a4afb931c4547a626439e0e34982101af",
+    "src/role-worker-policy.mjs": "0323b570a4dab08c31004b77b35dfec31cbfab33e85e5b770692868906a67f4a",
+    "src/role-worker.mjs": "ce74e412fe09d63ee8ca0aa26eee0f0cfceb733bab35b337249dce8542eaefb9",
+    "src/rpc-policy.mjs": "2eb5308eb35d7e1b12fa6b88eaa5a91e5b1b3a3b429ce4c7b08c873c31988df5",
+    "src/scenarios.mjs": "49a472a93daac0386789395cd7996dad7878ba747526ff84f270a02bb6b64d14",
+    "src/sculpture.mjs": "32cf520a91ac9232a4541b15c84403b4551ec3aa67bfa0d964cbe72e13ba9168",
+    "src/sdk.mjs": "6d3c5fb64c44d8648067b64ccaa197abc33c99c32c5abdc881d9d70f3d0dfd89",
+    "src/session-backup.mjs": "725058e906990f6566fbfbdff0cdb925b46c9c0cfa9d95f8678f4ace762ea262",
+    "src/signal-model.mjs": "cf0c433e47a7632a48d4500e4ad338064f4c4de01f9aa13c087551848b00b27b",
+    "src/signal-worker.mjs": "5926a81ed88f7153be53b67926b014ff3610934150f95b2f0045cadccc54b1f4",
+    "src/signal.mjs": "811e5ed59608d108436362c5ed114ec2a738e1fc97c7e9f9b63c6b4b61b8c1ca",
+    "src/site.mjs": "7f9d7a0a3d9ef01a5a9c4d191670cfd5cc5d12d1a395cd0e007affbb7877feda",
+    "src/vault-controller.mjs": "4f0d9dbefeb6b56577cca92fc0432145e47329b33b9197d8a526f74b02a474d4",
+    "src/vault-worker.mjs": "4ae945fe6e7fa21a58566cf0f646ac4a481baf3151cf3b7f5b9d56de9db2b7ac",
+    "src/vault.mjs": "f1a8e41f3c6f6c4b9244496384017e3289d1d6dd8181bb3d2efccd66398e09c1",
+    "tests/browser/automation/lifecycle.spec.mjs": "e972dc5c609f593d4e365068e571cb1cf4604a6b4a3546aae5cc1322c75af2cc",
+    "tests/browser/automation/package-lock.json": "ad747d98652b273f62d9a47aeabd4b088308694d2bd67f98367b7e548d8ef0a8",
+    "tests/browser/automation/package.json": "eb6f39ab098004cdc196f80b1befa13999ee209528f3f3b4a3ebc3c18b3836c0",
+    "tests/browser/automation/playwright.config.mjs": "8c24756963d16e4c5fe54452da8776d378b1b11d62ad4bb1eccfcdeeb9b3542e",
+    "tests/browser/rpc-fixture.mjs": "b53b1d9479bf15cec11c82684f136360c6ef62fa639fef4fdac5141609d87f15"
+  },
+  "bundleHashes": {
+    "devices.js": "9c5d248a00a635bde01e93c47c6a017bb7a307ec19e9c3685966c83fe51a0995",
+    "role-worker.js": "29f3760a69b1285949ac135118086ab8a9c82c5de4f82d6cc79709a011201e34"
+  },
+  "deviceTemplateSha256": "b7462ee981fc3df483ebb5898ff9eb1f955730fe23bbd5f2be637cadf559bb3c"
+}

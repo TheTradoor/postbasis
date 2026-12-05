@@ -16,11 +16,12 @@ The lifecycle checks:
 2. Enrollment expiry, fresh approval for the same vault, initialization and deposit.
 3. A browser restart that loses the in-memory role while retaining only an explicit non-secret test sentinel. Wrong passwords and wrong selected roles install no role and send no transaction.
 4. Recovery to a new operator, replacement expiry, renewal for the same key and nonce, rejection of the old proof, the enforced delay, and completion.
-5. Retired operator refusal, ordinary operator rotation and recovery-key rotation.
-6. Withdrawal refusal during pending recovery and cancellation by the active operator.
-7. Applied transaction with a lost acknowledgement, updated encrypted backup, browser restart, restore, and reconciliation of the exact original signature with one send only.
-8. RPC outage, preserved role, disabled writes, restored connectivity, and withdrawal of the remaining simulated balance.
-9. A 390-pixel viewport without horizontal overflow, no uncaught application errors, no unexpected network requests, zero final spendable balance and no pending recovery.
+5. Retired operator refusal.
+6. Ordinary operator rotation and recovery-key rotation.
+7. Withdrawal refusal during pending recovery and cancellation by the active operator.
+8. Applied transaction with a lost acknowledgement, updated encrypted backup, browser restart, restore, and reconciliation of the exact original signature with one send only.
+9. RPC outage, preserved role, disabled writes, restored connectivity, and withdrawal of the remaining simulated balance.
+10. A 390-pixel viewport without horizontal overflow, no uncaught application errors, no unexpected network requests, zero final spendable balance and no pending recovery.
 
 Two browser profiles are not two physical devices. The suite does not test extensions, a compromised OS, offline custody, hardware wallets, iOS Safari or Android Chrome. WebKit coverage is engine coverage, not a claim of testing Safari on an Apple device.
 
