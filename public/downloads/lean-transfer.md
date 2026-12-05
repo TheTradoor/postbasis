@@ -85,6 +85,8 @@ node scripts/check-lean-transfer.mjs
 
 The command verifies the hash of the existing Rust reference binary, builds the Lean adapter with `--certify`, generates the additional public fixtures, runs the local VM suite and writes `public/evidence/lean-transfer.json`. That record includes source hashes, binary hashes, compiler output, per-case compute, transaction sizes and successful account transitions. Deterministic fixture keys are public test material and must never hold real funds.
 
+In a GitHub checkout or extracted source package, the reference binary may be under `artifacts/postbasis_vault.so`. The checker verifies its pinned SHA-256 before restoring the download path used by the test harness. It never substitutes a newly built or unverified binary.
+
 ## Remaining gates
 
 Authenticated Lean initialization and the full key lifecycle must precede a separate devnet deployment. Their complete compute costs and transaction limits must be measured. Independent cryptographic and program review, account lifecycle and scratch ownership review, signing-device security and upgrade governance remain outstanding. This work does not establish a cryptographic security proof, full Rust/Lean equivalence, or production custody readiness.
