@@ -31,7 +31,7 @@
   "runtime": "LiteSVM 0.18.2",
   "schema": 1,
   "scope": "Separate diagnostic instructions on one public fixture, each including adapter overhead. Components are not additive and exclude vault policy and account operations.",
-  "release": "0.8.1",
-  "checkedAt": "2026-12-05T08:38:27.845Z",
+  "release": "0.9.0",
+  "checkedAt": "2026-12-05T09:52:06.769Z",
   "elfSha256": "6d50a7ab63b10a3c06a6ebef4f31524541836a8e846bfac1185cf6eb1f9494a7"
 }

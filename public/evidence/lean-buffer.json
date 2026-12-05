@@ -52907,12 +52907,12 @@
     "logs": [
       "Program ComputeBudget111111111111111111111111111111 invoke [1]",
       "Program ComputeBudget111111111111111111111111111111 success",
-      "Program 111qxZYJ3VzBZqvrCDn2vHDtMBGYBNmZmYuKYA4ZiK invoke [1]",
-      "Program 111qxZYJ3VzBZqvrCDn2vHDtMBGYBNmZmYuKYA4ZiK consumed 516835 of 1399850 compute units",
-      "Program 111qxZYJ3VzBZqvrCDn2vHDtMBGYBNmZmYuKYA4ZiK success",
-      "Program 111qxZYJ3VzBZqvrCDn2vHDtMBGYBNmZmYuKYA4ZiK invoke [1]",
-      "Program 111qxZYJ3VzBZqvrCDn2vHDtMBGYBNmZmYuKYA4ZiK consumed 516835 of 883015 compute units",
-      "Program 111qxZYJ3VzBZqvrCDn2vHDtMBGYBNmZmYuKYA4ZiK success"
+      "Program 11157t3sqMV725NVRLrVQbAu98Jjfk1uCKehJnXXQs invoke [1]",
+      "Program 11157t3sqMV725NVRLrVQbAu98Jjfk1uCKehJnXXQs consumed 516835 of 1399850 compute units",
+      "Program 11157t3sqMV725NVRLrVQbAu98Jjfk1uCKehJnXXQs success",
+      "Program 11157t3sqMV725NVRLrVQbAu98Jjfk1uCKehJnXXQs invoke [1]",
+      "Program 11157t3sqMV725NVRLrVQbAu98Jjfk1uCKehJnXXQs consumed 516835 of 883015 compute units",
+      "Program 11157t3sqMV725NVRLrVQbAu98Jjfk1uCKehJnXXQs success"
     ],
     "messageBytes": 197,
     "runtime": "LiteSVM 0.18.2",
@@ -53760,8 +53760,8 @@
       "max": 396480
     }
   },
-  "release": "0.8.1",
-  "checkedAt": "2026-12-05T08:38:27.845Z",
+  "release": "0.9.0",
+  "checkedAt": "2026-12-05T09:52:06.769Z",
   "toolchain": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
   "compilerOutput": "[lean-svm] Compiled Postbasis.Crypto.Buffer.entrypoint (sBPF v3)\n  instructions : 2244 (helpers: 21)\n  .text size   : 17952 bytes\n  .rodata size : 0 bytes\n  stack frame  : 88 bytes (spills: 68)\n  heap alloc   : 0 bytes (zero-allocation)\n  ELF .so size : 18288 bytes\n  lower cert   : CERTIFIED (certifyLoweredProg = true)\n  opt cert     : CERTIFIED (validateOptProgram = true, 388 verified pass steps)\n  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 18288 B, 0 unverified peephole rewrites)\n  output       : ../public/downloads/postbasis_lean_verifier.so",
   "compilerCommit": "02e09746138ef5d6840ce387085aa7ad2eb96b80",
@@ -53786,7 +53786,7 @@
     "protocol/examples/crypto_codec_oracle.rs": "1579809af868161f33332e5422feebbf9cdb2b9a89f7c4ebda02576ee2ec0d96",
     "lean/lake-manifest.json": "3eec00a60c1d9a4a4532ccb34a070f37a1d15543bc467edfec830d91c65c2e0c",
     "Cargo.lock": "bc41128f75e8ed11d13852368a00ac43c3b2211df0a6356da1af85ea72a19332",
-    "package-lock.json": "fac3c6b8ad22333ecdf2e8661aebf0cf467f09ff3d69d0e1ea14d5a30afcc23b"
+    "package-lock.json": "ac8d3f8171f9aa01d12b9717b11cecb398086a75c0170bbbba5b50919d35b781"
   },
   "optimization": {
     "baselineRelease": "0.8.0",
