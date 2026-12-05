@@ -36,6 +36,13 @@ jobs:
           cargo test --locked -p postbasis-vault --lib
           cargo test --locked -p postbasis-vault --test svm
           cargo test --locked -p postbasis-vault --test transport
+      - name: Recheck committed release fixtures before packaging
+        run: |
+          git restore --source=HEAD -- tests/fixtures/native.json tests/fixtures/interop.json
+          node scripts/transport-fixtures.mjs
+          cargo test --locked -p postbasis-vault --lib
+          cargo test --locked -p postbasis-vault --test svm
+          cargo test --locked -p postbasis-vault --test transport
       - name: Build application and source package
         run: |
           node scripts/pages.mjs
