@@ -21,7 +21,7 @@ with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
             # Generated downloads are rebuilt; the recorded walkthrough cannot
             # be regenerated from source and must travel with the website.
             if relative.parts[:2] == ('public', 'downloads') and relative.suffix != '.mp4': continue
-            if any(part in relative.parts for part in ['target', '.lake', '__pycache__']) or path.name.endswith('-keypair.json'): continue
+            if any(part in relative.parts for part in ['target', '.lake', '__pycache__', 'node_modules']) or path.name.endswith('-keypair.json'): continue
             archive.write(path, 'postbasis/' + str(relative))
     for name in ['postbasis_vault.so', 'postbasis_lean_probe.so', 'postbasis_lean_verifier.so', 'postbasis_lean_transfer.so', 'postbasis_lean_lifecycle.so', 'postbasis_lean_vault.so']:
         archive.write(root / 'public/downloads' / name, 'postbasis/artifacts/' + name)

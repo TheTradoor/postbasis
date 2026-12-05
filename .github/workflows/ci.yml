@@ -98,3 +98,38 @@ jobs:
         run: node scripts/check-lean-lifecycle.mjs
       - name: Check complete Lean initialization, compiler extension and regressions
         run: node scripts/check-lean-initialize.mjs
+
+  browser-workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tests/browser/automation/package-lock.json
+      - run: npm ci
+      - run: npm --prefix tests/browser/automation ci
+      - name: Install the pinned browser engine
+        run: node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}
+      - name: Build the production application
+        run: npm run release:build
+      - name: Exercise two independent browser profiles against simulated RPC
+        run: npm run test:browser -- --project=${{ matrix.browser }}
+      - name: Upload public test results (no profiles or backups)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-${{ matrix.browser }}
+          path: |
+            browser-results/results.json
+            browser-results/results.xml
+          if-no-files-found: error
+          retention-days: 14

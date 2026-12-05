@@ -1,3 +1,4 @@
+import { deviceGuidance } from './device-guidance.mjs';
 import { approvalWindow, approvalGuidance } from './approval-window.mjs';
 import { MAX_BACKUP_BYTES } from './session-backup.mjs';
 import { MAX_PACKET_BYTES } from './role-protocol.mjs';
@@ -62,6 +63,8 @@ function render(){
  set('observation',session.checkedAt?`Observed slot ${session.slot}`:'No verified observation');
  document.querySelectorAll('button').forEach(b=>b.disabled=busy||!configured);
  $('refresh').disabled=busy||!configured;
+ const next=deviceGuidance(session,{saved:session.backupCurrent&&$('backup-saved').checked,reviewed:$('reviewed').checked});
+ set('device-next-title',next.title);set('device-next-detail',next.detail);
  if(!has)return;
  set('role-label',session.role==='operator'?'Operator device':'Recovery device');set('role-symbol',session.role==='operator'?'O':'R');
  set('device-fingerprint',session.fingerprint);set('device-payer',session.payer);set('device-balance',sol(session.payerBalance));
@@ -107,4 +110,4 @@ $('download-exchange').onclick=()=>outgoing&&download(jsonPublic(outgoing),`${ou
 $('copy-exchange').onclick=async()=>{try{await navigator.clipboard.writeText(jsonPublic(outgoing));message('device-notice','Public exchange copied. It contains no secret key.');}catch{message('device-error','Clipboard access is unavailable. Download the public file instead.');}};
 window.addEventListener('beforeunload',event=>{if(session.role){event.preventDefault();event.returnValue='';}});
 setInterval(()=>{if(pending)set('device-progress',`${$('device-progress').textContent.replace(/ · \d+s$/,'')} · ${Math.floor((Date.now()-started)/1000)}s`);},1000);
-try{const response=await fetch(leanMode?'/evidence/lean-devnet.json':'/evidence/devnet.json',{cache:'no-store'});if(!response.ok)throw new Error('Deployment configuration unavailable.');const config=await response.json();if(leanMode&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');set('device-engine',leanMode?'LEAN DEVNET / v0.13.0':'EARLIER RUST DEVNET');configured=true;await request('boot',{config});}catch(error){message('device-error',error.message);render();}
+try{const response=await fetch(leanMode?'/evidence/lean-devnet.json':'/evidence/devnet.json',{cache:'no-store'});if(!response.ok)throw new Error('Deployment configuration unavailable.');const config=await response.json();if(leanMode&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');set('device-engine',leanMode?'LEAN DEVNET / v0.14.0':'EARLIER RUST DEVNET');configured=true;await request('boot',{config});}catch(error){message('device-error',error.message);render();}

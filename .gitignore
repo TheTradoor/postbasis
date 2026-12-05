@@ -18,3 +18,7 @@ lean/fixtures/lifecycle/
 /public/downloads/*-source.zip
 
 /lean/fixtures/initialize/
+
+/browser-results/
+/playwright-report/
+/test-results/

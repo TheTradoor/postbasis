@@ -3,5 +3,10 @@
     "release": "0.12.0",
     "commit": "32cce73dbbc8d17ca121b77c5d3f6d95fad02cab",
     "sha256": "ee91a400f100f0bd4e509af39e72e3f36d23f89fc790d4cb1a6afc1be5e86cd6"
+  },
+  "lean-browser-devnet": {
+    "release": "0.13.0",
+    "commit": "0a74a238479ef72a91f7897fd9ddd06af5c5d220",
+    "sha256": "db60f97ed2585c015eba1aa737b7e41f9f2deb22249be010ceb5fa49f3ec4a8e"
   }
 }
