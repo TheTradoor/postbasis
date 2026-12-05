@@ -5,7 +5,7 @@ import { decryptRoleBackup, encryptRoleBackup, decryptSessionBackup, encryptSess
 import { parsePacket, MAX_PACKET_BYTES, initializationInstruction } from '../src/role-protocol.mjs';
 import { initializeInstruction, addressBytes, DEVNET_GENESIS } from '../src/devnet.mjs';
 import { unhex } from '../src/sdk.mjs';
-import { chain as makeChain,config as rustConfig,program as rustProgram,leanProgram,scratch } from './helpers/role-chain.mjs';
+import { chain as makeChain,program as rustProgram,leanProgram } from './helpers/role-chain.mjs';
 for(const engine of ['rust','lean']){
 const test=(name,fn)=>nodeTest(`${engine}: ${name}`,fn);
 const chain=()=>makeChain({engine});
@@ -167,6 +167,8 @@ test('wrong program and explicitly selected wrong role cannot install backup key
  const c=chain(),a=await fresh(c,'operator'),file=await save(a),blank=await fresh(c);
  await assert.rejects(()=>blank.handle('restore',{file,password,expectedRole:'recovery'}),/role does not match/);
  assert.equal(blank.publicSession().keyCount,0);
+ await blank.handle('restore',{file,password,expectedRole:'operator'});
+ assert.equal(blank.publicSession().keyCount,1);assert.equal(blank.publicSession().role,'operator');assert.equal(c.submissions,0);
  const other=makeChain({engine:engine==='lean'?'rust':'lean'}),otherDevice=await fresh(other);
  await assert.rejects(()=>otherDevice.handle('restore',{file,password,expectedRole:'operator'}),/program mismatch/);
  assert.equal(otherDevice.publicSession().keyCount,0);assert.equal(other.submissions,0);
@@ -184,5 +186,9 @@ if(engine==='lean')test('invalid public scratch prevents key creation and author
   await assert.rejects(()=>a.handle('boot',{config:c.config}),/workspace/);await assert.rejects(()=>a.handle('create',{role:'operator'}),/workspace/);
   assert.equal(a.publicSession().keyCount,0);assert.equal(c.submissions,0);
  }
+ const {c,a}=await enroll();await save(a);const before=c.submissions;
+ c.client.getAccount=async()=>({value:null});
+ await assert.rejects(()=>a.handle('transfer',{...ack,recipient:a.publicSession().payer,amount:'1'}),/workspace/);
+ assert.equal(a.publicSession().verified,false);assert.equal(a.publicSession().keyCount,1);assert.equal(c.submissions,before);
 });
 }
