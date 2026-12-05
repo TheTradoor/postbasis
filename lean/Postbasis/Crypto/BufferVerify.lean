@@ -10,24 +10,30 @@ open LeanSVM
 @[inline] private def bitAt (p : Ptr) (pos : UInt64) : SolanaM UInt64 := do
   return ((← loadU8 p (pos/8)).toUInt64 >>> (7-pos%8)) &&& 1
 
-@[noinline] private def readBits (p : Ptr) (pos count : UInt64) : SolanaM UInt64 := do
-  let mut value : UInt64 := 0
-  let mut k : UInt64 := 0
-  while k < count do
-    value := value*2 + (← bitAt p (pos+k))
-    k := k+1
-  return value
-
+-- Four 14-bit coefficients occupy exactly seven bytes. The validated length
+-- bounds the final group's reads to bytes 890..896, including the header.
 @[noinline] def publicKey (p out : Ptr) (len : UInt64) : SolanaM Unit := do
   SolanaM.require (len == 897) 101
   SolanaM.require ((← loadU8 p) == 9) 102
   let mut i : UInt64 := 0
-  let mut pos : UInt64 := 8
-  while i < 512 do
-    let value ← readBits p pos 14
-    pos := pos+14
-    SolanaM.require (value < 12289) 103
-    storeU64 out (i*8) value
+  while i < 128 do
+    let pos := 1+i*7
+    let b0 := (← loadU8 p pos).toUInt64
+    let b1 := (← loadU8 p (pos+1)).toUInt64
+    let b2 := (← loadU8 p (pos+2)).toUInt64
+    let b3 := (← loadU8 p (pos+3)).toUInt64
+    let b4 := (← loadU8 p (pos+4)).toUInt64
+    let b5 := (← loadU8 p (pos+5)).toUInt64
+    let b6 := (← loadU8 p (pos+6)).toUInt64
+    let v0 := (b0 <<< 6) ||| (b1 >>> 2)
+    let v1 := ((b1 &&& 3) <<< 12) ||| (b2 <<< 4) ||| (b3 >>> 4)
+    let v2 := ((b3 &&& 15) <<< 10) ||| (b4 <<< 2) ||| (b5 >>> 6)
+    let v3 := ((b5 &&& 63) <<< 8) ||| b6
+    SolanaM.require (v0 < 12289 && v1 < 12289 && v2 < 12289 && v3 < 12289) 103
+    storeU64 out (i*32) v0
+    storeU64 out (i*32+8) v1
+    storeU64 out (i*32+16) v2
+    storeU64 out (i*32+24) v3
     i := i+1
 
 private structure SignatureState where
@@ -42,8 +48,16 @@ private structure SignatureState where
   let mut st : SignatureState := ⟨328, 0, 0⟩
   while st.count < 512 do
     SolanaM.require (st.position+8 <= 5328) 204
-    let sign ← bitAt p st.position
-    let low ← readBits p (st.position+1) 7
+    let byte := st.position/8
+    let shift := st.position%8
+    let first := (← loadU8 p byte).toUInt64
+    -- The second byte is read only for a crossing window. In particular,
+    -- position 5320 reads byte 665 without touching the nonexistent byte 666.
+    let octet ← if shift == 0 then pure first else do
+      let second := (← loadU8 p (byte+1)).toUInt64
+      pure (((first <<< 8) ||| second) >>> (8-shift))
+    let sign := (octet >>> 7) &&& 1
+    let low := octet &&& 127
     -- Only two mutable loop fields: position is derived from the high count.
     let mut high : UInt64 := 0
     let mut done_ := false
@@ -56,10 +70,15 @@ private structure SignatureState where
     SolanaM.require (!(sign == 1 && value == 0)) 205
     storeU64 out (st.count*8) (if sign == 1 then 12289-value else value)
     st := ⟨st.position+9+high, st.count+1, st.norm+value*value⟩
-  let mut pos := st.position
-  while pos < 5328 do
-    SolanaM.require ((← bitAt p pos) == 0) 206
-    pos := pos+1
+  let mut byte := st.position/8
+  let used := st.position%8
+  if used != 0 then
+    let mask := ((1 : UInt64) <<< (8-used))-1
+    SolanaM.require (((← loadU8 p byte).toUInt64 &&& mask) == 0) 206
+    byte := byte+1
+  while byte < 666 do
+    SolanaM.require ((← loadU8 p byte) == 0) 206
+    byte := byte+1
   return st.norm
 
 private structure PointState where
