@@ -96,4 +96,8 @@ The 17 protocol-message cases use public bytes from `tests/fixtures/native.json`
 
 Independent review remains necessary for cryptography, memory bounds and compiler behavior. Finite differential tests and compiler certificates are not a proof of Falcon security or complete source-to-runtime correctness. The existing policy theorems do not prove this verifier.
 
-The tested composition gate now passes. The integration must next bind verification to canonical action bytes, the current role and configuration, the runtime slot, candidate possession proofs and real account ownership. That adapter must be tested with the policy kernel before any replacement of the Rust vault is proposed. Network deployment, custody integration and mainnet readiness are outside this release.
+The tested composition gate now passes. The v0.9.0 companion integrates transfers with current authority, canonical actions, runtime sysvars and account writes. Authenticated initialization, candidate possession proofs and the remaining lifecycle still require integration and review. No replacement of the deployed Rust vault or mainnet readiness is claimed.
+
+## Integrated transfer companion
+
+The v0.9.0 transfer program reuses this verifier with the existing executable policy. Its current key comes from a validated V1 account, its message is constructed from validated state and action fields, and Clock and Rent come from the runtime. It applies lamport and nonce updates after successful authorization. The separate diagnostic described above is unchanged. See [the transfer adapter guide](lean-transfer.md) and `public/evidence/lean-transfer.json` for the integrated measurements and remaining lifecycle work.
