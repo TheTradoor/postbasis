@@ -84,3 +84,5 @@ jobs:
         run: node scripts/check-lean-verifier.mjs
       - name: Check fixed-memory Falcon verification in the local Solana runtime
         run: node scripts/check-lean-buffer.mjs
+      - name: Check complete Lean transfer and transaction rollback
+        run: node scripts/check-lean-transfer.mjs
