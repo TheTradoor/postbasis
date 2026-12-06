@@ -2,6 +2,10 @@
 
 TheWatchers is experimental software. Do not use this release for real funds. There has been no independent security audit or implementation-level formal verification. Six checked Lean theorems cover a separate abstract authority model; see `formal/README.md` for assumptions and exclusions.
 
+## Current implementation
+
+The complete Lean vault is deployed separately on devnet and supports initialization, transfers, both key rotations, recovery and cancellation. Sections labeled with earlier releases describe historical milestones. v0.17 adds local differential mutation campaigns against the unchanged distributed Lean and Rust binaries. See [the campaign scope](docs/differential-fuzz.md). These finite tests do not establish implementation equivalence or an independent audit.
+
 ## Protected boundary
 
 The program requires a valid Falcon-512 authorization before a withdrawal, operator-key rotation, recovery-key rotation, recovery request, or recovery cancellation. The fee payer's Ed25519 signature pays for transport only. Completion of an already authorized recovery is permissionless after the stored slot delay.

@@ -43,6 +43,8 @@ jobs:
           cargo test --locked -p postbasis-vault --lib
           cargo test --locked -p postbasis-vault --test svm
           cargo test --locked -p postbasis-vault --test transport
+      - name: Compare seeded mutations against both distributed vault binaries
+        run: npm run test:fuzz
       - name: Build application and source package
         run: |
           node scripts/pages.mjs

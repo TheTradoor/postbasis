@@ -116,12 +116,23 @@ def extract_source(path, destination):
 
 
 pages, references = check_website(ROOT / 'dist')
+
+def historical_error(expected):
+    return {
+        'Browser CI source changed': 'Historical browser CI evidence changed',
+        'Browser CI device template changed': 'Historical browser CI evidence changed',
+        'Isolated devnet device template changed': 'Historical isolated devnet evidence changed',
+        'Mobile browser run has not passed': 'Historical mobile evidence changed',
+        'Mobile browser source changed': 'Historical mobile evidence changed',
+        'Mobile device template changed': 'Historical mobile evidence changed',
+    }.get(expected, expected)
+
 browser_bundles = {}
 for name in ['browser-ci', 'lean-isolated-browser-devnet', 'mobile-browser-ci']:
     evidence_path = ROOT / f'public/evidence/{name}.json'
     if evidence_path.exists():
         evidence = json.loads(evidence_path.read_text())
-        if evidence.get('release') == VERSION:
+        if evidence.get('release') in [VERSION, '0.16.0']:
             for bundle, expected in evidence['bundleHashes'].items():
                 require(bundle in ['devices.js', 'role-worker.js'], 'unexpected browser bundle in evidence')
                 require(hashlib.sha256((ROOT / 'dist' / bundle).read_bytes()).hexdigest() == expected,
@@ -182,7 +193,7 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
             changed = json.loads(ci_original)
             mutate(changed)
             ci_path.write_text(json.dumps(changed))
-            run(['node', 'scripts/roles-page.mjs'], extracted, expected)
+            run(['node', 'scripts/roles-page.mjs'], extracted, expected if changed.get('release') == VERSION else historical_error(expected))
             evidence_rejections += 1
         ci_path.write_bytes(ci_original)
 
@@ -197,7 +208,7 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
             changed = json.loads(isolated_original)
             mutate(changed)
             isolated_path.write_text(json.dumps(changed))
-            run(['node', 'scripts/roles-page.mjs'], extracted, expected)
+            run(['node', 'scripts/roles-page.mjs'], extracted, expected if changed.get('release') == VERSION else historical_error(expected))
             evidence_rejections += 1
         isolated_path.write_bytes(isolated_original)
 
@@ -212,9 +223,23 @@ with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
             changed = json.loads(mobile_original)
             mutate(changed)
             mobile_path.write_text(json.dumps(changed))
-            run(['node', 'scripts/roles-page.mjs'], extracted, expected)
+            run(['node', 'scripts/roles-page.mjs'], extracted, expected if changed.get('release') == VERSION else historical_error(expected))
             evidence_rejections += 1
         mobile_path.write_bytes(mobile_original)
+
+    fuzz_path = extracted / 'public/evidence/differential-fuzz.json'
+    fuzz_original = fuzz_path.read_bytes()
+    for mutate, expected in [
+        (lambda item: item.update(status='failed'), 'Fuzz campaign has not passed'),
+        (lambda item: item['sourceHashes'].update({'protocol/tests/lean_fuzz.rs': '0' * 64}), 'Fuzz source or binary changed'),
+        (lambda item: item['records'].update({'lifecycle-fuzz': '0' * 64}), 'Fuzz record changed'),
+    ]:
+        changed = json.loads(fuzz_original)
+        mutate(changed)
+        fuzz_path.write_text(json.dumps(changed))
+        run(['node', 'scripts/verify-fuzz.mjs'], extracted, expected)
+        evidence_rejections += 1
+    fuzz_path.write_bytes(fuzz_original)
 
     binary = extracted / 'public/downloads/postbasis_lean_vault.so'
     original = binary.read_bytes()

@@ -14,6 +14,8 @@ The standalone frontend in this repository runs eight repeating authorization sc
 
 ## Status
 
+v0.17.0 adds reproducible mutation campaigns against both compiled Lean and Rust vaults in LiteSVM. See [the campaign guide](docs/differential-fuzz.md) for exact coverage and limits. Browser signing code and deployed binaries remain unchanged; their v0.16 evidence retains its original release.
+
 v0.16.0 adds validated public-file sharing, read-only refresh after page return, and desktop/mobile-emulated lifecycle validation. See [the device walkthrough](docs/device-walkthrough.md) and [mobile testing boundaries](docs/mobile-workflows.md).
 
 v0.15.0 adds an opt-in real-devnet browser suite with two persistent profiles in separate Chromium processes. It covers the complete five-role lifecycle, actual-slot approval expiry and recovery delay, encrypted restoration during a read outage, and original-signature reconciliation after a lost acknowledgement. The public success record requires all checkpoints and finalized receipts to pass. See the [isolated browser procedure](docs/isolated-browser-devnet.md) and [release review](docs/release-review-v0.15.0.md).
@@ -144,4 +146,4 @@ This is an abstract specification, not a proof of the Rust implementation. [Scop
 
 Run `scripts/recovery-devnet.mjs` with a private directory outside the repository and a disposable faucet-funded payer. Twelve separate processes exercise backup, restore, rotation, recovery, old-file authority checks, injected response loss, and reconciliation. The runner stops on an interrupted phase without replaying transactions. See [the reproduction guide](docs/recovery-validation.md) and [the internal review](docs/security-review-v0.4.1.md). The separate `public/evidence/recovery-devnet.json` records the network run; `/recovery/` presents its receipts without sending transactions.
 
-The JavaScript suite contains 121 tests, including 51 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.
+The JavaScript suite contains 129 tests, including 51 independent-role checks. The v0.4.1 and v0.5.0 changes leave the Rust program and deployed binary unchanged. Internal review and automated tests are not independent security audits.

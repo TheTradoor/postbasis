@@ -23,5 +23,20 @@
     "release": "0.15.0",
     "commit": "42614968db3db35ff5b7a3e0627e544dc14eca9a",
     "sha256": "dce2704776addfc05ab2f8af8c4079d1679b45b0ddac9c7db96edc6da85af1d1"
+  },
+  "browser-ci": {
+    "release": "0.16.0",
+    "commit": "c8c9d8304602a4074256134644dbd3798c8926ba",
+    "sha256": "bf04153d760f498679ae30a00378194813ff37d742597a6afabf4b7c0d9eebe0"
+  },
+  "mobile-browser-ci": {
+    "release": "0.16.0",
+    "commit": "c8c9d8304602a4074256134644dbd3798c8926ba",
+    "sha256": "574c094676115b3fa2106db51caf21c073b5dcff8a356bfa99cac524b172fbe7"
+  },
+  "lean-isolated-browser-devnet": {
+    "release": "0.16.0",
+    "commit": "c8c9d8304602a4074256134644dbd3798c8926ba",
+    "sha256": "5c69ee44d325696ff5a4d3ef7c91b9c8c49430c8ea4effded007fadc69b5dcc5"
   }
 }

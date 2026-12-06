@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "release": "0.17.0",
+  "status": "passed",
+  "completedAt": "2026-12-06T09:28:48.421Z",
+  "runtime": "LiteSVM 0.18.2",
+  "rustToolchain": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "sourceHashes": {
+    "protocol/tests/lean_fuzz.rs": "21bd3c61779f317742300cae5d9db0d73252ec9c6352b224810ba172302f99d4",
+    "scripts/check-fuzz.mjs": "6199a828cbc80985f1dd2670c4af2ae091c19b87dd5e3a5a8d0c8b230f89879d",
+    "Cargo.lock": "bc41128f75e8ed11d13852368a00ac43c3b2211df0a6356da1af85ea72a19332",
+    "lean/fixtures/initialize/cases.json": "e65ce7e46f500b52db28d6c9fdcb6eed2509f9abcfe6113d528b48253c21c595",
+    "lean/fixtures/lifecycle/cases.json": "d7ec2e42c7742b750085e457dfdbfeea0c4e70e879397f08fe2d0705b9b98df6",
+    "public/downloads/postbasis_lean_vault.so": "98216beb8b93c73e762cb11660f72b6546c20d9ede06cd97b17bd44e94c73f66",
+    "public/downloads/postbasis_vault.so": "117c79377917cc96b532442b93e1f955b024376e4e12deaf2489cd6e9111137c"
+  },
+  "initialization": {
+    "mutationCases": 128,
+    "validControls": 4,
+    "executions": 264,
+    "seeds": [
+      1507329,
+      1507330,
+      1507331,
+      1507332
+    ]
+  },
+  "lifecycle": {
+    "sequences": 4,
+    "stepsPerSequence": 17,
+    "executions": 136,
+    "mutationExecutions": 284,
+    "seeds": [
+      1507345,
+      1507346,
+      1507347,
+      1507348
+    ]
+  },
+  "maximumAcceptedLeanComputeUnits": 1069356,
+  "records": {
+    "initialization-fuzz": "347e0cbbe4d0b1e790dd145682a9b5793202d441e0e5de72505d0b8a96b634c7",
+    "lifecycle-fuzz": "de1d2ab1eeeaef0fd47eaf2dfd82a2624006caf13a0a8433da63ad907addcc38"
+  },
+  "scope": "Bounded seeded mutation testing against both distributed SBF ELFs. Lifecycle order comes from the signed corpus; mutation locations and repetition counts vary by seed. Duplicate submissions are sequential. No coverage-guided search, arbitrary generated valid action histories, independent audit or mainnet readiness is claimed."
+}

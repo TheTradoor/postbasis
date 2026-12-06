@@ -1,0 +1,2131 @@
+{
+  "implementations": [
+    "Lean",
+    "Rust V1"
+  ],
+  "mutationCases": 128,
+  "results": [
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-0-offset-838-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-0-offset-838-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-1-offset-360-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-1-offset-360-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-2-offset-1093-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-2-offset-1093-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 8329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-3-offset-382-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 7564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-3-offset-382-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-4-offset-815-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-4-offset-815-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-5-offset-602-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-5-offset-602-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-6-offset-615-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-6-offset-615-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-7-offset-1052-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-7-offset-1052-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-8-offset-1151-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-8-offset-1151-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-9-offset-134-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-9-offset-134-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-10-offset-509-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-10-offset-509-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-11-offset-785-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-11-offset-785-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 8329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-12-offset-1248-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 7564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-12-offset-1248-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-13-offset-652-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-13-offset-652-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 11329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-14-offset-396-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 10564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-14-offset-396-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-15-offset-1479-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-15-offset-1479-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-16-offset-1742-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-16-offset-1742-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-17-offset-1451-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-17-offset-1451-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-18-offset-1131-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-18-offset-1131-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-19-offset-26-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-19-offset-26-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 8329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-20-offset-1382-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 7564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-20-offset-1382-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-21-offset-18-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-21-offset-18-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-22-offset-753-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-22-offset-753-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-23-offset-1580-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-23-offset-1580-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-24-offset-1580-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-24-offset-1580-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-25-offset-1644-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-25-offset-1644-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-26-offset-1690-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-26-offset-1690-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-27-offset-1319-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-27-offset-1319-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-28-offset-908-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-28-offset-908-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-29-offset-121-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-29-offset-121-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-30-offset-843-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-30-offset-843-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-31-offset-314-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170001-case-31-offset-314-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 809687,
+      "error": null,
+      "id": "seed-170001-valid",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "seed-170001-valid",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-0-offset-1577-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-0-offset-1577-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-1-offset-1329-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-1-offset-1329-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 15829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-2-offset-57-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 15064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-2-offset-57-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 11329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-3-offset-249-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 10564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-3-offset-249-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-4-offset-1848-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-4-offset-1848-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-5-offset-591-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-5-offset-591-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-6-offset-1299-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-6-offset-1299-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-7-offset-267-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-7-offset-267-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-8-offset-1302-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-8-offset-1302-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-9-offset-728-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-9-offset-728-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-10-offset-1470-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-10-offset-1470-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-11-offset-293-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-11-offset-293-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-12-offset-705-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-12-offset-705-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-13-offset-1452-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-13-offset-1452-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-14-offset-1728-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-14-offset-1728-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-15-offset-1702-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-15-offset-1702-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-16-offset-996-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-16-offset-996-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-17-offset-1056-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-17-offset-1056-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-18-offset-1784-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-18-offset-1784-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-19-offset-341-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-19-offset-341-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-20-offset-1373-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-20-offset-1373-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 8329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-21-offset-1049-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 7564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-21-offset-1049-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-22-offset-1512-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-22-offset-1512-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-23-offset-378-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-23-offset-378-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-24-offset-392-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-24-offset-392-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-25-offset-1684-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-25-offset-1684-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 11329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-26-offset-1507-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 10564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-26-offset-1507-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-27-offset-107-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-27-offset-107-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-28-offset-1057-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-28-offset-1057-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-29-offset-825-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-29-offset-825-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-30-offset-1376-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-30-offset-1376-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-31-offset-215-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170002-case-31-offset-215-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 809687,
+      "error": null,
+      "id": "seed-170002-valid",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "seed-170002-valid",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-0-offset-1844-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-0-offset-1844-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-1-offset-259-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-1-offset-259-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-2-offset-295-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-2-offset-295-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-3-offset-101-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-3-offset-101-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-4-offset-1352-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-4-offset-1352-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-5-offset-791-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-5-offset-791-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-6-offset-1653-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-6-offset-1653-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-7-offset-466-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-7-offset-466-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-8-offset-1650-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-8-offset-1650-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-9-offset-1514-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-9-offset-1514-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-10-offset-157-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-10-offset-157-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-11-offset-87-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-11-offset-87-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 8329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-12-offset-80-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 7564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-12-offset-80-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-13-offset-785-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-13-offset-785-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-14-offset-37-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-14-offset-37-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-15-offset-1268-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-15-offset-1268-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-16-offset-238-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-16-offset-238-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-17-offset-943-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-17-offset-943-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-18-offset-161-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-18-offset-161-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-19-offset-82-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-19-offset-82-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-20-offset-680-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-20-offset-680-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-21-offset-996-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-21-offset-996-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-22-offset-1449-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-22-offset-1449-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-23-offset-1064-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-23-offset-1064-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-24-offset-473-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-24-offset-473-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-25-offset-421-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-25-offset-421-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-26-offset-429-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-26-offset-429-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-27-offset-1235-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-27-offset-1235-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-28-offset-505-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-28-offset-505-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-29-offset-92-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-29-offset-92-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 12829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-30-offset-1293-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 12064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-30-offset-1293-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-31-offset-1112-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170003-case-31-offset-1112-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 809687,
+      "error": null,
+      "id": "seed-170003-valid",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "seed-170003-valid",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-0-offset-865-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-0-offset-865-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-1-offset-379-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-1-offset-379-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-2-offset-1572-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-2-offset-1572-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-3-offset-1776-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-3-offset-1776-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-4-offset-145-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-4-offset-145-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 8329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-5-offset-1534-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 7564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-5-offset-1534-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-6-offset-1354-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-6-offset-1354-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-7-offset-716-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-7-offset-716-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-8-offset-317-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-8-offset-317-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-9-offset-381-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-9-offset-381-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-10-offset-445-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-10-offset-445-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-11-offset-786-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-11-offset-786-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-12-offset-715-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-12-offset-715-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-13-offset-1119-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-13-offset-1119-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-14-offset-1524-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-14-offset-1524-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-15-offset-1529-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-15-offset-1529-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-16-offset-772-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-16-offset-772-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-17-offset-1246-mask-8",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-17-offset-1246-mask-8",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-18-offset-45-mask-16",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-18-offset-45-mask-16",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-19-offset-1040-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-19-offset-1040-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-20-offset-309-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-20-offset-309-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-21-offset-1375-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-21-offset-1375-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-22-offset-705-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-22-offset-705-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-23-offset-1322-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-23-offset-1322-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-24-offset-1601-mask-128",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-24-offset-1601-mask-128",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-25-offset-371-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-25-offset-371-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-26-offset-784-mask-2",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-26-offset-784-mask-2",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-27-offset-1361-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-27-offset-1361-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-28-offset-1604-mask-32",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 6064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-28-offset-1604-mask-32",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 5329,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-29-offset-94-mask-1",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 4564,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-29-offset-94-mask-1",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-30-offset-206-mask-4",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 9064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-30-offset-206-mask-4",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3829,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-31-offset-1620-mask-64",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": false,
+      "computeUnits": 3064,
+      "error": "InstructionError(0, Custom(2))",
+      "id": "seed-170004-case-31-offset-1620-mask-64",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    },
+    {
+      "accepted": true,
+      "computeUnits": 809687,
+      "error": null,
+      "id": "seed-170004-valid",
+      "implementation": "Rust V1",
+      "transactionBytes": 3460
+    },
+    {
+      "accepted": true,
+      "computeUnits": 1069356,
+      "error": null,
+      "id": "seed-170004-valid",
+      "implementation": "Lean",
+      "transactionBytes": 3493
+    }
+  ],
+  "schema": 1,
+  "scope": "Seeded initialization descriptor/public-key bit mutations and prefunding variation. Both compiled ELFs execute in LiteSVM. Rejections preserve watched accounts, including scratch, and charge only the transaction fee. Valid controls compare full resulting accounts. This bounded campaign is not coverage-guided fuzzing or an exhaustive proof.",
+  "seeds": [
+    1507329,
+    1507330,
+    1507331,
+    1507332
+  ],
+  "status": "passed",
+  "validControls": 4
+}

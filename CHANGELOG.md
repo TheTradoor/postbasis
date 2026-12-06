@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0
+
+- Add reproducible initialization mutations and lifecycle mutation interleavings against both compiled Lean and Rust vaults.
+- Check rejection rollback, consumed approval replay, complete account equality and accepted Lean compute bounds.
+- Bind public campaign reports to fixtures, source and binary hashes.
+- Correct the documented test count and bring the roadmap up to date.
+- Retain v0.16 browser and network evidence under its original release.
+
 ## 0.16.0
 
 - Share validated public exchange files where the browser supports it, with explicit download/copy fallbacks.

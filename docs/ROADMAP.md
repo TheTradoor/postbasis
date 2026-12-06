@@ -77,3 +77,11 @@ Dates are deliberately not assigned before these requirements are measured.
 Completed locally: operator rotation, recovery-key rotation, recovery request, cancellation and delayed completion, with real Falcon authorization and replacement possession proofs. The adapter reuses transfer and passes 697 lifecycle cases, 617 Rust comparisons and the full 299-case transfer regression. The 17-step sequence checks both role changes and recovery without injected intermediate state.
 
 Next: implement authenticated Lean initialization, including address commitment, two enrollment proofs, prefunded PDA handling, rent/allocation, replay and rollback. Measure the full instruction, review the integrated adapter, then deploy a separate devnet program. Do not upgrade the existing Rust deployment with the initialization-incomplete binary. See `docs/lean-lifecycle.md`.
+
+## v0.11–v0.16: complete Lean vault and browser validation
+
+The complete Lean vault supports initialization, transfer, both key rotations, recovery and cancellation and is deployed separately on devnet. Independent-device workflows use it by default. v0.13 added approval renewal; v0.14 added desktop browser regressions; v0.15 added isolated real-devnet browser validation; v0.16 added public file sharing, page-return refresh and mobile-emulated coverage. Historical milestone descriptions above describe their original releases. See each release review for exact records and limitations.
+
+## v0.17: reproducible differential mutation campaigns
+
+Implemented: seeded malformed initialization requests, lifecycle interleavings, replay rejection and account rollback comparisons between compiled Lean and Rust programs in LiteSVM. Success is recorded only after execution. This is bounded mutation testing, not exhaustive verification or an independent audit.
