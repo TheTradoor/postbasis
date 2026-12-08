@@ -28,9 +28,10 @@ test('a hosted failure must retain every verified field and have the expected in
 });
 test('catch-up requires both requests, cancellation, restored connectivity and both rotations', () => {
   const kinds = ['baseline','recovery-requested','recovery-completed','operator-changed','recovery-key-changed','recovery-requested','recovery-cancelled','connection-restored'];
-  const events = kinds.map((kind, id) => ({ kind, id: String(id) }));
+  const events = kinds.map((kind, id) => ({ kind, id: String(id), observedAt: id < 5 ? t0 : t1 }));
   const record = { eventCount: events.length, events, health: 'current', state: { ...state, lastAttempt: t1, lastSuccess: t1, lastScheduledSuccess: t1, snapshot: { version: 4, nonce: '7', pending: null } } };
   assert.equal(checkpointMatches(record, 'cancelled', { state }, ['receipt']), true);
+  assert.throws(() => checkpointMatches({ ...record, events: events.map(e => e.kind === 'recovery-cancelled' ? { ...e, observedAt: '2026-12-08T16:06:00.000Z' } : e) }, 'cancelled', { state }, ['receipt']), /after outage catch-up/);
   for (let i = 1; i < events.length; i++) {
     if (kinds[i] === 'recovery-completed') continue;
     assert.equal(checkpointMatches({ ...record, events: events.filter((_, j) => j !== i), eventCount: events.length - 1 }, 'cancelled', { state }, ['receipt']), false);

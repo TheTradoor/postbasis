@@ -27,7 +27,7 @@ for (let cycle = 0; cycle < 30; cycle++) {
   const record = await read();
   console.log(JSON.stringify({ validationCycle: cycle + 1, vault, nonce: record.state?.snapshot?.nonce, health: record.health, faultInjected }));
   if (faultInjected && record.health === 'current' && record.state?.snapshot?.nonce === '9' && record.events.some(e => e.kind === 'connection-restored')) { completed = true; break; }
-  await new Promise(resolve => setTimeout(resolve, 65_000));
+  await new Promise(resolve => setTimeout(resolve, fault ? 240_000 : 65_000));
 }
 assert.ok(completed, 'The bounded hosted lifecycle did not finish within 30 checks');
 console.log('Bounded hosted validation completed. This manual kickoff does not verify recurring scheduled delivery.');

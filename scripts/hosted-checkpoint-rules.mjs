@@ -33,6 +33,11 @@ export function checkpointMatches(record, phase, prior, signatures, validationRu
   if (phase === 'before-cancellation') return kinds.includes('operator-changed') && kinds.includes('recovery-key-changed') && state.snapshot.version === 4 && state.snapshot.nonce === '5';
   if (phase === 'cancelled' || phase === 'final') {
     if (kinds.filter(k => k === 'recovery-requested').length !== 2 || !['recovery-cancelled', 'connection-restored', 'operator-changed', 'recovery-key-changed'].every(k => kinds.includes(k)) || state.snapshot.pending !== null) return false;
+    const lastRequest = events.filter(e => e.kind === 'recovery-requested').sort((a, b) => a.observedAt.localeCompare(b.observedAt)).at(-1);
+    const cancellation = events.find(e => e.kind === 'recovery-cancelled');
+    const restored = events.find(e => e.kind === 'connection-restored');
+    assert.equal(lastRequest.observedAt, restored.observedAt, 'Request was observed before outage catch-up');
+    assert.equal(cancellation.observedAt, restored.observedAt, 'Cancellation was observed after outage catch-up');
     if (phase === 'final') {
       assert.equal(record.eventCount, prior.eventCount, 'A later observer run duplicated history');
       return state.snapshot.nonce === '9';
