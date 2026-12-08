@@ -43,3 +43,26 @@ test('manual validation is authenticated separately and cannot claim an automati
   assert.equal(identity.event, 'validation');
   assert.equal(identity.provider, 'scheduler-validation');
 });
+
+test('delayed platform triggers retain one stable authenticated five-minute identity', async () => {
+  const identities = [];
+  for (const offset of [25_000, 75_378, 120_000]) {
+    const actualTime = scheduledTime + offset;
+    const result = await relayTick({ cron: '*/5 * * * *', scheduledTime: actualTime }, { MONITOR_SCHEDULER_SECRET: secret }, async (url, init) => {
+      const identity = await verifySchedulerTick(new Request(url, init), secret, actualTime + 1_000);
+      identities.push(identity.runId);
+      assert.equal(identity.scheduledTime, scheduledTime);
+      return Response.json({ runId: identity.runId, status: 'complete', failed: 0, updated: 3, skipped: 0 });
+    }, () => actualTime + 1_000);
+    assert.equal(result.triggerTime, actualTime);
+  }
+  assert.deepEqual(identities, Array(3).fill(String(scheduledTime)));
+});
+
+test('timestamp normalization never refreshes expired, malformed or future triggers', async () => {
+  const current = scheduledTime + 30_000;
+  for (const time of [scheduledTime - 300_000, current + 5_001, NaN, Infinity, -1, String(current), current + 0.5, Math.floor(current / 1000)]) {
+    await assert.rejects(relayTick({ cron: '*/5 * * * *', scheduledTime: time }, { MONITOR_SCHEDULER_SECRET: secret }, () => assert.fail('No outbound call'), () => current), /platform trigger/);
+  }
+  await assert.rejects(relayTick({ cron: '*/5 * * * *', scheduledTime: scheduledTime + 241_000 }, { MONITOR_SCHEDULER_SECRET: secret }, () => assert.fail('No outbound call'), () => scheduledTime + 242_000), /scheduler tick/);
+});
