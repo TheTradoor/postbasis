@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 
-const endpoint = 'https://api.devnet.solana.com';
+const endpoint = 'https://solana-devnet.api.onfinality.io/public';
 const vaults = new Set(['HfNxKsqg3jNbCep8uVAzNVBB8TTknQ2G7D7aaMfVo454', 'CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD', '4wqrenKYGm8GnpWxJWbppat76QWQQYuxVw3daFANBSnA']);
 const signature = value => typeof value === 'string' && /^[1-9A-HJ-NP-Za-km-z]{80,90}$/.test(value);
 const keys = (object, allowed) => object && typeof object === 'object' && !Array.isArray(object) && Object.keys(object).every(key => allowed.includes(key));
@@ -32,7 +32,7 @@ export async function readDevnet(request, secret, fetcher = fetch) {
   catch { return Response.json({ error: 'Invalid reader request' }, { status: 400, headers }); }
   if (!validateRpcRequest(input)) return Response.json({ error: 'RPC operation is not allowed' }, { status: 400, headers });
   try {
-    const upstream = await fetcher(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input), redirect: 'error', signal: AbortSignal.timeout(12_000) });
+    const upstream = await fetcher(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input), redirect: 'manual', signal: AbortSignal.timeout(12_000) });
     if (!upstream.ok) { console.error(JSON.stringify({ service: 'watchers-devnet-reader', status: upstream.status })); return Response.json({ error: 'Devnet RPC unavailable' }, { status: 503, headers }); }
     const body = await limitedText(upstream.body, 2_000_000);
     const result = JSON.parse(body);

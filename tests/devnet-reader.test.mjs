@@ -1,9 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readDevnet, validateRpcRequest } from '../services/devnet-reader/lib/reader.mjs';
+import worker from '../services/devnet-reader/worker.mjs';
 const secret = 'ab'.repeat(32), vault = 'HfNxKsqg3jNbCep8uVAzNVBB8TTknQ2G7D7aaMfVo454';
 const call = (method, params) => ({ jsonrpc: '2.0', id: 1, method, params });
 const request = (body, authorization = `Bearer ${secret}`) => new Request('https://reader.example/api/rpc', { method: 'POST', headers: { authorization, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+test('Worker adapter rejects other paths and unauthenticated requests', async () => {
+  for (const path of ['/', '/api/rpc?upstream=other', '/api/rpc/']) {
+    assert.equal((await worker.fetch(new Request(`https://reader.example${path}`), { MONITOR_READER_SECRET: secret })).status, 404);
+  }
+  assert.equal((await worker.fetch(request(call('getGenesisHash', []), ''), { MONITOR_READER_SECRET: secret })).status, 401);
+});
 test('reader accepts only bounded finalized reads of the fixed devnet watchlist', () => {
   for (const input of [call('getGenesisHash', []), call('getAccountInfo', [vault, { commitment: 'finalized', encoding: 'base64', minContextSlot: 0 }]), call('getSignaturesForAddress', [vault, { commitment: 'finalized', limit: 20 }]), call('getTransaction', ['2'.repeat(88), { commitment: 'finalized', encoding: 'json', maxSupportedTransactionVersion: 1 }])]) assert.equal(validateRpcRequest(input), true);
   for (const input of [call('sendTransaction', ['anything']), call('requestAirdrop', [vault, 1]), call('getSignaturesForAddress', [vault, { commitment: 'finalized', limit: 1000 }]), call('getAccountInfo', ['other', { commitment: 'finalized', encoding: 'base64', minContextSlot: 0 }]), { ...call('getGenesisHash', []), url: 'https://example.com' }, [call('getGenesisHash', [])]]) assert.equal(validateRpcRequest(input), false);
@@ -16,10 +23,11 @@ test('reader rejects unauthorized and oversized requests before contacting RPC',
 test('reader uses a fixed upstream without forwarding its credential and rejects redirects or malformed responses', async () => {
   const input = call('getGenesisHash', []);
   const result = await readDevnet(request(input), secret, async (url, init) => {
-    assert.equal(url, 'https://api.devnet.solana.com'); assert.equal(init.headers.authorization, undefined); assert.equal(init.redirect, 'error');
+    assert.equal(url, 'https://solana-devnet.api.onfinality.io/public'); assert.equal(init.headers.authorization, undefined); assert.equal(init.redirect, 'manual');
     assert.deepEqual(JSON.parse(init.body), input);
     return Response.json({ jsonrpc: '2.0', id: 1, result: 'devnet-genesis' });
   });
+  assert.equal((await readDevnet(request(input), secret, async () => new Response(null, { status: 302, headers: { location: 'https://example.com' } }))).status, 503);
   assert.equal(result.status, 200); assert.equal(result.headers.get('cache-control'), 'no-store');
   assert.equal((await readDevnet(request(input), secret, async () => Response.json({ jsonrpc: '2.0', id: 2, result: 'wrong-id' }))).status, 503);
   assert.equal((await readDevnet(request(input), secret, async () => { throw new Error('timeout'); })).status, 503);

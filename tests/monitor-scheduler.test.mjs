@@ -27,11 +27,11 @@ test('only the platform scheduled handler can relay; incomplete persistence fail
   const good = { runId: String(scheduledTime), status: 'complete', failed: 0, updated: 3, skipped: 0 };
   const result = await relayTick(controller, env, async (url, init) => {
     await verifySchedulerTick(new Request(url, init), secret, now);
-    assert.equal(init.redirect, 'error');
+    assert.equal(init.redirect, 'manual');
     return Response.json(good);
   }, () => now);
   assert.equal(result.updated, 3);
-  for (const response of [new Response('', { status: 503 }), Response.json({ ...good, failed: 1 }), Response.json({ ...good, status: 'running' })]) {
+  for (const response of [new Response(null, { status: 302, headers: { location: 'https://example.com' } }), new Response('', { status: 503 }), Response.json({ ...good, failed: 1 }), Response.json({ ...good, status: 'running' })]) {
     await assert.rejects(relayTick(controller, env, async () => response, () => now));
   }
   await assert.rejects(relayTick({ ...controller, cron: '* * * * *' }, env, () => assert.fail('No outbound call')), /Unexpected/);
