@@ -1,0 +1,6 @@
+{
+  "name": "watchers-devnet-reader",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" }
+}
