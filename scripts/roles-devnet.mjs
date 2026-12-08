@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { writeFileSync,renameSync } from 'node:fs';
-import { fork } from 'node:child_process';
+import { fork, spawn } from 'node:child_process';
 import { readFile,writeFile,mkdir,stat,realpath,open,rename } from 'node:fs/promises';
 import { dirname,resolve,relative,isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,7 +53,7 @@ if(mode==='child'){
  const transport=createDevnetClient(options.rpc,rpcOptions),raw=Uint8Array.from(JSON.parse(await privateRead(resolve(options.payer))));
  const funder=await createKeyPairSignerFromBytes(raw);raw.fill(0);
  await transport.probe();if(await transport.balance(funder.address)<100_000_000n)throw new Error('Funding payer needs at least 0.1 free devnet SOL');
- const report=mode!=='run'?JSON.parse(await privateRead(resolve(dir,'report.json'))):{schema:1,release:lean?'0.12.0':'0.5.0',engine:lean?'lean':'rust',...(lean?{scratch:config.scratch}:{}),status:'running',network:'devnet',startedAt:now(),completedAt:null,program:await transport.inspectProgram(config.program.program),funder:funder.address,scope:'Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.',devices:[],checks:[],transactions:[],currentStep:null};
+ const report=mode!=='run'?JSON.parse(await privateRead(resolve(dir,'report.json'))):{schema:1,release:options.monitor==='true'?'0.18.0':lean?'0.12.0':'0.5.0',engine:lean?'lean':'rust',...(lean?{scratch:config.scratch}:{}),status:'running',network:'devnet',startedAt:now(),completedAt:null,program:await transport.inspectProgram(config.program.program),funder:funder.address,scope:'Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.',devices:[],checks:[],transactions:[],currentStep:null};
  if(mode==='resume-enrollment'){
   if(report.status!=='interrupted'||report.currentStep!=='enroll-and-deposit'||report.transactions.length!==4||!report.transactions.every(t=>t.device==='funder'&&t.ok)||!report.error.startsWith('Preflight: Approval expired'))throw new Error('Resume is restricted to a preflight-expired enrollment with only four funding receipts.');
   if(report.funder!==funder.address||(await transport.getAccount(report.vault)).value)throw new Error('Funding identity changed or vault already exists. Inspect manually.');
@@ -88,6 +88,13 @@ if(mode==='child'){
  report.sourceHashes={};for(const name of ['src/role-controller.mjs','src/role-protocol.mjs','src/session-backup.mjs','src/lean-transport.mjs','src/devnet.mjs','src/rpc-policy.mjs','scripts/roles-devnet.mjs'])report.sourceHashes[name]=createHash('sha256').update(await readFile(resolve(root,name))).digest('hex');
  assert.equal(report.program.binarySha256,config.program.binarySha256);
  const saveReport=()=>atomic(resolve(dir,'report.json'),jsonPublic(report)+'\n');
+ async function observe(phase){
+  if(options.monitor!=='true')return;
+  if(!lean)throw new Error('Monitor validation requires the Lean engine');
+  await writeQueue;await saveReport();
+  await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[resolvePath('scripts/monitor-devnet-checkpoint.mjs'),dir,phase],{stdio:'inherit'});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(new Error(`Observer checkpoint ${phase} failed (${code})`)));});
+ }
+ const resolvePath=name=>resolve(root,name);
  const devices=new Map();let serial=0,writeQueue=Promise.resolve();
  function check(name,detail={}){report.checks.push({name,status:'passed',at:now(),...detail});console.log(`PASS: ${name}`);}
  async function spawnDevice(name){
@@ -130,16 +137,19 @@ if(mode==='child'){
    await a.call('deposit',ack);await assert.rejects(()=>b.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/operator/);
    check('Independent enrollment confirmed; recovery device cannot withdraw');
   });
+  await observe('baseline');
   if(!['resume-after-rotation','resume-lean-cancellation'].includes(mode))await step('recover-to-third-device',async()=>{
-   const value=await change(b,c,'beginRecovery');assert.ok(value.session.vault.pending);report.replacement=value.session.vault.pending.fingerprint;
+   const value=await change(b,c,'beginRecovery');assert.ok(value.session.vault.pending);report.replacement=value.session.vault.pending.fingerprint;report.monitorReadyAt=value.session.vault.pending.readyAt;await observe('requested');
    await b.call('save');await stop('operator-a');await stop('operator-c');c=await restoreDevice('operator-c');
    const ready=BigInt(value.session.vault.pending.readyAt),until=Date.now()+180_000;
    while(await transport.slot()<ready){if(Date.now()>until)throw new Error('Recovery delay not reached');await new Promise(r=>setTimeout(r,2000));}
+   await observe('ready');
    await b.call('completeRecovery',ack);const restored=(await c.call('refresh')).session;assert.equal(restored.canOperate,true);assert.equal(restored.canRecover,false);
    await c.call('transfer',{...ack,recipient:funder.address,amount:'1000000'});await c.call('save');
    check('Operator A terminated; restored C controls recovered vault',{operator:restored.fingerprint});
    a=await restoreDevice('operator-a','original.json');const before=report.transactions.length;await assert.rejects(()=>a.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/operator/);assert.equal(report.transactions.length,before);await stop('operator-a');check('Old operator backup cannot sign after recovery');
   });
+  await observe('completed');
   if(!['resume-after-rotation','resume-lean-cancellation'].includes(mode))await step('rotate-recovery-device',async()=>{
    await change(c,d,'rotateRecovery');await d.call('save');const old=(await b.call('refresh')).session,newRole=(await d.call('refresh')).session;
    assert.equal(old.canRecover,false);assert.equal(newRole.canRecover,true);assert.equal(newRole.canOperate,false);check('Recovery B retired; separate recovery D active');
@@ -154,11 +164,13 @@ if(mode==='child'){
    await change(c,e,'rotate');await e.call('save');assert.equal((await c.call('refresh')).session.canOperate,false);
    assert.equal((await e.call('refresh')).session.canOperate,true);check('Operator C retired; independent E controls the vault');
    }
+   await observe('before-cancellation');await observe('outage');
    await change(d,c,'beginRecovery');await assert.rejects(()=>e.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/paused/);
    await e.call('cancelRecovery',ack);assert.equal((await e.call('refresh')).session.vault.pending,null);
    check('Current recovery D can request recovery; operator E cancels and restores withdrawals');
    await stop('operator-c');c=e;activeName='operator-e';
   });
+  await observe('cancelled');
   await step('ambiguous-submit-and-restore',async()=>{
    await c.call('fault',{lose:true});await assert.rejects(()=>c.call('transfer',{...ack,recipient:funder.address,amount:'1000000'}),/Injected confirmed response loss/);await c.call('save');await stop(activeName);c=await restoreDevice(activeName);
    const before=report.transactions.length;await assert.rejects(()=>c.call('deposit',ack),/pending transaction/);const result=await c.call('resolve');assert.equal(result.session.unknown,null);assert.equal(report.transactions.length,before);await c.call('save');check('Original signature reconciled after process restart without resubmission');
@@ -169,6 +181,8 @@ if(mode==='child'){
    const before=report.transactions.length;await assert.rejects(()=>c.call('deposit',ack),/Injected RPC/);assert.equal(report.transactions.length,before);await c.call('fault',{});const refreshed=await c.call('refresh');
    await c.call('transfer',{...ack,recipient:funder.address,amount:refreshed.session.vault.spendableLamports});await c.call('save');report.finalState=(await c.call('refresh')).session.vault;assert.equal(report.finalState.spendableLamports,'0');check('RPC failure blocks signing; final spendable deposits returned to funder');
   });
+  await observe('final');
+  if(options.monitor==='true'){report.monitor=JSON.parse(await readFile(resolve(dir,'monitor-report.json'),'utf8'));for(const name of ['src/server-monitor.mjs','src/monitor-store.mjs','scripts/monitor-devnet-checkpoint.mjs'])report.sourceHashes[name]=createHash('sha256').update(await readFile(resolve(root,name))).digest('hex');}
   await writeQueue;report.status='passed';report.completedAt=now();report.transactionCount=report.transactions.length;report.checkCount=report.checks.length;await saveReport();
   if(options.out)await writeFile(resolve(options.out),jsonPublic(report)+'\n');console.log(`COMPLETED: ${report.transactionCount} confirmed transactions, ${report.checkCount} checks`);
  }catch(error){await writeQueue;report.status='interrupted';report.error=error.message;if(error.session)report.interruptedSession=error.session;await saveReport();console.error(`STOPPED: ${error.message}. Inspect original receipts; this runner will not replay.`);process.exitCode=1;}
