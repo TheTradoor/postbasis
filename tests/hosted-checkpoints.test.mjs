@@ -37,3 +37,10 @@ test('catch-up requires both requests, cancellation, restored connectivity and b
   }
   assert.throws(() => checkpointMatches({ ...record, events: [...events, events[0]], eventCount: events.length + 1 }, 'cancelled', { state }, ['receipt']), /Duplicated/);
 });
+test('bounded validation accepts only its exact authenticated writer run and does not imply a schedule', () => {
+  const record = { eventCount: 1, events: [{ id: 'baseline', kind: 'baseline' }], health: 'current', state: { ...state, snapshot: { version: 1 }, lastScheduledSuccess: null, writerRunId: '123456' } };
+  assert.equal(checkpointMatches(record, 'baseline', null, ['receipt']), false);
+  assert.equal(checkpointMatches(record, 'baseline', null, ['receipt'], '999999'), false);
+  assert.equal(checkpointMatches(record, 'baseline', null, ['receipt'], '123456'), true);
+  assert.equal(record.state.lastScheduledSuccess, null);
+});

@@ -11,7 +11,7 @@ export function shouldInjectFault({ vault, event, target, previous }) {
   }
   return true;
 }
-export function checkpointMatches(record, phase, prior, signatures) {
+export function checkpointMatches(record, phase, prior, signatures, validationRunId) {
   if (!record?.state) return false;
   const state = record.state, events = record.events, kinds = events.map(e => e.kind);
   assert.equal(record.eventCount, new Set(events.map(e => e.id)).size, 'Duplicated or truncated test history');
@@ -21,7 +21,9 @@ export function checkpointMatches(record, phase, prior, signatures) {
     for (const key of ['snapshot', 'cursor', 'lastSuccess', 'baselineAt', 'lastScheduledSuccess']) assert.deepEqual(state[key], prior.state[key], `Failure advanced ${key}`);
     return kinds.includes('observation-failed');
   }
-  if (record.health !== 'current' || state.error || !state.lastScheduledSuccess || state.lastScheduledSuccess !== state.lastSuccess) return false;
+  const scheduled = state.lastScheduledSuccess && state.lastScheduledSuccess === state.lastSuccess;
+  const boundedValidation = /^\d+$/.test(validationRunId ?? '') && state.writerRunId === validationRunId;
+  if (record.health !== 'current' || state.error || (!scheduled && !boundedValidation)) return false;
   if (prior && phase !== 'ready' && Date.parse(state.lastSuccess) <= Date.parse(prior.state.lastAttempt)) return false;
   if (!signatures.includes(state.cursor)) return false;
   if (phase === 'baseline') return kinds.length === 1 && kinds[0] === 'baseline' && state.snapshot.version === 1;

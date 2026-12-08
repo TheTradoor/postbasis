@@ -18,7 +18,7 @@ async function privateRead(path){if((await stat(path)).mode&0o077)throw new Erro
 async function atomic(path,content){await writeFile(path+'.tmp',content,{mode:0o600});await rename(path+'.tmp',path);}
 async function directory(path){await mkdir(path,{recursive:true,mode:0o700});const rel=relative(await realpath(root),await realpath(path));if(!rel||(!rel.startsWith('../')&&!isAbsolute(rel))||(await stat(path)).mode&0o077)throw new Error('Private state must be outside the repository with mode 700');}
 const lean=options.engine!=='rust';
-if(lean&&!['run','child','resume-lean-cancellation'].includes(mode))throw new Error('Legacy continuation modes apply only to Rust runs');
+if(lean&&!['run','child','resume-lean-cancellation','resume-hosted-baseline'].includes(mode))throw new Error('Legacy continuation modes apply only to Rust runs');
 if(!lean&&mode==='resume-lean-cancellation')throw new Error('Lean continuation requires --engine lean');
 const config={...JSON.parse(await readFile(resolve(root,lean?'public/evidence/lean-devnet.json':'public/evidence/devnet.json'),'utf8')),vault:null};
 if(lean&&config.engine!=='lean')throw new Error('Lean deployment configuration mismatch');
@@ -47,13 +47,19 @@ if(mode==='child'){
   }catch(error){process.send({id,ok:false,error:error.message,session:controller.publicSession()});}
   finally{busy=false;}
  });
-}else if(['run','resume-enrollment','resume-after-initialize','resume-after-rotation','resume-lean-cancellation'].includes(mode)){
+}else if(['run','resume-enrollment','resume-after-initialize','resume-after-rotation','resume-lean-cancellation','resume-hosted-baseline'].includes(mode)){
  if(mode==='run'){const guard=await open(resolve(dir,'started.lock'),'wx',0o600);await guard.close();}
  if(!options.payer)throw new Error('--payer requires a disposable devnet funding key file');
  const transport=createDevnetClient(options.rpc,rpcOptions),raw=Uint8Array.from(JSON.parse(await privateRead(resolve(options.payer))));
  const funder=await createKeyPairSignerFromBytes(raw);raw.fill(0);
  await transport.probe();if(await transport.balance(funder.address)<100_000_000n)throw new Error('Funding payer needs at least 0.1 free devnet SOL');
  const report=mode!=='run'?JSON.parse(await privateRead(resolve(dir,'report.json'))):{schema:1,release:['true','hosted'].includes(options.monitor)?'0.18.0':lean?'0.12.0':'0.5.0',engine:lean?'lean':'rust',...(lean?{scratch:config.scratch}:{}),status:'running',network:'devnet',startedAt:now(),completedAt:null,program:await transport.inspectProgram(config.program.program),funder:funder.address,scope:'Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.',devices:[],checks:[],transactions:[],currentStep:null};
+ if(mode==='resume-hosted-baseline'){
+  if(options.monitor!=='hosted'||report.engine!=='lean'||report.status!=='interrupted'||report.currentStep!==null||report.transactions.length!==6||!report.transactions.every(t=>t.ok)||!report.error.startsWith('Observer checkpoint baseline failed'))throw new Error('Continuation requires the stopped hosted baseline before recovery begins.');
+  const state=await transport.readVault(report.program.program,report.vault),last=report.transactions.at(-1),receipt=await transport.confirm(last.signature);
+  if(!receipt.ok||report.funder!==funder.address||last.step!=='enroll-and-deposit'||state.version!==1||state.nonce!==0n||state.balance!==10_000_000n||state.pending)throw new Error('Vault moved beyond the unused enrolled baseline; do not replay.');
+  report.attempts=[...(report.attempts??[]),{status:report.status,error:report.error,stoppedAt:now(),transactions:report.transactions.length,sourceHashes:report.sourceHashes,reason:'Resume the enrolled vault after checking its unchanged on-chain baseline. No funding, initialization or deposit is repeated.'}];delete report.error;report.status='running';
+ }
  if(mode==='resume-enrollment'){
   if(report.status!=='interrupted'||report.currentStep!=='enroll-and-deposit'||report.transactions.length!==4||!report.transactions.every(t=>t.device==='funder'&&t.ok)||!report.error.startsWith('Preflight: Approval expired'))throw new Error('Resume is restricted to a preflight-expired enrollment with only four funding receipts.');
   if(report.funder!==funder.address||(await transport.getAccount(report.vault)).value)throw new Error('Funding identity changed or vault already exists. Inspect manually.');
@@ -126,7 +132,7 @@ if(mode==='child'){
    for(const [device,role,name]of [[a,'operator','A'],[b,'recovery','B'],[c,'operator','C'],[d,'recovery','D']]){const created=await device.call('create',{role});assert.equal(created.session.keyCount,1);await device.call('save');report.devices.find(x=>x.processId===device.child.pid).payer=created.session.payer;const receipt=await transport.submit(depositInstruction(funder.address,created.session.payer,role==='operator'&&name==='A'?50_000_000n:10_000_000n),funder);report.transactions.push({device:'funder',step:'fund-'+name,...receipt});await saveReport();}
    check('Four distinct role processes and fee payers created',{processes:report.devices.map(x=>x.processId)});
   });
-  if(!['resume-after-rotation','resume-lean-cancellation'].includes(mode))await step('enroll-and-deposit',async()=>{
+  if(!['resume-after-rotation','resume-lean-cancellation','resume-hosted-baseline'].includes(mode))await step('enroll-and-deposit',async()=>{
    if(mode==='resume-after-initialize'){await a.call('save');await a.call('save',{name:'original.json'});await a.call('deposit',ack);await assert.rejects(()=>b.call('transfer',{...ack,recipient:funder.address,amount:'1'}),/operator/);check('Confirmed initialization reconciled; separate recovery cannot withdraw');return;}
    let proposal;
    if(mode==='resume-enrollment')proposal={format:'postbasis-enrollment',version:1,descriptor:(await a.call('refresh')).session.descriptor};

@@ -9,6 +9,10 @@ on:
         description: 'Optional dedicated lifecycle test vault for one controlled RPC failure'
         required: false
         type: string
+      validation_session_vault:
+        description: 'Optional unused dedicated vault for a bounded hosted lifecycle test'
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -26,7 +30,7 @@ concurrency:
 jobs:
   observe:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: ${{ inputs.validation_session_vault && 40 || 4 }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -37,4 +41,11 @@ jobs:
       - name: Refresh finalized observations and verify durable readback
         env:
           VALIDATION_FAULT_VAULT: ${{ inputs.validation_fault_vault }}
-        run: node scripts/run-hosted-monitor.mjs
+          VALIDATION_SESSION_VAULT: ${{ inputs.validation_session_vault }}
+        run: |
+          if [ -n "$VALIDATION_SESSION_VAULT" ]; then
+            test -z "$VALIDATION_FAULT_VAULT"
+            node scripts/run-hosted-validation.mjs
+          else
+            node scripts/run-hosted-monitor.mjs
+          fi
