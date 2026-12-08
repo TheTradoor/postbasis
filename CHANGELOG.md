@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.18.0
+
+- Add a finalized devnet recovery observer with persistent transaction cursors and stable event identities.
+- Reconcile intervening requests and cancellations, validate direct/CPI execution and report incomplete history.
+- Add atomic database publication, expiring leases, late-worker fencing and visible stale/degraded states.
+- Add restart, outage, timeout, concurrency, pagination and rollback regressions.
+- Retain the existing Lean program and signing flow; monitoring is outside the Lean proof boundary.
+
+
 ## 0.17.0
 
 - Add reproducible initialization mutations and lifecycle mutation interleavings against both compiled Lean and Rust vaults.

@@ -1,6 +1,6 @@
 {
   "name": "postbasis",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": true,
   "type": "module",
   "description": "Post-quantum authorization research for Solana",
@@ -11,7 +11,8 @@
     "test": "node --test tests/*.test.mjs",
     "evidence": "node scripts/evidence.mjs",
     "test:browser": "node tests/browser/automation/node_modules/@playwright/test/cli.js test --config tests/browser/automation/playwright.config.mjs",
-    "test:fuzz": "node scripts/check-fuzz.mjs"
+    "test:fuzz": "node scripts/check-fuzz.mjs",
+    "build:monitor": "node scripts/build-monitor.mjs"
   },
   "dependencies": {
     "@noble/post-quantum": "0.7.1",

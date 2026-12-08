@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Build the portable read-only recovery monitor
+        run: npm run build:monitor
       - name: Generate public signature and transport fixtures
         run: |
           node scripts/fixtures.mjs

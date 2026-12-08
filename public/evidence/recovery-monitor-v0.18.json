@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "release": "0.18.0",
+  "status": "passed",
+  "checkedAt": "2026-12-08T12:47:26.551Z",
+  "network": "devnet",
+  "target": {
+    "vault": "HfNxKsqg3jNbCep8uVAzNVBB8TTknQ2G7D7aaMfVo454",
+    "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+    "label": "Lean deployment validation vault"
+  },
+  "scope": "Current finalized account read and re-reading six previously finalized transactions from the v0.11 deployment validation. These are historical transactions, not a new recovery lifecycle.",
+  "baseline": {
+    "cursor": "5JxSj8pXGzy2YrMmoxdkJfoTaVZfM4gGr6otpj7BvLWgmjqEBTWiPoEdYeZLNLBcEcPXQGcpm8cdwDAoW7euPubw",
+    "snapshot": {
+      "slot": 530827265,
+      "version": 4,
+      "nonce": "9",
+      "operator": "4a64f5b5e6ea3e968e31dca9d84da1cb7a1af0c16ee128e0f386d885a87e71fd",
+      "recovery": "923a2be41c556caf6222f90e973b92ad95d435fe17f2b838d0369850e24e6e9e",
+      "pending": null,
+      "stateHash": "d90e7db7f5253b2050d4f4bf8ef6e48f74975b07ca1de4e79f15888f08247a7c"
+    },
+    "baselineAt": "2026-12-08T12:47:18.515Z",
+    "lastSuccess": "2026-12-08T12:47:18.515Z",
+    "lastAttempt": "2026-12-08T12:47:18.515Z",
+    "error": null,
+    "failureSince": null
+  },
+  "checks": [
+    {
+      "label": "Rotate operator with possession proof",
+      "signature": "F45MBb1j5nBLxBm9Jys8YXwCLkhDWjSwx3dG5BmVvrRzoqB4LWUZmnuXLnf6mWQwKQoM8pujyNMQFz1nnXi3NHK",
+      "slot": 529782671,
+      "kinds": [
+        "operator-changed"
+      ]
+    },
+    {
+      "label": "Request delayed recovery",
+      "signature": "66qpxzoTBoN3rhveSdA2g431B2FMtctMhhBwx1bJWL8mfnhUFUpb5rbZwTjoTLWc92F8FmJi4msPzSxvU5HFLp5d",
+      "slot": 529782727,
+      "kinds": [
+        "recovery-requested"
+      ]
+    },
+    {
+      "label": "Permissionless recovery completion",
+      "signature": "mQDHPWnCcpMfw8fdhyQZjftN4tbUHCdg2JHURYrnpSkQs8ZVkZbVmeP8PeUJ4urHJvbrjNRduHYk6qmF68nc7hy",
+      "slot": 529782940,
+      "kinds": [
+        "recovery-completed"
+      ]
+    },
+    {
+      "label": "Rotate recovery key",
+      "signature": "4TDh12CnpB95B9smfJZ3Ea6WuYWF9NEscesJWM5SHqAa8tnyx3R8sFQcHC1tEJwyXEcE1btoJf48SU5CF7pb5WBN",
+      "slot": 529783180,
+      "kinds": [
+        "recovery-key-changed"
+      ]
+    },
+    {
+      "label": "New recovery key request",
+      "signature": "21X3TRC1J1ibgUcjCdUQSt9pc7LdbT29hyuSgersjc2P2wPAaDo4UdQqX4a6vHh6Z1ktjQQpm5r7r2uC53nmCA8J",
+      "slot": 529783512,
+      "kinds": [
+        "recovery-requested"
+      ]
+    },
+    {
+      "label": "Current operator cancels recovery",
+      "signature": "21Y1EWZQgEgxia2b4cTKFJvyQ3WD4VB8Qt7aSs66zrM4ZC8UfNYW4PTwkoHUosdAnezBPFTUn1G5KjrTbRcoQNWh",
+      "slot": 529783638,
+      "kinds": [
+        "recovery-cancelled"
+      ]
+    }
+  ],
+  "newLifecycle": "pending devnet test funding"
+}

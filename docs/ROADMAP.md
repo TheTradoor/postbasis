@@ -85,3 +85,7 @@ The complete Lean vault supports initialization, transfer, both key rotations, r
 ## v0.17: reproducible differential mutation campaigns
 
 Implemented: seeded malformed initialization requests, lifecycle interleavings, replay rejection and account rollback comparisons between compiled Lean and Rust programs in LiteSVM. Success is recorded only after execution. This is bounded mutation testing, not exhaustive verification or an independent audit.
+
+## v0.18: persistent public devnet observation
+
+Implemented: durable finalized transaction cursors, recovery/authority event history, readiness observations, health/freshness reporting and restart/concurrency tests. The hosted watchlist contains public validation vaults. User registration, external notification delivery and production response guarantees remain open. See `docs/recovery-monitoring.md`.

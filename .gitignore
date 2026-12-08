@@ -22,3 +22,5 @@ lean/fixtures/lifecycle/
 /browser-results/
 /playwright-report/
 /test-results/
+
+/monitor-dist/
