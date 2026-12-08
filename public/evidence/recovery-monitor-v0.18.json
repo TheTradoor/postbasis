@@ -77,5 +77,8 @@
       ]
     }
   ],
-  "newLifecycle": "pending devnet test funding"
+  "newLifecycle": {
+    "status": "passed",
+    "record": "recovery-monitor-lifecycle-v0.18.json"
+  }
 }

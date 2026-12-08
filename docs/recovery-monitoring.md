@@ -20,7 +20,7 @@ The public API returns the latest 100 events plus the total saved count. Records
 
 ## Hosted operation
 
-The hosted scheduler is `.github/workflows/recovery-monitor.yml`, requested every five minutes on main. GitHub may delay scheduled jobs. The runner obtains a short-lived OIDC identity and claims a durable lease from the website. It reads finalized Solana data through the same portable observer, commits the bounded result, then reads the public API to verify persistence. The website owns the database and fences late commits. The runner does not persist credentials or observation state. The public reader also exposes the successful writer's GitHub run ID.
+The hosted scheduler is `.github/workflows/recovery-monitor.yml`, requested every five minutes on main. GitHub may delay scheduled jobs. The runner obtains a short-lived OIDC identity and claims a durable lease from the website. It reads finalized Solana data through the same portable observer, commits the bounded result, then reads the public API to verify persistence. The website owns the database and fences late commits. The runner does not persist credentials or observation state. The public reader also exposes the successful writer's GitHub run ID. A separate server-owned timestamp advances only after a successful scheduled event. Manual and deployment-triggered checks cannot establish or refresh this timestamp. The dashboard warns when automatic checks are unverified or overdue, even if a manual observation is recent.
 
 The writer verifies the issuer, audience, signature, expiry, immutable repository and owner IDs, branch, workflow path and event type. Accepted result fields are bounded and validated; unknown fields are rejected. Failed checks cannot advance the last verified state, baselines cannot be silently reset, and older snapshots cannot replace newer ones. No shared update secret is stored. An optional authenticated MCP tool reads the saved public record without triggering a chain check.
 
@@ -35,6 +35,17 @@ node scripts/build-monitor.mjs
 node scripts/verify-monitor-devnet.mjs
 ```
 
-The tests cover outages with intervening request/cancel transactions, pagination, missing and pruned history, wrong-cluster and malformed-account rejection, delayed account snapshots, failed transactions, inner instructions and address tables, RPC timeouts, stale status, database restart, duplicate events, concurrent workers, expired leases and atomic rollback after a database error. The devnet verification command reads six historical finalized transactions and a current account snapshot; it does not perform a new recovery lifecycle. A new lifecycle remains pending test-wallet funding.
+The tests cover outages with intervening request/cancel transactions, pagination, missing and pruned history, wrong-cluster and malformed-account rejection, delayed account snapshots, failed transactions, inner instructions and address tables, RPC timeouts, stale status, database restart, duplicate events, concurrent workers, expired leases and atomic rollback after a database error. The devnet verification command reads six historical finalized transactions and a current account snapshot; it does not perform a new recovery lifecycle. A separate funded v0.18 lifecycle now records 16 finalized transactions, 12 role-workflow checks and eight fresh-process observer checkpoints. Its local SQLite database retained ten distinct records, including both transactions during the injected observer outage. See `public/evidence/recovery-monitor-lifecycle-v0.18.json`; independently re-read all receipts with `node scripts/verify-monitor-lifecycle.mjs`. This test uses separate Node processes and a local observer database. Hosted storage and unattended scheduling are validated separately.
 
 The on-chain program, signing code and Lean proofs are unchanged. Monitoring JavaScript is outside the Lean proof boundary. This service is experimental and devnet-only, not an emergency recovery guarantee or a security audit.
+
+## Run a fresh funded lifecycle
+
+Use disposable devnet funds and keep the key file and state directory outside the repository. The runner will not automatically replay an interrupted signing phase.
+
+```sh
+node scripts/roles-devnet.mjs run --engine lean --monitor true --state /private/test-state --payer /private/devnet-payer.json --out /private/public-result.json
+node scripts/verify-monitor-lifecycle.mjs /private/public-result.json
+```
+
+The verifier performs reads only, spaces requests and applies bounded rate-limit retries. Transaction submission is never retried by this verifier.

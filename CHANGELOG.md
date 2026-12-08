@@ -6,6 +6,8 @@
 - Reconcile intervening requests and cancellations, validate direct/CPI execution and report incomplete history.
 - Add atomic database publication, expiring leases, late-worker fencing and visible stale/degraded states.
 - Add restart, outage, timeout, concurrency, pagination and rollback regressions.
+- Add a funded devnet lifecycle with fresh-process observer checkpoints and independent finalized-receipt verification.
+- Distinguish successful scheduled checks from manual and deployment-triggered observations in the hosted dashboard.
 - Retain the existing Lean program and signing flow; monitoring is outside the Lean proof boundary.
 
 

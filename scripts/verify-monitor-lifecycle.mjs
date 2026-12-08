@@ -14,7 +14,29 @@ for (const [path, expected] of Object.entries(report.sourceHashes)) {
   const actual = createHash('sha256').update(await readFile(path)).digest('hex');
   assert.equal(actual, expected, `Source provenance: ${path}`);
 }
-const target = report.monitor.target, rpc = createMonitorRpc();
+const target = report.monitor.target;
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+const rawRpc = createMonitorRpc({ fetcher: async (...args) => {
+  const response = await fetch(...args);
+  if (response.status === 429) {
+    const header = response.headers.get('retry-after');
+    const delay = header && /^\d+$/.test(header) ? Number(header) * 1000 : header ? Date.parse(header) - Date.now() : 0;
+    throw Object.assign(new Error('RPC read rate limit'), { retryAfter: Math.max(30_000, Number.isFinite(delay) ? delay : 0) });
+  }
+  return response;
+} });
+async function rpc(...args) {
+  // This verifier performs reads only. Space requests and honor server cooldowns.
+  await pause(1800);
+  for (let attempt = 0; ; attempt++) {
+    try { return await rawRpc(...args); }
+    catch (error) {
+      if (!error.retryAfter || attempt >= 2 || error.retryAfter > 120_000) throw error;
+      console.log(`Read-only verifier waiting ${error.retryAfter / 1000}s after RPC rate limit`);
+      for (let remaining = error.retryAfter; remaining > 0; remaining -= 30_000) await pause(Math.min(remaining, 30_000));
+    }
+  }
+}
 const final = report.monitor.checkpoints.at(-1).record;
 assert.equal(final.state.snapshot.pending, null); assert.equal(final.health, 'current');
 assert.equal(report.finalState.spendableLamports, '0');

@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "release": "0.18.0",
+  "engine": "lean",
+  "scratch": "ArUfSWs4m3ZoQ3mBVQbSZtaRmES8sMUQVPt25zfVzaJC",
+  "status": "passed",
+  "network": "devnet",
+  "startedAt": "2026-12-08T15:24:14.097Z",
+  "completedAt": "2026-12-08T15:40:57.688Z",
+  "program": {
+    "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+    "programData": "E4tLSwaC5UBNy11JgLSVs3krCnoAKkvoHu3CCAwFFwSa",
+    "deploymentSlot": "529782067",
+    "upgradeAuthority": "B49w2JQYShbxRxJYZoi3QjcHfVKdfYZR4HqK8AtsJQyW",
+    "binaryBytes": 32816,
+    "binarySha256": "98216beb8b93c73e762cb11660f72b6546c20d9ede06cd97b17bd44e94c73f66",
+    "checkedAt": "2026-12-08T15:24:15.517Z"
+  },
+  "funder": "B2tz18P42eG9ZjX9RBEDbsT1mPKyZBDFoLyxdWpeagHT",
+  "scope": "Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.",
+  "devices": [
+    {
+      "name": "operator-a",
+      "processId": 16,
+      "startedAt": "2026-12-08T15:24:15.526Z",
+      "payer": "JCNbomixApRz43hZb3eBQWcqCv6gTJhu6YNqtihGkF9u"
+    },
+    {
+      "name": "recovery-b",
+      "processId": 28,
+      "startedAt": "2026-12-08T15:24:28.994Z",
+      "payer": "BuFzruSfqmP47axAPNJdw8tDH9eGsEXb4i7PfxefubHN"
+    },
+    {
+      "name": "operator-c",
+      "processId": 40,
+      "startedAt": "2026-12-08T15:24:42.602Z",
+      "payer": "Hg3wfYBt5LX5p5sRoXWN9oDBEJTHk3iWG9dne6qYUiRA"
+    },
+    {
+      "name": "recovery-d",
+      "processId": 52,
+      "startedAt": "2026-12-08T15:24:58.086Z",
+      "payer": "2FKectRJyL3jEi9JAc65hqrhsAmnA5nroe3JMHD1boPm"
+    },
+    {
+      "name": "operator-c",
+      "processId": 88,
+      "startedAt": "2026-12-08T15:29:50.289Z"
+    },
+    {
+      "name": "operator-a",
+      "processId": 112,
+      "startedAt": "2026-12-08T15:31:52.642Z"
+    },
+    {
+      "name": "operator-e",
+      "processId": 136,
+      "startedAt": "2026-12-08T15:33:59.836Z",
+      "payer": "DzauxyeokrXyNp69QBX1FPm656URBSy5cx65TRQZrcZj"
+    },
+    {
+      "name": "operator-e",
+      "processId": 184,
+      "startedAt": "2026-12-08T15:38:48.338Z"
+    },
+    {
+      "name": "operator-e",
+      "processId": 196,
+      "startedAt": "2026-12-08T15:39:26.495Z"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Four distinct role processes and fee payers created",
+      "status": "passed",
+      "at": "2026-12-08T15:27:19.765Z",
+      "processes": [
+        16,
+        28,
+        40,
+        52
+      ]
+    },
+    {
+      "name": "Independent enrollment confirmed; recovery device cannot withdraw",
+      "status": "passed",
+      "at": "2026-12-08T15:28:50.340Z"
+    },
+    {
+      "name": "operator-c restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-08T15:30:22.537Z",
+      "processId": 88
+    },
+    {
+      "name": "Operator A terminated; restored C controls recovered vault",
+      "status": "passed",
+      "at": "2026-12-08T15:31:52.640Z",
+      "operator": "73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff"
+    },
+    {
+      "name": "operator-a restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-08T15:32:21.061Z",
+      "processId": 112
+    },
+    {
+      "name": "Old operator backup cannot sign after recovery",
+      "status": "passed",
+      "at": "2026-12-08T15:32:26.986Z"
+    },
+    {
+      "name": "Recovery B retired; separate recovery D active",
+      "status": "passed",
+      "at": "2026-12-08T15:33:59.830Z"
+    },
+    {
+      "name": "Operator C retired; independent E controls the vault",
+      "status": "passed",
+      "at": "2026-12-08T15:35:57.196Z"
+    },
+    {
+      "name": "Current recovery D can request recovery; operator E cancels and restores withdrawals",
+      "status": "passed",
+      "at": "2026-12-08T15:38:19.599Z"
+    },
+    {
+      "name": "operator-e restored one role without submission",
+      "status": "passed",
+      "at": "2026-12-08T15:39:16.651Z",
+      "processId": 184
+    },
+    {
+      "name": "Original signature reconciled after process restart without resubmission",
+      "status": "passed",
+      "at": "2026-12-08T15:39:26.485Z"
+    },
+    {
+      "name": "RPC failure blocks signing; final spendable deposits returned to funder",
+      "status": "passed",
+      "at": "2026-12-08T15:40:49.216Z"
+    }
+  ],
+  "transactions": [
+    {
+      "device": "funder",
+      "step": "fund-A",
+      "signature": "3LTqwHZFQxU6dxhTfL9XfiZydkCnfwoFybMAXJcuBdrt4PASfixWf59Lij21rb3132yEfLxH3g2JmeyuSTpQT53j",
+      "explorer": "https://explorer.solana.com/tx/3LTqwHZFQxU6dxhTfL9XfiZydkCnfwoFybMAXJcuBdrt4PASfixWf59Lij21rb3132yEfLxH3g2JmeyuSTpQT53j?cluster=devnet",
+      "slot": "530866890",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796743538",
+      "observedAt": "2026-12-08T15:25:43.752Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "funder",
+      "step": "fund-B",
+      "signature": "4hLHc7m8XG3G6x2Tcg2nwsjp9xG1fq19ZZJkVyGagJvWCmCpiMxffm7WaU8U7jfqiRBT5naJ9uEhGFRrp67qDwvA",
+      "explorer": "https://explorer.solana.com/tx/4hLHc7m8XG3G6x2Tcg2nwsjp9xG1fq19ZZJkVyGagJvWCmCpiMxffm7WaU8U7jfqiRBT5naJ9uEhGFRrp67qDwvA?cluster=devnet",
+      "slot": "530867052",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796743578",
+      "observedAt": "2026-12-08T15:26:22.919Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "funder",
+      "step": "fund-C",
+      "signature": "Zw7jvt35t75yoAYomp1mgowwiQTpkm2CzAH8yXhgayuUDQR5hv5ZHFNUYmtVQ5XYQVyUYEoj43xAqBPAkU1iAYv",
+      "explorer": "https://explorer.solana.com/tx/Zw7jvt35t75yoAYomp1mgowwiQTpkm2CzAH8yXhgayuUDQR5hv5ZHFNUYmtVQ5XYQVyUYEoj43xAqBPAkU1iAYv?cluster=devnet",
+      "slot": "530867186",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796743609",
+      "observedAt": "2026-12-08T15:26:53.557Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "funder",
+      "step": "fund-D",
+      "signature": "54xTC3H9BcZp1CXJhGgUZH9773yGqxU4xXDXAKF3t5UX9gHUFbM7SakmQS16rj3N76ghsNSYHLak7vgPiciRQuHc",
+      "explorer": "https://explorer.solana.com/tx/54xTC3H9BcZp1CXJhGgUZH9773yGqxU4xXDXAKF3t5UX9gHUFbM7SakmQS16rj3N76ghsNSYHLak7vgPiciRQuHc?cluster=devnet",
+      "slot": "530867292",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796743635",
+      "observedAt": "2026-12-08T15:27:19.764Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-a",
+      "step": "enroll-and-deposit",
+      "signature": "4oPMbxr3hCETAtyi5NGfQJnJn2x5XJoxYmGidiv5YmFcd8bvB7fx6H9r6Y9fsvtKuhjFS9mkpipy6TDuEDj5C6aa",
+      "explorer": "https://explorer.solana.com/tx/4oPMbxr3hCETAtyi5NGfQJnJn2x5XJoxYmGidiv5YmFcd8bvB7fx6H9r6Y9fsvtKuhjFS9mkpipy6TDuEDj5C6aa?cluster=devnet",
+      "slot": "530867457",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1043116",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1043060 of 1251740 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796743674",
+      "observedAt": "2026-12-08T15:27:59.304Z",
+      "transactionBytes": 3501,
+      "simulationUnits": "1043116",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-a",
+      "step": "enroll-and-deposit",
+      "signature": "5iSphS8Uj3J5frZttBQFRsLBVf9GbUFz3v7K5gFyhkZrKfWkRdUiKjhdDmL2Nvn8dxM4AUHCn1FpspySVb6zCkvM",
+      "explorer": "https://explorer.solana.com/tx/5iSphS8Uj3J5frZttBQFRsLBVf9GbUFz3v7K5gFyhkZrKfWkRdUiKjhdDmL2Nvn8dxM4AUHCn1FpspySVb6zCkvM?cluster=devnet",
+      "slot": "530867566",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796743701",
+      "observedAt": "2026-12-08T15:28:25.485Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "recovery-b",
+      "step": "recover-to-third-device",
+      "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+      "explorer": "https://explorer.solana.com/tx/3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8?cluster=devnet",
+      "slot": "530867838",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1060166",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1060110 of 1272200 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796743766",
+      "observedAt": "2026-12-08T15:29:30.752Z",
+      "transactionBytes": 2720,
+      "simulationUnits": "1060166",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "recovery-b",
+      "step": "recover-to-third-device",
+      "signature": "AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4",
+      "explorer": "https://explorer.solana.com/tx/AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4?cluster=devnet",
+      "slot": "530868172",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1756",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1700 of 20000 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796743846",
+      "observedAt": "2026-12-08T15:30:50.663Z",
+      "transactionBytes": 294,
+      "simulationUnits": "1756",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-c",
+      "step": "recover-to-third-device",
+      "signature": "5To3xk2kqdC4UXBYJyYMatWRSRVG6Kz8YZuezueUvCJ9LkSPVwyVnaZEUDZnVVnomr68ibn6DeHRqJcwhBdnR7xo",
+      "explorer": "https://explorer.solana.com/tx/5To3xk2kqdC4UXBYJyYMatWRSRVG6Kz8YZuezueUvCJ9LkSPVwyVnaZEUDZnVVnomr68ibn6DeHRqJcwhBdnR7xo?cluster=devnet",
+      "slot": "530868395",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "518169",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 518113 of 621803 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796743900",
+      "observedAt": "2026-12-08T15:31:44.612Z",
+      "transactionBytes": 1190,
+      "simulationUnits": "518169",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-c",
+      "step": "rotate-recovery-device",
+      "signature": "4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ",
+      "explorer": "https://explorer.solana.com/tx/4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ?cluster=devnet",
+      "slot": "530868734",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1060944",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1060888 of 1273133 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796743980",
+      "observedAt": "2026-12-08T15:33:05.105Z",
+      "transactionBytes": 2720,
+      "simulationUnits": "1060944",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "funder",
+      "step": "fund-E",
+      "signature": "2VGgRcowsUuLHcuj59pwXfMuB7ZUKgAXV3GU99UEzATCdUXjTbXRXYf1jD1kVmpZ7AhjUniTE6ni9EZMJAvTNkV",
+      "explorer": "https://explorer.solana.com/tx/2VGgRcowsUuLHcuj59pwXfMuB7ZUKgAXV3GU99UEzATCdUXjTbXRXYf1jD1kVmpZ7AhjUniTE6ni9EZMJAvTNkV?cluster=devnet",
+      "slot": "530869202",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "150",
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success"
+      ],
+      "blockTime": "1796744092",
+      "observedAt": "2026-12-08T15:34:56.521Z",
+      "transactionBytes": 240,
+      "simulationUnits": "150",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-c",
+      "step": "operator-rotation-and-cancellation",
+      "signature": "64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL",
+      "explorer": "https://explorer.solana.com/tx/64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL?cluster=devnet",
+      "slot": "530869292",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1035047",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1034991 of 1242057 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796744113",
+      "observedAt": "2026-12-08T15:35:18.859Z",
+      "transactionBytes": 2720,
+      "simulationUnits": "1035047",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "recovery-d",
+      "step": "operator-rotation-and-cancellation",
+      "signature": "4USX9WzyuDGfRtXTUVzxFwrjK6ETc1kznbVpjspMK37d4RRQ3iYqDmsJv7EgcCVawnL7YQwEzEn1ox5d3H6LsKFw",
+      "explorer": "https://explorer.solana.com/tx/4USX9WzyuDGfRtXTUVzxFwrjK6ETc1kznbVpjspMK37d4RRQ3iYqDmsJv7EgcCVawnL7YQwEzEn1ox5d3H6LsKFw?cluster=devnet",
+      "slot": "530869684",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "1047282",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 1047226 of 1256739 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796744207",
+      "observedAt": "2026-12-08T15:36:52.252Z",
+      "transactionBytes": 2720,
+      "simulationUnits": "1047282",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-e",
+      "step": "operator-rotation-and-cancellation",
+      "signature": "2bspuRHcF8ZRxcaxMjvrjmm8d5bn1LkFKe2q6bsLEhMPEpjZVpkn84UnussFPVYfrqPPpDuZVSUqRQ74AwLnAZ7R",
+      "explorer": "https://explorer.solana.com/tx/2bspuRHcF8ZRxcaxMjvrjmm8d5bn1LkFKe2q6bsLEhMPEpjZVpkn84UnussFPVYfrqPPpDuZVSUqRQ74AwLnAZ7R?cluster=devnet",
+      "slot": "530869956",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "531323",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 531267 of 637588 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796744273",
+      "observedAt": "2026-12-08T15:37:57.492Z",
+      "transactionBytes": 1157,
+      "simulationUnits": "531323",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-e",
+      "step": "ambiguous-submit-and-restore",
+      "signature": "4oHkPKdMD1a21sfpc3966UT5wrLyGfhrcEb21k78DWEpA7DYSDmx3w1Xjac5DUsCpHAHShkuX8Q7bfmNYyD1JoT3",
+      "explorer": "https://explorer.solana.com/tx/4oHkPKdMD1a21sfpc3966UT5wrLyGfhrcEb21k78DWEpA7DYSDmx3w1Xjac5DUsCpHAHShkuX8Q7bfmNYyD1JoT3?cluster=devnet",
+      "slot": "530870167",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "518160",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 518104 of 621792 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796744323",
+      "observedAt": "2026-12-08T15:38:48.252Z",
+      "transactionBytes": 1190,
+      "simulationUnits": "518160",
+      "expectedErrorCode": null,
+      "matched": true
+    },
+    {
+      "device": "operator-e",
+      "step": "rpc-failure-and-final-withdrawal",
+      "signature": "5FC8cwMBTe1ZtsyqvmDWjysqP5xTr92o7onxyu4S4gyQtRW3WYoh24RwLrvvPXNhBPN4BDkar6SUZg4yVahz3Eqz",
+      "explorer": "https://explorer.solana.com/tx/5FC8cwMBTe1ZtsyqvmDWjysqP5xTr92o7onxyu4S4gyQtRW3WYoh24RwLrvvPXNhBPN4BDkar6SUZg4yVahz3Eqz?cluster=devnet",
+      "slot": "530870583",
+      "confirmation": "finalized",
+      "ok": true,
+      "error": null,
+      "feeLamports": "5000",
+      "computeUnits": "518438",
+      "logs": [
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT consumed 518382 of 622126 compute units",
+        "Program 87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT success"
+      ],
+      "blockTime": "1796744422",
+      "observedAt": "2026-12-08T15:40:26.432Z",
+      "transactionBytes": 1190,
+      "simulationUnits": "518438",
+      "expectedErrorCode": null,
+      "matched": true
+    }
+  ],
+  "currentStep": null,
+  "sourceHashes": {
+    "src/role-controller.mjs": "b7458918cdaceeaf0e0a2454a2a70a47475edb9cb76ca38d86fe9ba0d715c5b9",
+    "src/role-protocol.mjs": "64a8b8274f40b51afaa6b3006b59a42a4afb931c4547a626439e0e34982101af",
+    "src/session-backup.mjs": "725058e906990f6566fbfbdff0cdb925b46c9c0cfa9d95f8678f4ace762ea262",
+    "src/lean-transport.mjs": "d784d7dd6900e7a0472a85c3885d282399a9300f55847b19bea41e7592090264",
+    "src/devnet.mjs": "0963eb63610b3b5559121002b358162b326c8870a6739efb6be6713ee60a3f3b",
+    "src/rpc-policy.mjs": "2eb5308eb35d7e1b12fa6b88eaa5a91e5b1b3a3b429ce4c7b08c873c31988df5",
+    "scripts/roles-devnet.mjs": "199ccb1b9ed540a8c9683331bee43eb0d8cfd96e93b260326ae89da589af8aed",
+    "src/server-monitor.mjs": "f32b00ace366deccf652b787069dea84f2c89ac4bdb286d9ee86ac4f98a8ff3f",
+    "src/monitor-store.mjs": "7c39d2ce80b7b61d11eb6bf8945e1a94d3eeae84f6b2b8526d5475a047c01e2b",
+    "scripts/monitor-devnet-checkpoint.mjs": "40a3903d4027b79b640cf32c23590fa89fdc03a0788805e5c2df35065acb78c8"
+  },
+  "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+  "replacement": "73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff",
+  "monitorReadyAt": "530867938",
+  "finalState": {
+    "address": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+    "operator": "01f52b756b624bb512f40e98bef82002f0173ff1701baa8993dcb75206b3db4e",
+    "recovery": "522548224127fbb70c611c2ecb39e8e7bbdad527200d11787eb6afa403f24d63",
+    "version": 4,
+    "nonce": "9",
+    "spendableLamports": "0",
+    "pending": null
+  },
+  "monitor": {
+    "target": {
+      "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+      "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+      "label": "v0.18 recovery validation vault"
+    },
+    "checkpoints": [
+      {
+        "phase": "baseline",
+        "processId": 64,
+        "at": "2026-12-08T15:28:58.450Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "5iSphS8Uj3J5frZttBQFRsLBVf9GbUFz3v7K5gFyhkZrKfWkRdUiKjhdDmL2Nvn8dxM4AUHCn1FpspySVb6zCkvM",
+            "snapshot": {
+              "slot": 530867717,
+              "version": 1,
+              "nonce": "0",
+              "operator": "28f94a8478f492e39f11d525f67f051c8e2763a903dde3a643ce67576730a762",
+              "recovery": "0a07c7b1c587a4739e48971f9ed352ed5db30139f52891b347a9310c0a7fa7c0",
+              "pending": null,
+              "stateHash": "32d611c3c1681ddf30140cd6352a712169f44b15f94886107f63cf37e36f9445"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:28:56.666Z",
+            "lastAttempt": "2026-12-08T15:28:56.666Z",
+            "error": null,
+            "failureSince": null
+          },
+          "health": "current",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 1
+        }
+      },
+      {
+        "phase": "requested",
+        "processId": 76,
+        "at": "2026-12-08T15:29:50.203Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+            "snapshot": {
+              "slot": 530867935,
+              "version": 1,
+              "nonce": "1",
+              "operator": "28f94a8478f492e39f11d525f67f051c8e2763a903dde3a643ce67576730a762",
+              "recovery": "0a07c7b1c587a4739e48971f9ed352ed5db30139f52891b347a9310c0a7fa7c0",
+              "pending": {
+                "fingerprint": "73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff",
+                "readyAt": "530867938",
+                "ready": false
+              },
+              "stateHash": "2cd4c0dd5584f8730eb1e86525fea132ab07f7f1f7d9975c928aabcffe278b36"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:29:48.043Z",
+            "lastAttempt": "2026-12-08T15:29:48.043Z",
+            "error": null,
+            "failureSince": null
+          },
+          "health": "current",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8:0",
+              "kind": "recovery-requested",
+              "slot": 530867838,
+              "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:29:48.043Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 2
+        }
+      },
+      {
+        "phase": "ready",
+        "processId": 100,
+        "at": "2026-12-08T15:30:34.191Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+            "snapshot": {
+              "slot": 530868117,
+              "version": 1,
+              "nonce": "1",
+              "operator": "28f94a8478f492e39f11d525f67f051c8e2763a903dde3a643ce67576730a762",
+              "recovery": "0a07c7b1c587a4739e48971f9ed352ed5db30139f52891b347a9310c0a7fa7c0",
+              "pending": {
+                "fingerprint": "73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff",
+                "readyAt": "530867938",
+                "ready": true
+              },
+              "stateHash": "2cd4c0dd5584f8730eb1e86525fea132ab07f7f1f7d9975c928aabcffe278b36"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:30:32.567Z",
+            "lastAttempt": "2026-12-08T15:30:32.567Z",
+            "error": null,
+            "failureSince": null
+          },
+          "health": "current",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:ready:73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff:530867938",
+              "kind": "recovery-ready-observed",
+              "slot": 530868117,
+              "observedAt": "2026-12-08T15:30:32.567Z",
+              "source": "finalized-account",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8:0",
+              "kind": "recovery-requested",
+              "slot": 530867838,
+              "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:29:48.043Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 3
+        }
+      },
+      {
+        "phase": "completed",
+        "processId": 124,
+        "at": "2026-12-08T15:32:35.063Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "5To3xk2kqdC4UXBYJyYMatWRSRVG6Kz8YZuezueUvCJ9LkSPVwyVnaZEUDZnVVnomr68ibn6DeHRqJcwhBdnR7xo",
+            "snapshot": {
+              "slot": 530868621,
+              "version": 2,
+              "nonce": "3",
+              "operator": "73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff",
+              "recovery": "0a07c7b1c587a4739e48971f9ed352ed5db30139f52891b347a9310c0a7fa7c0",
+              "pending": null,
+              "stateHash": "274e0ba812a15cdd63fb7405953b0ac5ab1227682ba070d7e7799a128a989557"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:32:32.352Z",
+            "lastAttempt": "2026-12-08T15:32:32.352Z",
+            "error": null,
+            "failureSince": null
+          },
+          "health": "current",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4:0",
+              "kind": "recovery-completed",
+              "slot": 530868172,
+              "signature": "AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:32:32.352Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:ready:73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff:530867938",
+              "kind": "recovery-ready-observed",
+              "slot": 530868117,
+              "observedAt": "2026-12-08T15:30:32.567Z",
+              "source": "finalized-account",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8:0",
+              "kind": "recovery-requested",
+              "slot": 530867838,
+              "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:29:48.043Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 4
+        }
+      },
+      {
+        "phase": "before-cancellation",
+        "processId": 148,
+        "at": "2026-12-08T15:36:08.479Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL",
+            "snapshot": {
+              "slot": 530869518,
+              "version": 4,
+              "nonce": "5",
+              "operator": "01f52b756b624bb512f40e98bef82002f0173ff1701baa8993dcb75206b3db4e",
+              "recovery": "522548224127fbb70c611c2ecb39e8e7bbdad527200d11787eb6afa403f24d63",
+              "pending": null,
+              "stateHash": "036e7b6e99a0f6adf581b94bcb707a3cc55b5a91eb67899ddf94161e392517d8"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:36:05.862Z",
+            "lastAttempt": "2026-12-08T15:36:05.862Z",
+            "error": null,
+            "failureSince": null
+          },
+          "health": "current",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL:0",
+              "kind": "operator-changed",
+              "slot": 530869292,
+              "signature": "64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ:0",
+              "kind": "recovery-key-changed",
+              "slot": 530868734,
+              "signature": "4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4:0",
+              "kind": "recovery-completed",
+              "slot": 530868172,
+              "signature": "AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:32:32.352Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:ready:73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff:530867938",
+              "kind": "recovery-ready-observed",
+              "slot": 530868117,
+              "observedAt": "2026-12-08T15:30:32.567Z",
+              "source": "finalized-account",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8:0",
+              "kind": "recovery-requested",
+              "slot": 530867838,
+              "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:29:48.043Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 6
+        }
+      },
+      {
+        "phase": "outage",
+        "processId": 160,
+        "at": "2026-12-08T15:36:08.595Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL",
+            "snapshot": {
+              "slot": 530869518,
+              "version": 4,
+              "nonce": "5",
+              "operator": "01f52b756b624bb512f40e98bef82002f0173ff1701baa8993dcb75206b3db4e",
+              "recovery": "522548224127fbb70c611c2ecb39e8e7bbdad527200d11787eb6afa403f24d63",
+              "pending": null,
+              "stateHash": "036e7b6e99a0f6adf581b94bcb707a3cc55b5a91eb67899ddf94161e392517d8"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:36:05.862Z",
+            "lastAttempt": "2026-12-08T15:36:08.591Z",
+            "error": "Injected observer RPC outage",
+            "failureSince": "2026-12-08T15:36:08.591Z"
+          },
+          "health": "degraded",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:unavailable:2026-12-08T15:36:08.591Z",
+              "kind": "observation-failed",
+              "observedAt": "2026-12-08T15:36:08.591Z",
+              "slot": 530869518,
+              "signature": null,
+              "source": "monitor",
+              "message": "Injected observer RPC outage"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL:0",
+              "kind": "operator-changed",
+              "slot": 530869292,
+              "signature": "64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ:0",
+              "kind": "recovery-key-changed",
+              "slot": 530868734,
+              "signature": "4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4:0",
+              "kind": "recovery-completed",
+              "slot": 530868172,
+              "signature": "AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:32:32.352Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:ready:73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff:530867938",
+              "kind": "recovery-ready-observed",
+              "slot": 530868117,
+              "observedAt": "2026-12-08T15:30:32.567Z",
+              "source": "finalized-account",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8:0",
+              "kind": "recovery-requested",
+              "slot": 530867838,
+              "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:29:48.043Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 7
+        }
+      },
+      {
+        "phase": "cancelled",
+        "processId": 172,
+        "at": "2026-12-08T15:38:31.371Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "2bspuRHcF8ZRxcaxMjvrjmm8d5bn1LkFKe2q6bsLEhMPEpjZVpkn84UnussFPVYfrqPPpDuZVSUqRQ74AwLnAZ7R",
+            "snapshot": {
+              "slot": 530870111,
+              "version": 4,
+              "nonce": "7",
+              "operator": "01f52b756b624bb512f40e98bef82002f0173ff1701baa8993dcb75206b3db4e",
+              "recovery": "522548224127fbb70c611c2ecb39e8e7bbdad527200d11787eb6afa403f24d63",
+              "pending": null,
+              "stateHash": "6a5fd85a043a95d66f2334b4c0b48d04913cbb726a3e92da067441241e67b5d5"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:38:28.636Z",
+            "lastAttempt": "2026-12-08T15:38:28.636Z",
+            "error": null,
+            "failureSince": null
+          },
+          "health": "current",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:4USX9WzyuDGfRtXTUVzxFwrjK6ETc1kznbVpjspMK37d4RRQ3iYqDmsJv7EgcCVawnL7YQwEzEn1ox5d3H6LsKFw:0",
+              "kind": "recovery-requested",
+              "slot": 530869684,
+              "signature": "4USX9WzyuDGfRtXTUVzxFwrjK6ETc1kznbVpjspMK37d4RRQ3iYqDmsJv7EgcCVawnL7YQwEzEn1ox5d3H6LsKFw",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:38:28.636Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:2bspuRHcF8ZRxcaxMjvrjmm8d5bn1LkFKe2q6bsLEhMPEpjZVpkn84UnussFPVYfrqPPpDuZVSUqRQ74AwLnAZ7R:0",
+              "kind": "recovery-cancelled",
+              "slot": 530869956,
+              "signature": "2bspuRHcF8ZRxcaxMjvrjmm8d5bn1LkFKe2q6bsLEhMPEpjZVpkn84UnussFPVYfrqPPpDuZVSUqRQ74AwLnAZ7R",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:38:28.636Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:restored:2026-12-08T15:36:08.591Z",
+              "kind": "connection-restored",
+              "slot": 530870111,
+              "observedAt": "2026-12-08T15:38:28.636Z",
+              "source": "monitor",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:unavailable:2026-12-08T15:36:08.591Z",
+              "kind": "observation-failed",
+              "observedAt": "2026-12-08T15:36:08.591Z",
+              "slot": 530869518,
+              "signature": null,
+              "source": "monitor",
+              "message": "Injected observer RPC outage"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL:0",
+              "kind": "operator-changed",
+              "slot": 530869292,
+              "signature": "64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ:0",
+              "kind": "recovery-key-changed",
+              "slot": 530868734,
+              "signature": "4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4:0",
+              "kind": "recovery-completed",
+              "slot": 530868172,
+              "signature": "AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:32:32.352Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:ready:73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff:530867938",
+              "kind": "recovery-ready-observed",
+              "slot": 530868117,
+              "observedAt": "2026-12-08T15:30:32.567Z",
+              "source": "finalized-account",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8:0",
+              "kind": "recovery-requested",
+              "slot": 530867838,
+              "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:29:48.043Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 10
+        }
+      },
+      {
+        "phase": "final",
+        "processId": 208,
+        "at": "2026-12-08T15:40:57.678Z",
+        "record": {
+          "vault": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD",
+          "program": "87LdMFVPxyKT6xx8PPSxcJufrzBfZPwe3GaNJP6zHxPT",
+          "label": "v0.18 recovery validation vault",
+          "state": {
+            "cursor": "5FC8cwMBTe1ZtsyqvmDWjysqP5xTr92o7onxyu4S4gyQtRW3WYoh24RwLrvvPXNhBPN4BDkar6SUZg4yVahz3Eqz",
+            "snapshot": {
+              "slot": 530870725,
+              "version": 4,
+              "nonce": "9",
+              "operator": "01f52b756b624bb512f40e98bef82002f0173ff1701baa8993dcb75206b3db4e",
+              "recovery": "522548224127fbb70c611c2ecb39e8e7bbdad527200d11787eb6afa403f24d63",
+              "pending": null,
+              "stateHash": "5131663c19086fd4b836d89b2a6f02caed0eeb366f49c0eeda21fb7a2fb69549"
+            },
+            "baselineAt": "2026-12-08T15:28:56.666Z",
+            "lastSuccess": "2026-12-08T15:40:55.087Z",
+            "lastAttempt": "2026-12-08T15:40:55.087Z",
+            "error": null,
+            "failureSince": null
+          },
+          "health": "current",
+          "events": [
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:4USX9WzyuDGfRtXTUVzxFwrjK6ETc1kznbVpjspMK37d4RRQ3iYqDmsJv7EgcCVawnL7YQwEzEn1ox5d3H6LsKFw:0",
+              "kind": "recovery-requested",
+              "slot": 530869684,
+              "signature": "4USX9WzyuDGfRtXTUVzxFwrjK6ETc1kznbVpjspMK37d4RRQ3iYqDmsJv7EgcCVawnL7YQwEzEn1ox5d3H6LsKFw",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:38:28.636Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:2bspuRHcF8ZRxcaxMjvrjmm8d5bn1LkFKe2q6bsLEhMPEpjZVpkn84UnussFPVYfrqPPpDuZVSUqRQ74AwLnAZ7R:0",
+              "kind": "recovery-cancelled",
+              "slot": 530869956,
+              "signature": "2bspuRHcF8ZRxcaxMjvrjmm8d5bn1LkFKe2q6bsLEhMPEpjZVpkn84UnussFPVYfrqPPpDuZVSUqRQ74AwLnAZ7R",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:38:28.636Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:restored:2026-12-08T15:36:08.591Z",
+              "kind": "connection-restored",
+              "slot": 530870111,
+              "observedAt": "2026-12-08T15:38:28.636Z",
+              "source": "monitor",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:unavailable:2026-12-08T15:36:08.591Z",
+              "kind": "observation-failed",
+              "observedAt": "2026-12-08T15:36:08.591Z",
+              "slot": 530869518,
+              "signature": null,
+              "source": "monitor",
+              "message": "Injected observer RPC outage"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL:0",
+              "kind": "operator-changed",
+              "slot": 530869292,
+              "signature": "64suu1SEXoQYN5xPtwu97xksQ92YgCvuKmNrs4vt4xq8hV3d4HXiwWSGBQthkGpMS6KdW7vEtZCKL744swbBTEDL",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ:0",
+              "kind": "recovery-key-changed",
+              "slot": 530868734,
+              "signature": "4At5p5UgYDTYRawfMuNYU2DgmaDMiTF5Q7nu4LYyx2ZvqfaXjR54UYtLemagwsWNqe4ZjwtYBvZzHSX5YsUedVZ",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:36:05.862Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4:0",
+              "kind": "recovery-completed",
+              "slot": 530868172,
+              "signature": "AzXTawpYES9AgpXY7CoRp63qxT95tzKJoGCmrxk9vsVdjsTqWHbkea2mH3eL4ZnsTkC7kyot8qUarXkrv2xQod4",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:32:32.352Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:ready:73dd50f180c8f00db4d83cf17fb4c123b3f74ed836990b40b8c2dbe6b32757ff:530867938",
+              "kind": "recovery-ready-observed",
+              "slot": 530868117,
+              "observedAt": "2026-12-08T15:30:32.567Z",
+              "source": "finalized-account",
+              "signature": null
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:tx:3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8:0",
+              "kind": "recovery-requested",
+              "slot": 530867838,
+              "signature": "3WqjMsSP9Q24mDPuRVb7DEggXD7yEpBGZbcJ1TJEVHZjf2ayRCby1FTz8VH6zDa69Fjr9D2gS9kMMtXuJA8Czc8",
+              "instruction": "0",
+              "observedAt": "2026-12-08T15:29:48.043Z",
+              "source": "finalized-transaction"
+            },
+            {
+              "id": "CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD:baseline",
+              "kind": "baseline",
+              "slot": 530867717,
+              "observedAt": "2026-12-08T15:28:56.666Z",
+              "source": "finalized-account",
+              "signature": null
+            }
+          ],
+          "eventCount": 10
+        }
+      }
+    ]
+  },
+  "transactionCount": 16,
+  "checkCount": 12,
+  "independentVerification": {
+    "status": "passed",
+    "commitment": "finalized",
+    "checkedAt": "2026-12-08T15:43:18.252614Z",
+    "finalizedReceipts": 16,
+    "matchedLifecycleEvents": 6,
+    "verifierSha256": "a160849f728c42d7b1c72a22284dfb5673e85a65e687121e43c8a116b17f7ff5"
+  },
+  "verificationNotes": [
+    "The first independent receipt re-read reached RPC HTTP 429. The read-only verifier was paced and given bounded retries honoring Retry-After. The complete re-read then passed. No transactions were resubmitted."
+  ],
+  "observerScope": "Eight separate Node observer processes reopen a local SQLite database while reading real finalized Solana devnet data. Hosted database and unattended scheduling are separate checks."
+}
