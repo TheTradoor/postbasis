@@ -48,3 +48,20 @@ test('temporary rate limits retry bounded reads and respect longer provider dela
   const unavailable = await readDevnet(request(call('getGenesisHash', [])), secret, async () => { calls++; return new Response(null, { status: 429 }); });
   assert.equal(unavailable.status, 503); assert.equal(calls, 3);
 });
+
+test('an enrolled provider key selects only Helius devnet and is never returned to the caller', async () => {
+  const providerKey = 'fixture-key-for-devnet-only';
+  const input = call('getGenesisHash', []);
+  const result = await readDevnet(request(input), secret, async (url, init) => {
+    assert.equal(url, `https://devnet.helius-rpc.com/?api-key=${providerKey}`);
+    assert.equal(init.redirect, 'manual'); assert.equal(init.headers.authorization, undefined);
+    assert.equal(init.body.includes(providerKey), false);
+    return Response.json({ jsonrpc: '2.0', id: 1, result: 'devnet' });
+  }, providerKey);
+  assert.equal(result.status, 200); assert.equal((await result.text()).includes(providerKey), false);
+  for (const key of ['', 'https://example.com/key', 'bad key', 'x'.repeat(129)]) {
+    assert.equal((await readDevnet(request(input), secret, () => assert.fail('Invalid key must fail closed'), key)).status, 503);
+  }
+  const failed = await readDevnet(request(input), secret, async () => { throw new Error(`network error at ${providerKey}`); }, providerKey);
+  assert.equal(failed.status, 503); assert.equal((await failed.text()).includes(providerKey), false);
+});

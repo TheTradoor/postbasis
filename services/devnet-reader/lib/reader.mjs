@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 
-const endpoint = 'https://solana-devnet.api.onfinality.io/public';
+const publicEndpoint = 'https://solana-devnet.api.onfinality.io/public';
 const vaults = new Set(['HfNxKsqg3jNbCep8uVAzNVBB8TTknQ2G7D7aaMfVo454', 'CxUbuy6e9RkvodUfc9CHa2uSCk47C1te446YzAfPyFGD', '4wqrenKYGm8GnpWxJWbppat76QWQQYuxVw3daFANBSnA']);
 const signature = value => typeof value === 'string' && /^[1-9A-HJ-NP-Za-km-z]{80,90}$/.test(value);
 const keys = (object, allowed) => object && typeof object === 'object' && !Array.isArray(object) && Object.keys(object).every(key => allowed.includes(key));
@@ -22,7 +22,7 @@ async function limitedText(body, limit) {
   finally { await reader.cancel(); }
   return Buffer.concat(parts).toString('utf8');
 }
-export async function readDevnet(request, secret, fetcher = fetch) {
+export async function readDevnet(request, secret, fetcher = fetch, heliusApiKey) {
   const headers = { 'cache-control': 'no-store' };
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { ...headers, allow: 'POST' } });
   const token = (request.headers.get('authorization') ?? '').replace(/^Bearer /, '');
@@ -31,6 +31,9 @@ export async function readDevnet(request, secret, fetcher = fetch) {
   try { input = JSON.parse(await limitedText(request.body, 8192)); }
   catch { return Response.json({ error: 'Invalid reader request' }, { status: 400, headers }); }
   if (!validateRpcRequest(input)) return Response.json({ error: 'RPC operation is not allowed' }, { status: 400, headers });
+  if (heliusApiKey !== undefined && (typeof heliusApiKey !== 'string' || !/^[A-Za-z0-9_-]{16,128}$/.test(heliusApiKey))) return Response.json({ error: 'Reader provider is not configured' }, { status: 503, headers });
+  // Only an operator-owned secret binding can select the fixed authenticated devnet provider.
+  const endpoint = heliusApiKey === undefined ? publicEndpoint : `https://devnet.helius-rpc.com/?api-key=${encodeURIComponent(heliusApiKey)}`;
   try {
     const signal = AbortSignal.timeout(12_000);
     let upstream;
