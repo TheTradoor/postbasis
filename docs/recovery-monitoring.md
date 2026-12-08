@@ -22,7 +22,7 @@ The public API returns the latest 100 events plus the total saved count. Records
 
 The website exposes authenticated MCP tools to read records and refresh the fixed public watchlist. Sites supplies caller identity. A signed-in caller can trigger a bounded public-data refresh; callers cannot select an RPC URL, add a target, submit instructions or provide credentials. The service enforces a five-minute cooldown per vault. The public status endpoint performs no writes.
 
-An unattended task should invoke `refresh_recovery_monitor`, then verify the persisted record through `read_recovery_monitor`. Scheduled execution and RPC availability are operational dependencies, not guarantees of timely alerts. Monitor the last-success timestamp to detect a missing scheduler. No external email, Telegram, webhook or push delivery is implemented in this release. The dashboard is the alert surface.
+The hosted scheduler is `.github/workflows/recovery-monitor.yml`, requested every five minutes on the main branch. GitHub may delay scheduled jobs. Each job obtains a short-lived OIDC identity, calls the fixed update endpoint, then reads the public API to verify the persisted result. The writer verifies the issuer, audience, signature, expiry, immutable repository and owner IDs, branch, workflow path and event type. No shared update secret is stored. The authenticated MCP tools remain available as an optional manual interface. Scheduled execution and RPC availability are operational dependencies, not guarantees of timely alerts. Monitor the last-success timestamp to detect a missing scheduler. No external email, Telegram, webhook or push delivery is implemented in this release. The dashboard is the alert surface.
 
 ## Reproduce the checks
 

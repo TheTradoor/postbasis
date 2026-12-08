@@ -1,0 +1,31 @@
+name: Check hosted recovery monitor
+
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/recovery-monitor.yml
+      - scripts/run-hosted-monitor.mjs
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: hosted-recovery-monitor
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Refresh finalized observations and verify durable readback
+        run: node scripts/run-hosted-monitor.mjs

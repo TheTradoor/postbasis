@@ -52,8 +52,8 @@ test('request and cancellation during an outage survive an unchanged final snaps
   assert.equal(result.state.cursor, signature(3)); assert.equal(result.state.snapshot.pending, null);
 });
 test('pagination reaches the saved cursor without skipping same-slot transactions', async () => {
-  const previous = await baseline(); const list = [item(4), item(3), item(2), item(1)];
-  const transactions = Object.fromEntries([2, 3, 4].map(i => [signature(i), tx(i, 'rotateRecovery')]));
+  const previous = await baseline(); const list = [4, 3, 2].map(i => ({ ...item(i), slot: 120 })).concat(item(1));
+  const transactions = Object.fromEntries([2, 3, 4].map(i => [signature(i), tx(i, 'rotateRecovery', 120)]));
   const result = await observeTarget({ target, previous, rpc: network({ list, transactions }), pageSize: 2 });
   assert.equal(result.events.length, 3); assert.equal(new Set(result.events.map(e => e.id)).size, 3);
 });
@@ -88,6 +88,8 @@ test('CPI instructions and loaded address tables are attributed to the correct v
   assert.deepEqual(transactionEvents(target, signature(2), value, ''), []);
   value.meta.logMessages.pop();
   assert.throws(() => transactionEvents(target, signature(2), value, ''), /Incomplete CPI/);
+  value.meta.logMessages = ['Program 11111111111111111111111111111111 invoke [1]', `Program ${target.vault} invoke [2]`, `Program ${target.program} invoke [3]`, `Program ${target.program} success`, `Program ${target.vault} failed: ancestor reverted`, 'Program 11111111111111111111111111111111 success'];
+  assert.deepEqual(transactionEvents(target, signature(2), value, ''), []);
 });
 test('health becomes stale without another run and failures retain verified state', async () => {
   const state = await baseline();
