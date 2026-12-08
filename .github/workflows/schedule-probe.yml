@@ -1,0 +1,18 @@
+name: Diagnose scheduled event delivery
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Record scheduler delivery without external access
+        env:
+          TRIGGER: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          test "$TRIGGER" = schedule
+          printf 'Scheduled event delivered for run %s\n' "$RUN_ID"
+          date -u +%FT%TZ

@@ -49,3 +49,13 @@ node scripts/verify-monitor-lifecycle.mjs /private/public-result.json
 ```
 
 The verifier performs reads only, spaces requests and applies bounded rate-limit retries. Transaction submission is never retried by this verifier.
+
+## Check the hosted database during a fresh lifecycle
+
+Use `--monitor hosted` in place of `--monitor true` to wait for the public hosted record at each checkpoint. Register the new public validation vault in the website watchlist after enrollment and deposit, while the driver waits at `baseline`. Give it the exact label `v0.18 hosted lifecycle validation vault`. No role backups, payer keys or passwords are uploaded.
+
+The driver only reads the public API. A normal checkpoint requires a successful scheduled observation, a cursor matching one of the run's receipts, the expected authority/nonce state and the expected event history. Manual and deployment checks cannot satisfy it. Each checkpoint has a 25-minute deadline; a missing scheduler stops the test with an explicit error instead of claiming automatic operation.
+
+At the `outage` checkpoint, dispatch the existing monitoring workflow with `validation_fault_vault` set to the dedicated test vault, after its five-minute cooldown. The runner accepts a fault only for a manual dispatch, the designated label, version 4 / nonce 5, a verified baseline and no pending request or existing error. Other watchlist targets use normal RPC reads. A skipped or mismatched fault fails the job without inventing an outage.
+
+After the failed observation has been persisted, the driver submits a new recovery request and cancellation. The next scheduled check must recover both finalized transactions from the retained cursor, record restored connectivity and preserve all earlier events. The final checkpoint checks a later successful observation for duplicate history. The raw report records the writer run IDs and server-owned scheduled timestamps at every checkpoint. Closing website tabs does not start, stop or refresh the observer.
