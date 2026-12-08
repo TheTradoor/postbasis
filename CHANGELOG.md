@@ -7,6 +7,8 @@
 - Add atomic database publication, expiring leases, late-worker fencing and visible stale/degraded states.
 - Add restart, outage, timeout, concurrency, pagination and rollback regressions.
 - Add a funded devnet lifecycle with fresh-process observer checkpoints and independent finalized-receipt verification.
+- Prevent a slow vault RPC from exhausting the shared lease window of later claimed targets.
+- Validate hosted outage catch-up against the exact authenticated cloud run and require the request and cancellation in one recovered observation.
 - Distinguish successful scheduled checks from manual and deployment-triggered observations in the hosted dashboard.
 - Retain the existing Lean program and signing flow; monitoring is outside the Lean proof boundary.
 
