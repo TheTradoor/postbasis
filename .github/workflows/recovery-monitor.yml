@@ -18,6 +18,7 @@ on:
     paths:
       - .github/workflows/recovery-monitor.yml
       - scripts/run-hosted-monitor.mjs
+      - scripts/publish-hosted-observations.mjs
 
 permissions:
   contents: read

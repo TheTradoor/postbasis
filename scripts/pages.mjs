@@ -134,4 +134,4 @@ await writeFile('public/downloads/release-review-v0.15.0.md', await readFile('do
 
 for(const name of ["mobile-workflows", "device-walkthrough", "release-review-v0.16.0"]) await writeFile(`public/downloads/${name}.md`, await readFile(`docs/${name}.md`));
 
-for(const name of ['differential-fuzz','release-review-v0.17.0']) await writeFile(`public/downloads/${name}.md`, await readFile(`docs/${name}.md`));
+for(const name of ['differential-fuzz','release-review-v0.17.0','recovery-monitoring']) await writeFile(`public/downloads/${name}.md`, await readFile(`docs/${name}.md`));
