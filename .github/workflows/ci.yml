@@ -122,7 +122,15 @@ jobs:
       - run: npm ci
       - run: npm --prefix tests/browser/automation ci
       - name: Install the pinned browser engine
-        run: node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}
+        run: |
+          # Regional package downloads exhausted the Firefox job before tests ran.
+          if [ "${{ matrix.browser }}" = firefox ]; then
+            if [ -f /etc/apt/apt-mirrors.txt ]; then
+              printf '%s\n' 'https://archive.ubuntu.com/ubuntu' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
+            fi
+            printf '%s\n' 'Acquire::http::Timeout "15";' 'Acquire::https::Timeout "15";' 'Acquire::Retries "1";' | sudo tee /etc/apt/apt.conf.d/99-browser-downloads >/dev/null
+          fi
+          node tests/browser/automation/node_modules/@playwright/test/cli.js install --with-deps ${{ matrix.browser }}
       - name: Build the production application
         run: npm run release:build
       - name: Exercise two independent browser profiles against simulated RPC
