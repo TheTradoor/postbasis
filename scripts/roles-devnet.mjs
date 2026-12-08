@@ -53,7 +53,7 @@ if(mode==='child'){
  const transport=createDevnetClient(options.rpc,rpcOptions),raw=Uint8Array.from(JSON.parse(await privateRead(resolve(options.payer))));
  const funder=await createKeyPairSignerFromBytes(raw);raw.fill(0);
  await transport.probe();if(await transport.balance(funder.address)<100_000_000n)throw new Error('Funding payer needs at least 0.1 free devnet SOL');
- const report=mode!=='run'?JSON.parse(await privateRead(resolve(dir,'report.json'))):{schema:1,release:options.monitor==='true'?'0.18.0':lean?'0.12.0':'0.5.0',engine:lean?'lean':'rust',...(lean?{scratch:config.scratch}:{}),status:'running',network:'devnet',startedAt:now(),completedAt:null,program:await transport.inspectProgram(config.program.program),funder:funder.address,scope:'Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.',devices:[],checks:[],transactions:[],currentStep:null};
+ const report=mode!=='run'?JSON.parse(await privateRead(resolve(dir,'report.json'))):{schema:1,release:['true','hosted'].includes(options.monitor)?'0.18.0':lean?'0.12.0':'0.5.0',engine:lean?'lean':'rust',...(lean?{scratch:config.scratch}:{}),status:'running',network:'devnet',startedAt:now(),completedAt:null,program:await transport.inspectProgram(config.program.program),funder:funder.address,scope:'Application controllers in separate Node OS processes, with one Falcon role per process. Explicitly injected response loss and RPC failure. No claim of physical-device, browser or hardware isolation.',devices:[],checks:[],transactions:[],currentStep:null};
  if(mode==='resume-enrollment'){
   if(report.status!=='interrupted'||report.currentStep!=='enroll-and-deposit'||report.transactions.length!==4||!report.transactions.every(t=>t.device==='funder'&&t.ok)||!report.error.startsWith('Preflight: Approval expired'))throw new Error('Resume is restricted to a preflight-expired enrollment with only four funding receipts.');
   if(report.funder!==funder.address||(await transport.getAccount(report.vault)).value)throw new Error('Funding identity changed or vault already exists. Inspect manually.');
@@ -89,10 +89,10 @@ if(mode==='child'){
  assert.equal(report.program.binarySha256,config.program.binarySha256);
  const saveReport=()=>atomic(resolve(dir,'report.json'),jsonPublic(report)+'\n');
  async function observe(phase){
-  if(options.monitor!=='true')return;
+  if(!['true','hosted'].includes(options.monitor))return;
   if(!lean)throw new Error('Monitor validation requires the Lean engine');
   await writeQueue;await saveReport();
-  await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[resolvePath('scripts/monitor-devnet-checkpoint.mjs'),dir,phase],{stdio:'inherit'});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(new Error(`Observer checkpoint ${phase} failed (${code})`)));});
+  await new Promise((resolve,reject)=>{const child=spawn(process.execPath,[resolvePath(options.monitor==='hosted'?'scripts/monitor-hosted-checkpoint.mjs':'scripts/monitor-devnet-checkpoint.mjs'),dir,phase],{stdio:'inherit'});child.on('error',reject);child.on('exit',code=>code===0?resolve():reject(new Error(`Observer checkpoint ${phase} failed (${code})`)));});
  }
  const resolvePath=name=>resolve(root,name);
  const devices=new Map();let serial=0,writeQueue=Promise.resolve();
@@ -182,7 +182,7 @@ if(mode==='child'){
    await c.call('transfer',{...ack,recipient:funder.address,amount:refreshed.session.vault.spendableLamports});await c.call('save');report.finalState=(await c.call('refresh')).session.vault;assert.equal(report.finalState.spendableLamports,'0');check('RPC failure blocks signing; final spendable deposits returned to funder');
   });
   await observe('final');
-  if(options.monitor==='true'){report.monitor=JSON.parse(await readFile(resolve(dir,'monitor-report.json'),'utf8'));for(const name of ['src/server-monitor.mjs','src/monitor-store.mjs','scripts/monitor-devnet-checkpoint.mjs'])report.sourceHashes[name]=createHash('sha256').update(await readFile(resolve(root,name))).digest('hex');}
+  if(['true','hosted'].includes(options.monitor)){report.monitor=JSON.parse(await readFile(resolve(dir,'monitor-report.json'),'utf8'));for(const name of ['src/server-monitor.mjs','src/monitor-store.mjs',options.monitor==='hosted'?'scripts/monitor-hosted-checkpoint.mjs':'scripts/monitor-devnet-checkpoint.mjs','scripts/hosted-checkpoint-rules.mjs'])report.sourceHashes[name]=createHash('sha256').update(await readFile(resolve(root,name))).digest('hex');}
   await writeQueue;report.status='passed';report.completedAt=now();report.transactionCount=report.transactions.length;report.checkCount=report.checks.length;await saveReport();
   if(options.out)await writeFile(resolve(options.out),jsonPublic(report)+'\n');console.log(`COMPLETED: ${report.transactionCount} confirmed transactions, ${report.checkCount} checks`);
  }catch(error){await writeQueue;report.status='interrupted';report.error=error.message;if(error.session)report.interruptedSession=error.session;await saveReport();console.error(`STOPPED: ${error.message}. Inspect original receipts; this runner will not replay.`);process.exitCode=1;}

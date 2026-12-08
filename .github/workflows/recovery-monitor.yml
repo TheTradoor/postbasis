@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '3-58/5 * * * *'
   workflow_dispatch:
+    inputs:
+      validation_fault_vault:
+        description: 'Optional dedicated lifecycle test vault for one controlled RPC failure'
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -30,4 +35,6 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Refresh finalized observations and verify durable readback
+        env:
+          VALIDATION_FAULT_VAULT: ${{ inputs.validation_fault_vault }}
         run: node scripts/run-hosted-monitor.mjs
