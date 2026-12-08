@@ -1,6 +1,11 @@
 {
-  "name": "watchers-devnet-reader",
+  "name": "watchers-devnet-reader-tests",
   "private": true,
   "type": "module",
-  "engines": { "node": "24.x" }
+  "devDependencies": {
+    "miniflare": "4.20260515.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
 }

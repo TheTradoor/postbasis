@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { Miniflare, Response as WorkerResponse } from 'miniflare';
+import { createRequire } from 'node:module';
+
+const require = createRequire(new URL('../services/devnet-reader/package.json', import.meta.url));
+const { Miniflare, Response: WorkerResponse } = require('miniflare');
 
 test('Cloudflare runtime reads the fixed RPC and rejects redirects without leaking credentials', async () => {
   const secret = 'ab'.repeat(32), calls = [];

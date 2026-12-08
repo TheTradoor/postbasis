@@ -15,14 +15,13 @@
     "build:monitor": "node scripts/build-monitor.mjs"
   },
   "dependencies": {
+    "@noble/post-quantum": "0.7.1",
     "@noble/curves": "2.4.0",
     "@noble/hashes": "2.4.0",
-    "@noble/post-quantum": "0.7.1",
     "@solana/kit": "8.0.0"
   },
   "devDependencies": {
-    "esbuild": "0.28.2",
-    "miniflare": "4.20260515.0"
+    "esbuild": "0.28.2"
   },
   "engines": {
     "node": ">=24"

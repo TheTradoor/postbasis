@@ -108,7 +108,7 @@ def extract_source(path, destination):
                     and '..' not in name.parts, f'unsafe archive entry: {name}')
             require((entry.external_attr >> 16) & 0o170000 != 0o120000,
                     f'symlink in source archive: {name}')
-            require(not any(p in name.parts for p in ['node_modules', '.lake', 'target', 'dist', '.git'])
+            require(not any(p in name.parts for p in ['node_modules', '.lake', '.wrangler', '.vercel', 'target', 'dist', '.git'])
                     and not name.name.endswith('-keypair.json')
                     and not name.name.startswith('.env'), f'private/build material in source archive: {name}')
         archive.extractall(destination)
@@ -143,6 +143,11 @@ for name in ['browser-ci', 'lean-isolated-browser-devnet', 'mobile-browser-ci']:
 evidence_rejections = 0
 with tempfile.TemporaryDirectory(prefix='postbasis-release-') as temporary:
     extracted = extract_source(ARCHIVE, Path(temporary))
+    for name in ['services/devnet-reader/worker.mjs', 'services/devnet-reader/lib/reader.mjs',
+                 'services/devnet-reader/package.json', 'services/devnet-reader/package-lock.json',
+                 'services/monitor-scheduler/worker.mjs', 'services/monitor-scheduler/auth.mjs']:
+        require((extracted / name).read_bytes() == (ROOT / name).read_bytes(),
+                f'hosted monitor source missing or changed in archive: {name}')
     # Reuse already installed, lockfile-pinned dependencies. No network access or
     # local compiler caches are needed to rebuild the distributed website.
     require((ROOT / 'node_modules').is_dir(), 'run npm ci before the release check')

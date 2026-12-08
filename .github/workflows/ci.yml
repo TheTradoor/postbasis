@@ -19,6 +19,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Install the pinned Workers test runtime
+        run: npm --prefix services/devnet-reader ci
       - run: npm test
       - name: Build the portable read-only recovery monitor
         run: npm run build:monitor

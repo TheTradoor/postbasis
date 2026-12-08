@@ -82,6 +82,7 @@ Requirements: Node 24+, Rust 1.97.1+, cargo-build-sbf 4.6.0, platform-tools v1.5
 
 ```sh
 npm ci
+npm --prefix services/devnet-reader ci
 npm test
 node scripts/evidence.mjs
 node scripts/fixtures.mjs

@@ -17,3 +17,7 @@ When the shared public endpoint is unavailable, enroll a Helius Free account and
 As checked on 2026-12-09, [Helius Free](https://www.helius.dev/docs/billing/plans) includes one million monthly credits and ten RPC requests per second. At nine standard reads per five-minute run, a quiet three-vault watchlist uses approximately 77,760 reads per 30 days, before retries and transaction catch-up. Usage must remain within the free allowance; no paid upgrade or automatic top-up is required by this deployment.
 
 Helius authenticates with a query parameter. Worker traces are therefore disabled to keep provider keys out of outbound URL spans. Invocation logs remain enabled and the application logs only method, status and retry hints. Never log the upstream URL, headers, API key or raw exception. Keep the separate reader credential and provider key in secret bindings only.
+
+## Runtime regression tests
+
+Install the independently pinned Workers test dependencies with `npm --prefix services/devnet-reader ci`, then run `npm test` from the repository root. The runtime test uses Miniflare and workerd, including redirect rejection. Keeping this test toolchain in its own lockfile preserves the original dependency hashes attached to the published Lean execution records.
