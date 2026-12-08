@@ -32,8 +32,8 @@ export async function readDevnet(request, secret, fetcher = fetch) {
   catch { return Response.json({ error: 'Invalid reader request' }, { status: 400, headers }); }
   if (!validateRpcRequest(input)) return Response.json({ error: 'RPC operation is not allowed' }, { status: 400, headers });
   try {
-    const upstream = await fetcher(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(input), redirect: 'manual', signal: AbortSignal.timeout(12_000) });
-    if (!upstream.ok) { console.error(JSON.stringify({ service: 'watchers-devnet-reader', status: upstream.status })); return Response.json({ error: 'Devnet RPC unavailable' }, { status: 503, headers }); }
+    const upstream = await fetcher(endpoint, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'TheWatchers/0.18 (devnet monitoring; https://thewatchers.ai/monitor)' }, body: JSON.stringify(input), redirect: 'manual', signal: AbortSignal.timeout(12_000) });
+    if (!upstream.ok) { console.error(JSON.stringify({ service: 'watchers-devnet-reader', status: upstream.status, retryAfter: upstream.headers.get('retry-after') })); return Response.json({ error: 'Devnet RPC unavailable' }, { status: 503, headers }); }
     const body = await limitedText(upstream.body, 2_000_000);
     const result = JSON.parse(body);
     if (result.jsonrpc !== '2.0' || result.id !== input.id || result.error || !Object.hasOwn(result, 'result')) throw new Error('Invalid upstream response');

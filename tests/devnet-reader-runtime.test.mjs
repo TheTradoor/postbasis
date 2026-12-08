@@ -15,6 +15,7 @@ test('Cloudflare runtime reads the fixed RPC and rejects redirects without leaki
       calls.push(request.url);
       assert.equal(request.url, 'https://solana-devnet.api.onfinality.io/public');
       assert.equal(request.headers.get('authorization'), null);
+      assert.equal(request.headers.get('user-agent'), 'TheWatchers/0.18 (devnet monitoring; https://thewatchers.ai/monitor)');
       const body = await request.json();
       if (redirect) return new WorkerResponse(null, { status: 302, headers: { location: 'https://unexpected.example/' } });
       return WorkerResponse.json({ jsonrpc: '2.0', id: body.id, result: 'devnet-genesis' });
