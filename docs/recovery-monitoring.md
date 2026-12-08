@@ -14,7 +14,7 @@ The history window is bounded to five pages of twenty signatures per run. If the
 
 ## Durability and concurrency
 
-Structured records live in the hosted D1 database. A 90-second lease prevents overlapping checks of a vault. Lease tokens fence late workers after a crash. Each successful or failed observation and its events commit in one database batch. Stable event IDs deduplicate transaction events and readiness observations. No process memory or browser storage is required for the saved cursor and event history.
+Structured records live in the hosted D1 database. A 90-second lease prevents overlapping checks of a vault. Lease tokens fence late workers after a crash. Each successful or failed observation and its events commit in one database batch. Stable event IDs deduplicate transaction events and readiness observations. No process memory or browser storage is required for the saved cursor and event history. Claimed vaults are observed concurrently so a slow RPC read cannot consume the lease time of another vault. Persistence failures are collected after independent results have been attempted.
 
 The public API returns the latest 100 events plus the total saved count. Records are retained in the database. Freshness is calculated from the last successful check, not the last attempted check. A record becomes stale after fifteen minutes. RPC failures retain the last verified snapshot and expose degraded health. A website read failure also prevents a green status from remaining visible.
 
@@ -59,3 +59,13 @@ The driver only reads the public API. A normal checkpoint requires a successful 
 At the `outage` checkpoint, dispatch the existing monitoring workflow with `validation_fault_vault` set to the dedicated test vault, after its five-minute cooldown. The runner accepts a fault only for a manual dispatch, the designated label, version 4 / nonce 5, a verified baseline and no pending request or existing error. Other watchlist targets use normal RPC reads. A skipped or mismatched fault fails the job without inventing an outage.
 
 After the failed observation has been persisted, the driver submits a new recovery request and cancellation. The next scheduled check must recover both finalized transactions from the retained cursor, record restored connectivity and preserve all earlier events. The final checkpoint checks a later successful observation for duplicate history. The raw report records the writer run IDs and server-owned scheduled timestamps at every checkpoint. Closing website tabs does not start, stop or refresh the observer.
+
+## Bounded hosted integration test
+
+When recurring delivery is unavailable, the existing workflow can run a finite cloud integration test. Dispatch `recovery-monitor.yml` on `main` with `validation_session_vault` set to the dedicated, enrolled test vault. Leave `validation_fault_vault` empty. The job refuses a vault that has already advanced beyond nonce zero, checks at bounded intervals, injects one controlled failure at version 4 / nonce 5, and pauses for four minutes so the request and cancellation can both finish before catch-up.
+
+Run the local signing driver with `HOSTED_VALIDATION_RUN` set to that exact GitHub run ID. It accepts observations only from that authenticated writer. A manual kickoff never establishes `lastScheduledSuccess`, and the public dashboard continues to report the recurring schedule as unverified. No signing key is sent to the cloud observer.
+
+An interrupted baseline can be continued with `resume-hosted-baseline` instead of `run`, using the original private state and payer. The runner requires exactly the original six successful funding/enrollment receipts, checks the last receipt and unchanged version 1 / nonce 0 vault, then restores the original roles. It does not repeat funding, initialization or the deposit. Interruptions after signing begins need explicit receipt reconciliation and cannot use this mode.
+
+The final catch-up assertion requires the second request, its cancellation and restored connectivity to share one observation timestamp. The final checkpoint also requires a later observation with unchanged event count. A request seen before the outage, a cancellation seen only after reconnection, or duplicate history fails validation.
