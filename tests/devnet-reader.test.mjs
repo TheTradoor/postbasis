@@ -32,3 +32,19 @@ test('reader uses a fixed upstream without forwarding its credential and rejects
   assert.equal((await readDevnet(request(input), secret, async () => Response.json({ jsonrpc: '2.0', id: 2, result: 'wrong-id' }))).status, 503);
   assert.equal((await readDevnet(request(input), secret, async () => { throw new Error('timeout'); })).status, 503);
 });
+
+test('temporary rate limits retry bounded reads and respect longer provider delays', async () => {
+  let calls = 0;
+  const started = Date.now();
+  const result = await readDevnet(request(call('getGenesisHash', [])), secret, async () => {
+    calls++;
+    return calls === 1 ? new Response(null, { status: 429, headers: { 'retry-after': '1' } }) : Response.json({ jsonrpc: '2.0', id: 1, result: 'devnet' });
+  });
+  assert.equal(result.status, 200); assert.equal(calls, 2); assert.ok(Date.now() - started >= 990);
+  calls = 0;
+  const limited = await readDevnet(request(call('getGenesisHash', [])), secret, async () => { calls++; return new Response(null, { status: 429, headers: { 'retry-after': '60' } }); });
+  assert.equal(limited.status, 503); assert.equal(calls, 1);
+  calls = 0;
+  const unavailable = await readDevnet(request(call('getGenesisHash', [])), secret, async () => { calls++; return new Response(null, { status: 429 }); });
+  assert.equal(unavailable.status, 503); assert.equal(calls, 3);
+});
