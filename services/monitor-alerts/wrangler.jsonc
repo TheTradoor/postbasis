@@ -1,0 +1,12 @@
+{
+  "name": "watchers-monitor-alerts",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [{ "binding": "DB", "database_name": "watchers-monitor-alerts", "database_id": "4b454f5e-54ca-481b-80a8-524babdb35f4" }],
+  "observability": { "enabled": true, "head_sampling_rate": 1, "redact_query_string": true, "logs": { "enabled": true, "invocation_logs": true }, "traces": { "enabled": false } },
+  "vars": { "ALERTS_ENABLED": "false" },
+  "triggers": { "crons": [] }
+}
