@@ -65,8 +65,7 @@ export function planAlerts(previous, record, now = Date.now(), sourceError = nul
         const unseen = old ? target.events.filter(e => !old.ids.includes(e.id)) : [];
         if (old && (target.eventCount < old.count || target.eventCount - old.count !== unseen.length)) throw new Error('Monitoring history gap');
         nextTargets[target.vault] = { count: target.eventCount, ids: target.events.map(e => e.id) };
-        for (const event of unseen.sort((a, b) => timestamp(a.observedAt) - timestamp(b.observedAt) || a.id.localeCompare(b.id))) {
-          if (!Object.hasOwn(LABELS, event.kind)) continue;
+        for (const event of unseen.filter(e => Object.hasOwn(LABELS, e.kind)).sort((a, b) => a.slot - b.slot || timestamp(a.observedAt) - timestamp(b.observedAt) || a.id.localeCompare(b.id))) {
           const details = `${TARGETS[target.vault]}\nVault: ${target.vault}\nObserved: ${event.observedAt}\nFinalized slot: ${event.slot}` + (event.signature ? `\nhttps://explorer.solana.com/tx/${event.signature}?cluster=devnet` : '\nCompletion still requires a transaction.');
           messages.push(alert(`event:${event.id}`, LABELS[event.kind], details, now));
         }

@@ -17,7 +17,7 @@ export function createAlertStore(db) {
     async claimMessage(token, now) {
       const result = await q(`UPDATE alert_outbox SET lease_token=?,lease_until=?,attempts=attempts+1 WHERE id=(
         SELECT id FROM alert_outbox WHERE status='pending' AND retry_at<=? AND lease_until<=?
-        AND (SELECT delivery_pause_until FROM alert_state WHERE id=1)<=? ORDER BY created_at,id LIMIT 1)
+        AND (SELECT delivery_pause_until FROM alert_state WHERE id=1)<=? ORDER BY created_at,rowid LIMIT 1)
         AND lease_until<=? RETURNING id,payload_json,attempts`, token, now + 30_000, now, now, now, now).all();
       const row = result.results[0]; return row ? { ...JSON.parse(row.payload_json), attempts: row.attempts } : null;
     },

@@ -42,6 +42,19 @@ test('unverifiable history retains every cursor and queues no partial transactio
     assert.equal(p.sourceOk, false); assert.deepEqual(p.state.targets, initial.state.targets); assert.equal(p.messages.length, 0);
   }
 });
+test('catch-up messages preserve finalized slot order through the persisted delivery queue', async () => {
+  const { db, store } = database();
+  try {
+    const initial = planAlerts(null, fixture(), NOW);
+    const record = event(event(fixture(NOW + 300_000), 'recovery-requested', 'z-request'), 'recovery-cancelled', 'a-cancel');
+    record.targets[0].events[0].slot = 102;
+    const plan = planAlerts(initial.state, record, NOW + 300_000);
+    await store.claim(NOW + 300_000, 'poll', NOW + 300_000); await store.commit(NOW + 300_000, 'poll', plan, NOW + 300_000);
+    const messages = [];
+    await drainOutbox(store, env, { now: () => NOW + 300_001, sleep: async () => {}, fetcher: async (_url, options) => { messages.push(JSON.parse(options.body).text); return response(); } });
+    assert.match(messages[0], /Recovery requested/); assert.match(messages[1], /Recovery cancelled/); assert.equal(messages.length, 2);
+  } finally { db.close(); }
+});
 test('source outage alerts after ten minutes and emits one restoration after a good read', () => {
   const initial = planAlerts(null, fixture(), NOW);
   const failed = planAlerts(initial.state, null, NOW + 1, 'offline'); assert.equal(failed.messages.length, 0);

@@ -4,7 +4,7 @@ The v0.19 operational service reads the existing public devnet monitor and deliv
 
 ## Delivery and failure behavior
 
-The first verified source response establishes a baseline and queues a setup confirmation. Earlier events are not replayed. Later finalized recovery requests, cancellations, completions, operator changes, recovery-key changes and observed readiness enter a durable D1 outbox. A readiness observation does not complete recovery.
+The first verified source response establishes a baseline and queues a setup confirmation. Earlier events are not replayed. Later finalized recovery requests, cancellations, completions, operator changes, recovery-key changes and observed readiness enter a durable D1 outbox. Catch-up events from each vault are queued by finalized slot and keep insertion order through delivery; transaction order within the same slot is not established. A readiness observation does not complete recovery.
 
 The service detects automatic observations older than 15 minutes even when a recent manual observation exists. RPC failures and an unavailable or invalid monitoring source have a ten-minute grace period. An incident emits one warning and one restoration after verified automatic checks recover. A short RPC interruption does not send a warning.
 
