@@ -18,6 +18,8 @@ v0.18.0 adds a read-only persistent recovery observer with durable cursors, dedu
 
 The [dedicated cron relay](services/monitor-scheduler/README.md) supplies an independent five-minute trigger. Activation requires an enrolled Cloudflare account and matching receiver secret. Live delivery is verified through persisted run receipts, separately from manual validation and local tests.
 
+The [v0.19 notification service](services/monitor-alerts/README.md) adds a separate durable delivery queue for an owner-configured Telegram or email destination, plus a read-only health surface for an external watchdog. It follows the same three validation vaults. Delivery remains disabled until its provider and destination are enrolled and a real message is verified. This operational service does not change the vault binary or earlier protocol evidence.
+
 v0.17.0 adds reproducible mutation campaigns against both compiled Lean and Rust vaults in LiteSVM. See [the campaign guide](docs/differential-fuzz.md) for exact coverage and limits. Browser signing code and deployed binaries remain unchanged; their v0.16 evidence retains its original release.
 
 v0.16.0 adds validated public-file sharing, read-only refresh after page return, and desktop/mobile-emulated lifecycle validation. See [the device walkthrough](docs/device-walkthrough.md) and [mobile testing boundaries](docs/mobile-workflows.md).
