@@ -1,8 +1,7 @@
 name: Check hosted recovery monitor
 
 on:
-  schedule:
-    - cron: '3-58/5 * * * *'
+  # Cloudflare owns recurring observations. Keep this runner for explicit validation only.
   workflow_dispatch:
     inputs:
       validation_fault_vault:
@@ -13,12 +12,6 @@ on:
         description: 'Optional unused dedicated vault for a bounded hosted lifecycle test'
         required: false
         type: string
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/recovery-monitor.yml
-      - scripts/run-hosted-monitor.mjs
-      - scripts/publish-hosted-observations.mjs
 
 permissions:
   contents: read
